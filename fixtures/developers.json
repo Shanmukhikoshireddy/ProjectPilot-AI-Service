@@ -1,0 +1,296 @@
+[
+  {
+    "id": "dev-priya",
+    "name": "Priya Nair",
+    "role": "Analytics engineer",
+    "team": "Insights",
+    "skills": [
+      "Reporting",
+      "Data validation",
+      "SQL"
+    ],
+    "learning_goals": [
+      "Data engineering"
+    ],
+    "hours": 8,
+    "support": null
+  },
+  {
+    "id": "dev-arjun",
+    "name": "Arjun Bose",
+    "role": "Staff data engineer",
+    "team": "Insights",
+    "skills": [
+      "Reporting",
+      "Data validation",
+      "Data engineering"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 2,
+    "support": null
+  },
+  {
+    "id": "dev-rhea",
+    "name": "Rhea Joseph",
+    "role": "Business intelligence engineer",
+    "team": "Analytics",
+    "skills": [
+      "Reporting",
+      "Data validation"
+    ],
+    "learning_goals": [
+      "API engineering"
+    ],
+    "hours": 6,
+    "support": null
+  },
+  {
+    "id": "dev-mira",
+    "name": "Mira Iyer",
+    "role": "Integration engineer",
+    "team": "Business systems",
+    "skills": [
+      "API engineering",
+      "Data validation"
+    ],
+    "learning_goals": [
+      "Reporting"
+    ],
+    "hours": 14,
+    "support": "Confirmed"
+  },
+  {
+    "id": "dev-ira",
+    "name": "Ira Dutt",
+    "role": "Data quality analyst",
+    "team": "Quality",
+    "skills": [
+      "Data validation",
+      "SQL"
+    ],
+    "learning_goals": [
+      "Reporting"
+    ],
+    "hours": 12,
+    "support": "Unconfirmed"
+  },
+  {
+    "id": "dev-noor",
+    "name": "Noor Shah",
+    "role": "Reporting analyst",
+    "team": "Insights",
+    "skills": [
+      "Reporting",
+      "Data validation"
+    ],
+    "learning_goals": [
+      "Frontend engineering"
+    ],
+    "hours": null,
+    "support": null
+  },
+  {
+    "id": "dev-leena",
+    "name": "Leena Kapoor",
+    "role": "Accessibility engineer",
+    "team": "Product experience",
+    "skills": [
+      "Accessibility",
+      "Frontend engineering"
+    ],
+    "learning_goals": [
+      "Mobile development"
+    ],
+    "hours": 20,
+    "support": null
+  },
+  {
+    "id": "dev-owen",
+    "name": "Owen Park",
+    "role": "Frontend engineer",
+    "team": "Storefront",
+    "skills": [
+      "Frontend engineering",
+      "Accessibility"
+    ],
+    "learning_goals": [
+      "Release engineering"
+    ],
+    "hours": 11,
+    "support": null
+  },
+  {
+    "id": "dev-asha",
+    "name": "Asha Rao",
+    "role": "UI engineer",
+    "team": "Storefront",
+    "skills": [
+      "Frontend engineering"
+    ],
+    "learning_goals": [
+      "Accessibility"
+    ],
+    "hours": 12,
+    "support": "Confirmed"
+  },
+  {
+    "id": "dev-jon",
+    "name": "Jon Ellis",
+    "role": "Release engineer",
+    "team": "Platform",
+    "skills": [
+      "Release engineering",
+      "Reliability"
+    ],
+    "learning_goals": [
+      "Data engineering"
+    ],
+    "hours": 16,
+    "support": null
+  },
+  {
+    "id": "dev-neha",
+    "name": "Neha Das",
+    "role": "Site reliability engineer",
+    "team": "Platform",
+    "skills": [
+      "Reliability",
+      "Release engineering"
+    ],
+    "learning_goals": [
+      "API engineering"
+    ],
+    "hours": 9,
+    "support": null
+  },
+  {
+    "id": "dev-sam",
+    "name": "Sam Rivera",
+    "role": "Infrastructure engineer",
+    "team": "Developer experience",
+    "skills": [
+      "Reliability"
+    ],
+    "learning_goals": [
+      "Release engineering"
+    ],
+    "hours": 18,
+    "support": "Unconfirmed"
+  },
+  {
+    "id": "dev-kiara",
+    "name": "Kiara Sen",
+    "role": "Android engineer",
+    "team": "Mobile",
+    "skills": [
+      "Mobile development",
+      "API engineering"
+    ],
+    "learning_goals": [
+      "Accessibility"
+    ],
+    "hours": 20,
+    "support": null
+  },
+  {
+    "id": "dev-evan",
+    "name": "Evan Lin",
+    "role": "Data platform engineer",
+    "team": "Data foundations",
+    "skills": [
+      "Data engineering",
+      "API engineering"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": -2,
+    "support": null
+  },
+  {
+    "name": "Alia Chen",
+    "id": "Alia",
+    "team": "Product",
+    "role": "Mobile development engineer",
+    "skills": [
+      "Mobile development"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 12,
+    "support": null
+  },
+  {
+    "name": "Kai Roy",
+    "id": "Kai",
+    "team": "Product",
+    "role": "Mobile development engineer",
+    "skills": [
+      "Mobile development"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 14,
+    "support": null
+  },
+  {
+    "name": "Zara Cole",
+    "id": "Zara",
+    "team": "Product",
+    "role": "Security engineer",
+    "skills": [
+      "Security"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 18,
+    "support": null
+  },
+  {
+    "name": "Neil Singh",
+    "id": "Neil",
+    "team": "Product",
+    "role": "Payments engineer",
+    "skills": [
+      "Payments"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 22,
+    "support": null
+  },
+  {
+    "name": "Sara Wood",
+    "id": "Sara",
+    "team": "Product",
+    "role": "API engineering engineer",
+    "skills": [
+      "API engineering"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 10,
+    "support": null
+  },
+  {
+    "name": "Max Diaz",
+    "id": "Max",
+    "team": "Product",
+    "role": "Search engineer",
+    "skills": [
+      "Search"
+    ],
+    "learning_goals": [
+      "Reliability"
+    ],
+    "hours": 16,
+    "support": null
+  }
+]

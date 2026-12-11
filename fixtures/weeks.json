@@ -1,0 +1,5922 @@
+[
+  {
+    "developer": "dev-priya",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-priya-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Reconciled reporting discrepancies between monthly sales dashboards and exported ledgers. Traced mismatched totals to source records and verified both outputs for identical date ranges."
+      },
+      {
+        "id": "dev-priya-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-priya-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Compared month-end statement aggregates with the downloadable finance summaries and isolated where the reported amounts diverged."
+      },
+      {
+        "id": "dev-priya-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-priya-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-priya-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-priya-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-priya-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-priya-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-priya",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-priya-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-priya-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-arjun-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Built the financial reporting calculations behind monthly revenue summaries and reconciled discrepancies between displayed totals and spreadsheet downloads."
+      },
+      {
+        "id": "dev-arjun-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-arjun-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Developed ingestion jobs that validated account balances before publishing monthly reporting datasets."
+      },
+      {
+        "id": "dev-arjun-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-arjun-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-arjun-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-arjun-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-arjun-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-arjun-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-arjun",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-arjun-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-arjun-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-rhea-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Investigated inconsistent numbers in sales visuals and finance extracts by comparing the same reporting period and tracing each calculation."
+      },
+      {
+        "id": "dev-rhea-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-rhea-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented reconciliation checks across ledger summaries and month-end reports for customer statements."
+      },
+      {
+        "id": "dev-rhea-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-rhea-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-rhea-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-rhea-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-rhea-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-rhea-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-rhea",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-rhea-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-rhea-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-mira-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Checked why external billing exports disagreed with figures returned by a reconciliation API and validated differences against transaction records."
+      },
+      {
+        "id": "dev-mira-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-mira-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Developed retry handling for partner webhooks and supplied test payloads to client integration teams."
+      },
+      {
+        "id": "dev-mira-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-mira-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-mira-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-mira-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-mira-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-mira-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-mira",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-mira-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "dev-mira-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-ira-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Verified monthly transaction extracts and reproduced a rounding mismatch between sales summaries and exported spreadsheets."
+      },
+      {
+        "id": "dev-ira-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-ira-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-ira-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-ira-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-ira-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-ira-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-ira-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-ira",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-ira-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data validation"
+      },
+      {
+        "id": "dev-ira-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data validation"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-noor-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Diagnosed discrepancies in exported sales reports by reconciling period totals with data shown on the monthly dashboard."
+      },
+      {
+        "id": "dev-noor-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-noor-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-noor-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-noor-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-noor-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-noor-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-noor-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-noor",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-noor-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reporting"
+      },
+      {
+        "id": "dev-noor-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reporting"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-leena-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Rebuilt focus management for a checkout dialog so keyboard users could select shipping options, escape the panel and return to the initiating form control."
+      },
+      {
+        "id": "dev-leena-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-leena-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Audited screen reader announcements and fixed missing accessible names in form fields."
+      },
+      {
+        "id": "dev-leena-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-leena-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-leena-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-leena-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-leena-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-leena-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-leena",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-leena-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Accessibility"
+      },
+      {
+        "id": "dev-leena-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Accessibility"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-owen-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Implemented predictable tab navigation and focus restoration for purchase forms and payment selection panels."
+      },
+      {
+        "id": "dev-owen-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-owen-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Created reusable TypeScript input components with accessible validation messages and keyboard interaction tests."
+      },
+      {
+        "id": "dev-owen-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-owen-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-owen-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-owen-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-owen-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-owen-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-owen",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-owen-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-owen-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-asha-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Built the interactive checkout form and added tests for opening and dismissing delivery option panels."
+      },
+      {
+        "id": "dev-asha-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-asha-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Worked on tab sequencing in the contact information section of the purchase journey."
+      },
+      {
+        "id": "dev-asha-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-asha-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-asha-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-asha-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-asha-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-asha-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-asha",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-asha-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Frontend engineering"
+      },
+      {
+        "id": "dev-asha-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Frontend engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-jon-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Added automated deployment rollback when canary health checks failed, restoring the previous healthy build in staging."
+      },
+      {
+        "id": "dev-jon-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-jon-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Recorded release revisions and validated that the delivery pipeline could recover a service after an unsuccessful rollout."
+      },
+      {
+        "id": "dev-jon-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-jon-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-jon-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-jon-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-jon-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-jon-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-jon",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-jon-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Release engineering"
+      },
+      {
+        "id": "dev-jon-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Release engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-neha-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Restored stable service versions automatically after readiness probes detected a faulty rollout."
+      },
+      {
+        "id": "dev-neha-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-neha-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented a staged delivery gate and tracked which release artifact was restored during recovery."
+      },
+      {
+        "id": "dev-neha-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-neha-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-neha-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-neha-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-neha-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-neha-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-neha",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-neha-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-neha-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-sam-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Built service health probes and tested recovery to a known-good container version after a failed release."
+      },
+      {
+        "id": "dev-sam-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-sam-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Monitored deployment outcomes and created alerts for failed staging health checks."
+      },
+      {
+        "id": "dev-sam-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-sam-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-sam-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-sam-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-sam-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-sam-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-sam",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-sam-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Reliability"
+      },
+      {
+        "id": "dev-sam-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Reliability"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-kiara-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Implemented offline sync of mobile inventory changes with conflict resolution on Android."
+      },
+      {
+        "id": "dev-kiara-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-kiara-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Optimised Android background scheduling and local persistence for field technicians."
+      },
+      {
+        "id": "dev-kiara-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-kiara-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-kiara-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-kiara-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-kiara-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-kiara-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-kiara",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-kiara-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "dev-kiara-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "dev-evan-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Built incremental warehouse ingestion with late event handling and checkpoints for replayable ETL pipelines."
+      },
+      {
+        "id": "dev-evan-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "dev-evan-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Created a schema registry and managed backward-compatible event ingestion contracts."
+      },
+      {
+        "id": "dev-evan-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "dev-evan-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "dev-evan-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "dev-evan-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "dev-evan-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "dev-evan-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "dev-evan",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "dev-evan-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Data engineering"
+      },
+      {
+        "id": "dev-evan-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Data engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "Alia-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Built offline sync with retry queues and conflict resolution on Android"
+      },
+      {
+        "id": "Alia-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "Alia-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "Alia-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "Alia-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "Alia-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "Alia-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "Alia-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Alia",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "Alia-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Alia-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "Kai-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Fixed duplicate uploads on reconnect after offline edits"
+      },
+      {
+        "id": "Kai-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "Kai-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "Kai-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "Kai-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "Kai-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "Kai-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "Kai-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Kai",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "Kai-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Mobile development"
+      },
+      {
+        "id": "Kai-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Mobile development"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "Zara-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Implemented tenant access controls and permissions"
+      },
+      {
+        "id": "Zara-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "Zara-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "Zara-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "Zara-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "Zara-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "Zara-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "Zara-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Zara",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "Zara-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Security"
+      },
+      {
+        "id": "Zara-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Security"
+      },
+      {
+        "id": "Zara-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Security"
+      },
+      {
+        "id": "Zara-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Security"
+      },
+      {
+        "id": "Zara-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Security"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "Neil-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Resolved duplicate card charges using idempotency keys"
+      },
+      {
+        "id": "Neil-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "Neil-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "Neil-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "Neil-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "Neil-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "Neil-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "Neil-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Neil",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "Neil-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Payments"
+      },
+      {
+        "id": "Neil-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Payments"
+      },
+      {
+        "id": "Neil-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Payments"
+      },
+      {
+        "id": "Neil-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Payments"
+      },
+      {
+        "id": "Neil-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Payments"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "Sara-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Replaced static customer fixtures with live API data"
+      },
+      {
+        "id": "Sara-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "Sara-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "Sara-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "Sara-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "Sara-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "Sara-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "Sara-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Sara",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "Sara-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 API engineering"
+      },
+      {
+        "id": "Sara-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 API engineering"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "entries": [
+      {
+        "id": "Max-0-0",
+        "date": "2026-10-05",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-0-1",
+        "date": "2026-10-06",
+        "hours": 8,
+        "text": "Optimized relevance in product search"
+      },
+      {
+        "id": "Max-0-2",
+        "date": "2026-10-07",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-0-3",
+        "date": "2026-10-08",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-0-4",
+        "date": "2026-10-09",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "entries": [
+      {
+        "id": "Max-1-0",
+        "date": "2026-10-12",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-1-1",
+        "date": "2026-10-13",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-1-2",
+        "date": "2026-10-14",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-1-3",
+        "date": "2026-10-15",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-1-4",
+        "date": "2026-10-16",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "entries": [
+      {
+        "id": "Max-2-0",
+        "date": "2026-10-19",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-2-1",
+        "date": "2026-10-20",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-2-2",
+        "date": "2026-10-21",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-2-3",
+        "date": "2026-10-22",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-2-4",
+        "date": "2026-10-23",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "entries": [
+      {
+        "id": "Max-3-0",
+        "date": "2026-10-26",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-3-1",
+        "date": "2026-10-27",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-3-2",
+        "date": "2026-10-28",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-3-3",
+        "date": "2026-10-29",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-3-4",
+        "date": "2026-10-30",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "entries": [
+      {
+        "id": "Max-4-0",
+        "date": "2026-11-02",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-4-1",
+        "date": "2026-11-03",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-4-2",
+        "date": "2026-11-04",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-4-3",
+        "date": "2026-11-05",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-4-4",
+        "date": "2026-11-06",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "entries": [
+      {
+        "id": "Max-5-0",
+        "date": "2026-11-09",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-5-1",
+        "date": "2026-11-10",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-5-2",
+        "date": "2026-11-11",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-5-3",
+        "date": "2026-11-12",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-5-4",
+        "date": "2026-11-13",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "entries": [
+      {
+        "id": "Max-6-0",
+        "date": "2026-11-16",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-6-1",
+        "date": "2026-11-17",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-6-2",
+        "date": "2026-11-18",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-6-3",
+        "date": "2026-11-19",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-6-4",
+        "date": "2026-11-20",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  },
+  {
+    "developer": "Max",
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "entries": [
+      {
+        "id": "Max-7-0",
+        "date": "2026-11-23",
+        "hours": 8,
+        "text": "Refined backlog \u00b7 Search"
+      },
+      {
+        "id": "Max-7-1",
+        "date": "2026-11-24",
+        "hours": 8,
+        "text": "Implemented changes \u00b7 Search"
+      },
+      {
+        "id": "Max-7-2",
+        "date": "2026-11-25",
+        "hours": 8,
+        "text": "Reviewed tests \u00b7 Search"
+      },
+      {
+        "id": "Max-7-3",
+        "date": "2026-11-26",
+        "hours": 8,
+        "text": "Validated regression suite \u00b7 Search"
+      },
+      {
+        "id": "Max-7-4",
+        "date": "2026-11-27",
+        "hours": 8,
+        "text": "Documented release \u00b7 Search"
+      }
+    ]
+  }
+]

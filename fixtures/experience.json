@@ -1,0 +1,258 @@
+[
+  {
+    "id": "dev-priya-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Reconciled reporting discrepancies between monthly sales dashboards and exported ledgers. Traced mismatched totals to source records and verified both outputs for identical date ranges.",
+    "developer": "dev-priya",
+    "source": "FIN-104"
+  },
+  {
+    "id": "dev-priya-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Compared month-end statement aggregates with the downloadable finance summaries and isolated where the reported amounts diverged.",
+    "developer": "dev-priya",
+    "source": "FIN-126"
+  },
+  {
+    "id": "dev-arjun-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Built the financial reporting calculations behind monthly revenue summaries and reconciled discrepancies between displayed totals and spreadsheet downloads.",
+    "developer": "dev-arjun",
+    "source": "FIN-087"
+  },
+  {
+    "id": "dev-arjun-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Developed ingestion jobs that validated account balances before publishing monthly reporting datasets.",
+    "developer": "dev-arjun",
+    "source": "DATA-208"
+  },
+  {
+    "id": "dev-rhea-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Investigated inconsistent numbers in sales visuals and finance extracts by comparing the same reporting period and tracing each calculation.",
+    "developer": "dev-rhea",
+    "source": "BI-219"
+  },
+  {
+    "id": "dev-rhea-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Implemented reconciliation checks across ledger summaries and month-end reports for customer statements.",
+    "developer": "dev-rhea",
+    "source": "BI-224"
+  },
+  {
+    "id": "dev-mira-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Checked why external billing exports disagreed with figures returned by a reconciliation API and validated differences against transaction records.",
+    "developer": "dev-mira",
+    "source": "INT-067"
+  },
+  {
+    "id": "dev-mira-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Developed retry handling for partner webhooks and supplied test payloads to client integration teams.",
+    "developer": "dev-mira",
+    "source": "INT-082"
+  },
+  {
+    "id": "dev-ira-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Verified monthly transaction extracts and reproduced a rounding mismatch between sales summaries and exported spreadsheets.",
+    "developer": "dev-ira",
+    "source": "QA-088"
+  },
+  {
+    "id": "dev-noor-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Diagnosed discrepancies in exported sales reports by reconciling period totals with data shown on the monthly dashboard.",
+    "developer": "dev-noor",
+    "source": "BI-139"
+  },
+  {
+    "id": "dev-leena-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Rebuilt focus management for a checkout dialog so keyboard users could select shipping options, escape the panel and return to the initiating form control.",
+    "developer": "dev-leena",
+    "source": "UX-091"
+  },
+  {
+    "id": "dev-leena-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Audited screen reader announcements and fixed missing accessible names in form fields.",
+    "developer": "dev-leena",
+    "source": "UX-094"
+  },
+  {
+    "id": "dev-owen-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Implemented predictable tab navigation and focus restoration for purchase forms and payment selection panels.",
+    "developer": "dev-owen",
+    "source": "WEB-185"
+  },
+  {
+    "id": "dev-owen-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Created reusable TypeScript input components with accessible validation messages and keyboard interaction tests.",
+    "developer": "dev-owen",
+    "source": "WEB-197"
+  },
+  {
+    "id": "dev-asha-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Built the interactive checkout form and added tests for opening and dismissing delivery option panels.",
+    "developer": "dev-asha",
+    "source": "WEB-163"
+  },
+  {
+    "id": "dev-asha-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Worked on tab sequencing in the contact information section of the purchase journey.",
+    "developer": "dev-asha",
+    "source": "WEB-171"
+  },
+  {
+    "id": "dev-jon-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Added automated deployment rollback when canary health checks failed, restoring the previous healthy build in staging.",
+    "developer": "dev-jon",
+    "source": "OPS-077"
+  },
+  {
+    "id": "dev-jon-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Recorded release revisions and validated that the delivery pipeline could recover a service after an unsuccessful rollout.",
+    "developer": "dev-jon",
+    "source": "OPS-101"
+  },
+  {
+    "id": "dev-neha-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Restored stable service versions automatically after readiness probes detected a faulty rollout.",
+    "developer": "dev-neha",
+    "source": "SRE-127"
+  },
+  {
+    "id": "dev-neha-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Implemented a staged delivery gate and tracked which release artifact was restored during recovery.",
+    "developer": "dev-neha",
+    "source": "SRE-130"
+  },
+  {
+    "id": "dev-sam-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Built service health probes and tested recovery to a known-good container version after a failed release.",
+    "developer": "dev-sam",
+    "source": "OPS-042"
+  },
+  {
+    "id": "dev-sam-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Monitored deployment outcomes and created alerts for failed staging health checks.",
+    "developer": "dev-sam",
+    "source": "OPS-052"
+  },
+  {
+    "id": "dev-kiara-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Implemented offline sync of mobile inventory changes with conflict resolution on Android.",
+    "developer": "dev-kiara",
+    "source": "MOB-093"
+  },
+  {
+    "id": "dev-kiara-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Optimised Android background scheduling and local persistence for field technicians.",
+    "developer": "dev-kiara",
+    "source": "MOB-097"
+  },
+  {
+    "id": "dev-evan-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Built incremental warehouse ingestion with late event handling and checkpoints for replayable ETL pipelines.",
+    "developer": "dev-evan",
+    "source": "DWH-031"
+  },
+  {
+    "id": "dev-evan-1-1",
+    "date": "2026-10-13",
+    "hours": 8,
+    "text": "Created a schema registry and managed backward-compatible event ingestion contracts.",
+    "developer": "dev-evan",
+    "source": "DWH-034"
+  },
+  {
+    "id": "Alia-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Built offline sync with retry queues and conflict resolution on Android",
+    "developer": "Alia",
+    "source": "Ali-103"
+  },
+  {
+    "id": "Kai-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Fixed duplicate uploads on reconnect after offline edits",
+    "developer": "Kai",
+    "source": "Kai-103"
+  },
+  {
+    "id": "Zara-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Implemented tenant access controls and permissions",
+    "developer": "Zara",
+    "source": "Zar-103"
+  },
+  {
+    "id": "Neil-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Resolved duplicate card charges using idempotency keys",
+    "developer": "Neil",
+    "source": "Nei-103"
+  },
+  {
+    "id": "Sara-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Replaced static customer fixtures with live API data",
+    "developer": "Sara",
+    "source": "Sar-103"
+  },
+  {
+    "id": "Max-0-1",
+    "date": "2026-10-06",
+    "hours": 8,
+    "text": "Optimized relevance in product search",
+    "developer": "Max",
+    "source": "Max-103"
+  }
+]

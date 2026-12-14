@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 from fastapi import HTTPException
-from .config import today, os
+from .config import today, os, MODE
 from .store import read
 from . import search
 
@@ -16,11 +16,16 @@ def dates(s):
     ]
 
 
-def roster(s, end=None):
+def roster(s, end=None, project=None):
     days = dates(s)
     plans = read("plans")
     result = []
-    for d in read("developers", "fiction").values():
+    if MODE == "azure":
+        from .company import real_roster
+        developers = real_roster(project)
+    else:
+        developers = list(read("developers", "fiction").values())
+    for d in developers:
         plan = plans.get(
             s["id"] + d["id"],
             dict(
@@ -103,25 +108,34 @@ RULES = {
 }
 
 
-def analyze(s, x, q):
+def analyze(s, x, q, project=None):
     end = str(q.deadline) if q.deadline else s["end"]
     if end and (end < s["start"] or s["end"] and end > s["end"]):
         raise HTTPException(422, "Choose a deadline within the sprint.")
     text = " ".join(x[k] for k in ("title", "description", "criteria"))[:4000]
     skills = [k for k, v in RULES.items() if any(w in text.lower() for w in v.split())]
     try:
-        hits = search.retrieve(text)
+        if MODE == "azure":
+            from .company import team, histories
+            import numpy as np
+            members = team() if project is None else team(project)
+            source = [e for member in members if member["verified"] for e in histories(member)]
+            vectors = search.encoder.encode_many([text] + [e["text"] for e in source]) if source else []
+            hits = sorted([(e, float(np.dot(vectors[0], v))) for e, v in zip(source, vectors[1:])], key=lambda pair: -pair[1])
+        else:
+            hits = search.retrieve(text)
     except Exception:
         raise HTTPException(
             503,
-            "Search unavailable. Check Elasticsearch, model download and index, then retry.",
+            "Search unavailable. Check the approved data source and local model, then retry.",
         ) from None
-    people = {d["id"]: d for d in roster(s, end)}
+    people = {d["id"]: d for d in roster(s, end, project)}
     rows = []
     for evidence, score in hits:
-        d = people.pop(evidence["developer"], None)
+        d = people.get(evidence["developer"])
         if not d or score < 0.34:
             continue
+        people.pop(evidence["developer"])
         growth = set(d["learning_goals"]) & set(skills)
         gaps = set(skills) - set(d["skills"])
         support = bool(growth & gaps)
@@ -152,6 +166,8 @@ def analyze(s, x, q):
                 + 0.01 * min(max(balance or 0, 0) / 8, 1),
             )
         )
+    for d in people.values():
+        rows.append(dict(d, evidence={'text': 'No relevant approved experience found. Confirm skills with the developer.', 'source': 'No matching evidence', 'date': ''}, balance=None, gaps=skills, growth=[], learner=False, reasons=['Confirm relevant experience', 'Confirm availability'] + (['Confirm effort'] if not q.effort else []), score=-1))
     rows.sort(key=lambda r: (-r["score"], r["id"]))
     guidance = {
         "Reporting": "Compare filters and time zones, then trace a sample row to the ledger. Which source is authoritative, and can the team access it?",
@@ -176,5 +192,5 @@ def analyze(s, x, q):
             "Which environments, data sources or other teams are needed?",
         ),
         picks=[r for r in rows if not r["reasons"]][:3],
-        others=[r for r in rows if r["reasons"]],
+        others=[r for r in rows if r["reasons"]] + [r for r in rows if not r["reasons"]][3:],
     )

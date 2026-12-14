@@ -73,22 +73,25 @@ export type Board = {
   offers: Offer[];
   days: string[];
   release: string | null;
+  project: string;
+  projects: { id: string; name: string; organization: string; team: string }[];
 };
 export type Week = {
   start: string;
   end: string;
-  entries: { date: string; text: string; hours: number }[];
+  entries: { date: string; text: string; hours: number | null }[];
 };
 export async function api<T>(path: string, data?: unknown): Promise<T> {
+  const project = typeof window !== "undefined" ? window.localStorage.getItem("projectpilot.project") : "";
   const r = await fetch(
     "http://127.0.0.1:8000/" + path,
     data
       ? {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(project ? { "X-Project": project } : {}) },
           body: JSON.stringify(data),
         }
-      : { cache: "no-store" },
+      : { cache: "no-store", headers: project ? { "X-Project": project } : undefined },
   );
   if (!r.ok) {
     const e = await r.json().catch(() => ({}));

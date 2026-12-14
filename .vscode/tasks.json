@@ -1,0 +1,23 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "ProjectPilot backend",
+			"type": "shell",
+			"command": "D:\\ProjectPilot-AI\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"uvicorn",
+				"service.app.main:app",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8000",
+				"--no-proxy-headers",
+				"--no-access-log"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

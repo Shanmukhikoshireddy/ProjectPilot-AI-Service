@@ -260,7 +260,7 @@ export default function Workspace() {
           <div className="source">
             <ShieldCheck />{" "}
             {b.mode === "demo" ? "Demo workspace" : "Azure · read only"}
-            <small>Simulated developer data</small>
+            <small>{b.mode === "demo" ? "Simulated developer data" : "Verified team members · capacity requires confirmation"}</small>
           </div>
           <div className="flex">
             <Avatar name="Delivery Manager" />
@@ -279,7 +279,7 @@ export default function Workspace() {
             <span className="tag green">
               {b.mode === "demo"
                 ? "● Demo data"
-                : "Live Azure work items · Simulated developer data"}
+                : "Live Azure work items · Company data"}
             </span>
             <button className="link" onClick={() => go(4)}>
               <Sparkles />
@@ -303,6 +303,21 @@ export default function Workspace() {
               </small>
             </div>
             <div className="flex">
+              {b.mode === "azure" && b.projects.length > 0 && (
+                <select
+                  aria-label="Project"
+                  value={b.project}
+                  onChange={(e) => {
+                    window.localStorage.setItem("projectpilot.project", e.target.value);
+                    go(page);
+                    run(() => refresh("", ""));
+                  }}
+                >
+                  {b.projects.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name} · {p.team}</option>
+                  ))}
+                </select>
+              )}
               <select
                 aria-label="Sprint"
                 value={sid}
@@ -438,7 +453,7 @@ export default function Workspace() {
             {page === 2 && (
               <>
                 <small>
-                  Simulated through sprint end · 8h per weekday · Pending offers
+                  Planning through sprint end · 8h per weekday · Pending offers
                   reserve no time.
                 </small>
                 <div className="panel list">
@@ -801,7 +816,7 @@ export default function Workspace() {
                 </summary>
                 {w.entries.map((e) => (
                   <p key={e.date}>
-                    {e.date} · {e.hours}h<br />
+                    {e.date} · {e.hours == null ? "Hours not evaluated" : `${e.hours}h`}<br />
                     {e.text}
                   </p>
                 ))}

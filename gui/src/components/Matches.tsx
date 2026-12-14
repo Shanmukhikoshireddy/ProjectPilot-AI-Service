@@ -26,14 +26,14 @@ export default function Matches({
   offer: (p: Pick) => void;
   disabled: boolean;
 }) {
-  function card(d: Pick, i: number) {
+  function card(d: Pick, i: number, top: boolean) {
     return (
       <article key={d.id} className="panel pad pop">
         <div className="flex">
           <Avatar name={d.name} />
           <div className="grow">
             <strong>
-              {!d.reasons.length && "#" + (i + 1) + " · "}
+              {top && !d.reasons.length && "#" + (i + 1) + " · "}
               {d.name}
             </strong>
             <small>{d.role}</small>
@@ -84,7 +84,7 @@ export default function Matches({
             offers, no hours reserved.
           </p>
         </details>
-        {!d.reasons.length && (
+        {top && !d.reasons.length && (
           <button
             className="primary"
             disabled={disabled}
@@ -119,11 +119,11 @@ export default function Matches({
             : "No sufficiently relevant experience found."}
         </p>
       )}
-      <div className="cards">{r.picks.map(card)}</div>
+      <div className="cards">{r.picks.map((d, i) => card(d, i, true))}</div>
       {r.others.length > 0 && (
         <details>
-          <summary>Conditional or unavailable · {r.others.length}</summary>
-          <div className="cards">{r.others.map(card)}</div>
+          <summary>Other candidates and constraints · {r.others.length}</summary>
+          <div className="cards">{r.others.map((d, i) => card(d, i, false))}</div>
         </details>
       )}
     </div>

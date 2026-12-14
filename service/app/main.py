@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field, ConfigDict
-from .config import MODE, today
+from .config import MODE, today, PROJECT_OPTIONS, ACTIVE_PROJECT, selected_project
 from .providers import sprints, items
 from .store import read, save
 from .planning import dates, roster, risk, analyze
@@ -27,7 +27,14 @@ async def local(req, next_handler):
         or req.headers.get("origin", origins[0]) not in origins
     ):
         return Response(status_code=403)
-    response = await next_handler(req)
+    try:
+        token = ACTIVE_PROJECT.set(selected_project(req.query_params.get("project") or req.headers.get("x-project", "")))
+    except ValueError:
+        return Response(status_code=422, content="Unknown approved project.")
+    try:
+        response = await next_handler(req)
+    finally:
+        ACTIVE_PROJECT.reset(token)
     response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -83,6 +90,8 @@ def workspace(sid: str = ""):
     return dict(
         mode=MODE,
         today=today(),
+        projects=PROJECT_OPTIONS,
+        project=selected_project()[1],
         options=options,
         s=s,
         days=dates(s),
@@ -101,6 +110,11 @@ def release(sid: str, q: Request):
 
 @app.get("/weeks/{person}")
 def weeks(person: str):
+    if MODE == "azure":
+        from .company import team, histories
+        member = next((m for m in team() if m["azure_id"] == person and m["verified"]), None)
+        if not member: raise HTTPException(404, "Verified team member not found.")
+        return [{"start": e["date"], "end": e["date"], "entries": [{"date":e["date"], "text":e["text"], "hours":None}]} for e in histories(member)]
     return sorted(
         [w for w in read("weeks", "fiction").values() if w["developer"] == person],
         key=lambda w: w["start"],
@@ -159,8 +173,6 @@ def analysis(sid: str, key: str, q: Request):
 
 @app.post("/offer/{sid}/{key}")
 def offer(sid: str, key: str, q: Request):
-    if MODE == "azure":
-        raise HTTPException(403, "Offers are disabled in Azure read-only mode.")
     s, x = context(sid, key, q)
     if not x["offerable"]:
         raise HTTPException(409, "Story is owned, closed or ineligible.")

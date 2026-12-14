@@ -2,7 +2,7 @@ from pymongo import MongoClient, ASCENDING
 from pymongo.errors import DuplicateKeyError
 from .config import os, fixture, SCOPE
 
-TABLES = ('developers', 'weeks', 'experience', 'plans', 'offers', 'manual', 'release')
+TABLES = ('developers', 'weeks', 'experience', 'plans', 'offers', 'manual', 'release', 'identity_mappings')
 client = MongoClient(os.environ['MONGODB_URI'], serverSelectionTimeoutMS=10000)
 db = client[os.getenv('MONGODB_DATABASE', 'projectpilot')]
 

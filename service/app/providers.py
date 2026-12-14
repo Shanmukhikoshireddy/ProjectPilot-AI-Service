@@ -3,35 +3,43 @@ from html import unescape
 from urllib.parse import quote
 from uuid import UUID
 from fastapi import HTTPException
-from .config import os, MODE, PROJECT, fixture
+from .config import os, MODE, PROJECT, ADO_API_VERSION, fixture, selected_project
 from .store import read
 
 
-def azure(operation, iteration=None, ids=None):
-    if not all(PROJECT) or not os.getenv("ADO_PAT"):
+def azure(operation, iteration=None, ids=None, skip=0, project=None):
+    """Read an Azure resource; this module intentionally has no write API."""
+    current = selected_project(project)
+    if not all(current) or not os.getenv("ADO_PAT"):
         raise HTTPException(
             503, "Configure the approved organization, project, team and read PAT."
         )
-    org, project, team = map(lambda x: quote(x, safe=""), PROJECT)
-    base = f"https://dev.azure.com/{org}/{project}/"
+    org, project_name, team = map(lambda x: quote(x, safe=""), current)
+    base = f"https://dev.azure.com/{org}/{project_name}/"
     path = team + "/_apis/work/teamsettings/iterations"
     body = None
+    method = "GET"
     if operation == "items":
         try:
             path += "/" + str(UUID(iteration)) + "/workitems"
         except (ValueError, TypeError):
             raise HTTPException(422, "Invalid iteration ID.") from None
+    elif operation == "members":
+        path = f"_apis/projects/{project_name}/teams/{team}/members"
+        base = f"https://dev.azure.com/{org}/"
     elif operation == "batch":
         path = "_apis/wit/workitemsbatch"
         body = {"ids": ids, "$expand": "Relations", "errorPolicy": "Omit"}
+        # Azure's batch read endpoint requires POST, but does not mutate work items.
+        method = "POST"
     elif operation != "sprints":
         raise ValueError("Unsupported Azure operation")
     try:
         r = httpx.request(
-            "POST" if body else "GET",
+            method,
             base + path,
             json=body,
-            params={"api-version": "7.1"},
+            params={"api-version": ADO_API_VERSION, **({"$top": 100, "$skip": skip} if operation == "members" else {})},
             auth=("", os.environ["ADO_PAT"]),
             timeout=18,
             follow_redirects=False,
@@ -52,7 +60,7 @@ def azure(operation, iteration=None, ids=None):
         ) from None
 
 
-def sprints():
+def sprints(project=None):
     if MODE == "demo":
         return fixture("sprints")
     return [
@@ -63,7 +71,7 @@ def sprints():
             start=(r["attributes"].get("startDate") or "")[:10],
             end=(r["attributes"].get("finishDate") or "")[:10],
         )
-        for r in azure("sprints")["value"]
+        for r in azure("sprints", project=project)["value"]
     ]
 
 
@@ -71,19 +79,19 @@ def clean(value):
     return unescape(re.sub("<[^>]*>", " ", str(value or ""))).strip()
 
 
-def items(s):
+def items(s, project=None):
     if MODE == "demo":
         return [
             x
             for x in fixture("stories") + list(read("manual").values())
             if x["sprint"] == s["id"]
         ]
-    links = azure("items", s["id"])["workItemRelations"]
+    links = azure("items", s["id"], project=project)["workItemRelations"]
     ids = sorted({l["target"]["id"] for l in links if l.get("target")})
     output = []
     for i in range(0, len(ids), 200):
         batch = ids[i : i + 200]
-        rows = azure("batch", ids=batch)["value"]
+        rows = azure("batch", ids=batch, project=project)["value"]
         if sorted(x["id"] for x in rows) != batch:
             raise HTTPException(
                 503, "Incomplete Azure records. Refresh before planning."
@@ -93,7 +101,7 @@ def items(s):
             required = ("System.TeamProject", "System.IterationPath", "System.Title", "System.WorkItemType", "System.State")
             if any(k not in f for k in required):
                 raise HTTPException(503, "Azure returned incomplete work item fields.")
-            if f["System.TeamProject"].casefold() != PROJECT[1].casefold():
+            if f["System.TeamProject"].casefold() != selected_project(project)[1].casefold():
                 raise HTTPException(403, "Outside approved project.")
             if f["System.IterationPath"] != s["path"]:
                 continue

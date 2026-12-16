@@ -26,6 +26,116 @@ export default function Matches({
   offer: (p: Pick) => void;
   disabled: boolean;
 }) {
+  if (r.groups) {
+    const all = [...r.picks, ...r.others];
+    const technical = all.filter((d) => d.stream);
+    const ready = technical.filter((d) => !d.reasons.length);
+    return (
+      <section className="stack pop" aria-label="Experience comparison">
+        <article className="panel pad">
+          <h3>{r.summary}</h3>
+          <p>
+            {r.assigned
+              ? "Already assigned. Use these matches for support or review."
+              : "Review candidates with the team before assignment."}
+          </p>
+          <strong>
+            {technical.length} experience matches · {ready.length} pass planning
+            checks
+          </strong>
+          {!!r.contacts?.length && (
+            <p>Requirements contact · {r.contacts.join(", ")}</p>
+          )}
+          <p>
+            {r.skills.join(" · ") ||
+              "Confirm functional requirements with the team."}
+          </p>
+          {r.notes?.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
+          {technical.some((d) => d.reasons.includes("Confirm effort")) && (
+            <p>Enter confirmed hours above and run again to check capacity.</p>
+          )}
+          {technical.some((d) => d.net == null) && (
+            <p>
+              Confirm commitments in Team workload. Unknown capacity stays
+              unconfirmed.
+            </p>
+          )}
+          <small>
+            Technical fit is a provisional score out of 100. Up to three matches
+            per workstream. Hours apply to the full effort entered above. A past
+            assignment alone does not prove proficiency.
+          </small>
+        </article>
+        {Object.entries(r.groups).map(([stream, rows]) => (
+          <section key={stream}>
+            <h3>
+              {stream} · {rows.length} {r.technologies?.[stream] || ""}
+            </h3>
+            {!rows.length && (
+              <p>No matching work recorded for this workstream.</p>
+            )}
+            <div className="cards">
+              {rows.map((d) => (
+                <article key={d.id} className="panel pad">
+                  <strong>{d.name}</strong>
+                  <small>
+                    {d.profile?.role || d.role} · {d.profile?.tracks.join(", ")}
+                  </small>
+                  <strong>Technical fit · {d.score}/100</strong>
+                  <p>{d.matched?.join(" · ") || "Similar description only"}</p>
+                  <strong>
+                    {d.net == null
+                      ? "Availability unknown"
+                      : hrs(d.net) + " free"}
+                  </strong>
+                  {d.balance != null && (
+                    <span> · {hrs(d.balance)} after work</span>
+                  )}
+                  <p>
+                    {d.reasons.join(" · ") ||
+                      "Planning checks passed. Review with manager."}
+                  </p>
+                  <details>
+                    <summary>Review evidence</summary>
+                    {(d.examples || [d.evidence]).map((e, i) => (
+                      <div key={i}>
+                        <small>
+                          {e.source} · {e.date}
+                        </small>
+                        <p style={{ overflowWrap: "anywhere" }}>{e.text}</p>
+                      </div>
+                    ))}
+                    {!!d.gaps.length && (
+                      <p>Check coverage of {d.gaps.join(", ")}</p>
+                    )}
+                  </details>
+                </article>
+              ))}
+            </div>
+            <details className="panel pad">
+              <summary>Review exclusions · {stream}</summary>
+              {r.exclusions?.[stream]?.map((p, i) => (
+                <p key={i}>
+                  {p.name} · {p.reason}
+                </p>
+              ))}
+            </details>
+          </section>
+        ))}
+        <details className="panel pad">
+          <summary>All team members · {all.length}</summary>
+          {all.map((d) => (
+            <p key={d.id}>
+              {d.name} · {d.stream || "No confirmed match"} ·{" "}
+              {d.reasons.join(", ") || "Planning checks passed"}
+            </p>
+          ))}
+        </details>
+      </section>
+    );
+  }
   function card(d: Pick, i: number, top: boolean) {
     return (
       <article key={d.id} className="panel pad pop">
@@ -122,8 +232,12 @@ export default function Matches({
       <div className="cards">{r.picks.map((d, i) => card(d, i, true))}</div>
       {r.others.length > 0 && (
         <details>
-          <summary>Other candidates and constraints · {r.others.length}</summary>
-          <div className="cards">{r.others.map((d, i) => card(d, i, false))}</div>
+          <summary>
+            Other candidates and constraints · {r.others.length}
+          </summary>
+          <div className="cards">
+            {r.others.map((d, i) => card(d, i, false))}
+          </div>
         </details>
       )}
     </div>

@@ -118,7 +118,10 @@ def items(s, project=None):
                         or f.get("Microsoft.VSTS.TCM.ReproSteps")
                     ),
                     criteria=clean(f.get(ms + "AcceptanceCriteria")),
+                    ownerName=(f["System.AssignedTo"].get("displayName") if isinstance(f.get("System.AssignedTo"),dict) else None),
+                    childIds=[link.get("url","").rstrip("/").split("/")[-1] for link in r.get("relations",[]) if link.get("rel")=="System.LinkTypes.Hierarchy-Forward"],
                     owned=bool(f.get("System.AssignedTo")),
+                    assignee=(f["System.AssignedTo"].get("id") if isinstance(f.get("System.AssignedTo"),dict) else None),
                     critical=str(f.get(ms + "Severity", "")).startswith("1"),
                     urgent=f.get(ms + "Priority") == 1,
                     blocked="blocked" in tags,
@@ -130,4 +133,7 @@ def items(s, project=None):
                     revision=r["rev"],
                 )
             )
+    lookup={r["id"]:r for r in output}
+    for row in output:
+        row["children"]=[{k:lookup[key][k] for k in ("id","title","state","kind","ownerName","remaining")} for key in row["childIds"] if key in lookup]
     return output

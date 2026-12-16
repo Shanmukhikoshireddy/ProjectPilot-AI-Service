@@ -16,13 +16,13 @@ def dates(s):
     ]
 
 
-def roster(s, end=None, project=None):
+def roster(s, end=None, project=None, members=None):
     days = dates(s)
     plans = read("plans")
     result = []
     if MODE == "azure":
         from .company import real_roster
-        developers = real_roster(project)
+        developers = real_roster(project, members) if members is not None else real_roster(project)
     else:
         developers = list(read("developers", "fiction").values())
     for d in developers:
@@ -108,7 +108,7 @@ RULES = {
 }
 
 
-def analyze(s, x, q, project=None):
+def analyze(s, x, q, project=None, rows=(), options=()):
     end = str(q.deadline) if q.deadline else s["end"]
     if end and (end < s["start"] or s["end"] and end > s["end"]):
         raise HTTPException(422, "Choose a deadline within the sprint.")
@@ -116,14 +116,11 @@ def analyze(s, x, q, project=None):
     skills = [k for k, v in RULES.items() if any(w in text.lower() for w in v.split())]
     try:
         if MODE == "azure":
-            from .company import team, histories
-            import numpy as np
-            members = team() if project is None else team(project)
-            source = [e for member in members if member["verified"] for e in histories(member)]
-            vectors = search.encoder.encode_many([text] + [e["text"] for e in source]) if source else []
-            hits = sorted([(e, float(np.dot(vectors[0], v))) for e, v in zip(source, vectors[1:])], key=lambda pair: -pair[1])
-        else:
-            hits = search.retrieve(text)
+            from .matching import recommend
+            return recommend(s,x,q,end,project,roster,search.encoder,rows,options)
+        hits = search.retrieve(text)
+    except HTTPException:
+        raise
     except Exception:
         raise HTTPException(
             503,

@@ -16,7 +16,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_methods=["GET", "POST"],
-    allow_headers=["content-type"],
+    allow_headers=["content-type", "X-Project"],
 )
 
 
@@ -75,6 +75,12 @@ class Story(Input):
     kind: str = Field(pattern="^(Bug|Story)$")
 
 
+from .team_roles import configuration, persist, Update, workload
+
+@app.post("/team-config")
+def update_team(payload: Update):
+    return persist(payload)
+
 @app.get("/workspace")
 def workspace(sid: str = ""):
     options = sprints()
@@ -87,7 +93,10 @@ def workspace(sid: str = ""):
             (r for r in options if r["start"] <= str(today()) <= r["end"]), options[0]
         )
     )
+    rows=list(map(risk,items(s)))
+    cfg=configuration() if MODE=="azure" else {}
     return dict(
+        settings=cfg.get("settings"),configRevision=cfg.get("revision"),
         mode=MODE,
         today=today(),
         projects=PROJECT_OPTIONS,
@@ -95,9 +104,9 @@ def workspace(sid: str = ""):
         options=options,
         s=s,
         days=dates(s),
-        people=roster(s),
+        people=workload(roster(s),rows),
         release=read("release").get(s["id"]),
-        items=list(map(risk, items(s))),
+        items=rows,
         offers=[o for o in read("offers").values() if o["sid"] == s["id"]],
     )
 
@@ -159,21 +168,25 @@ def manual(sid: str, q: Story):
 
 
 def context(sid, key, q):
-    s = find(sprints(), sid)
-    x = risk(find(items(s), key))
+    options = sprints()
+    s = find(options, sid)
+    rows = items(s)
+    x = risk(find(rows, key))
     if x.get("revision") != q.revision:
         raise HTTPException(409, "Story changed. Refresh first.")
-    return s, x
+    return s, x, rows, options
 
 
 @app.post("/analysis/{sid}/{key}")
 def analysis(sid: str, key: str, q: Request):
-    return analyze(*context(sid, key, q), q)
+    s,x,rows,options = context(sid,key,q)
+    return analyze(s,x,q,rows=rows,options=options)
 
 
 @app.post("/offer/{sid}/{key}")
 def offer(sid: str, key: str, q: Request):
-    s, x = context(sid, key, q)
+    if MODE != "demo": raise HTTPException(403,"Azure offers are disabled.")
+    s, x, _, _ = context(sid, key, q)
     if not x["offerable"]:
         raise HTTPException(409, "Story is owned, closed or ineligible.")
     person = find(analyze(s, x, q)["picks"], q.recipient)

@@ -31,6 +31,8 @@ import {
   fmt,
 } from "../src/services/api";
 import Overview, { Row } from "../src/components/Overview";
+import TeamConfiguration from "../src/components/TeamConfiguration";
+import { staffingAnswer } from "../src/services/answers";
 import Matches, { Avatar } from "../src/components/Matches";
 const titles = [
   "Overview",
@@ -66,6 +68,7 @@ export default function Workspace() {
     [answer, A] = useState(""),
     [inbox, N] = useState(""),
     [notice, Z] = useState("");
+  const [analyzing, setAnalyzing] = useState(false);
   async function run(fn: () => Promise<void>) {
     B(true);
     E("");
@@ -172,6 +175,14 @@ export default function Workspace() {
       </label>
     </div>
   );
+  async function analyzeItem() {
+    setAnalyzing(true);
+    try {
+      return await api<Result>("analysis/" + path, payload);
+    } finally {
+      setAnalyzing(false);
+    }
+  }
   async function ask(text: string) {
     A("");
     const q = text.toLowerCase();
@@ -194,7 +205,12 @@ export default function Workspace() {
           .map((i) => "#" + i.id + " " + i.title + "\n" + i.warnings.join(" "))
           .join("\n\n") || "No matching warning.";
     else if (x && /why|who|time|recommend|excluded/.test(q)) {
-      const res = await api<Result>("analysis/" + path, payload);
+      const res = await analyzeItem();
+      if (res.groups) {
+        R(res);
+        A(text + "\n\n" + staffingAnswer(res, q));
+        return;
+      }
       R(res);
       reply =
         "For #" +
@@ -231,7 +247,7 @@ export default function Workspace() {
     <div inert={busy} aria-busy={busy}>
       {busy && (
         <div className="loading" role="status">
-          Working…
+          {analyzing ? "Checking experience and capacity…" : "Working…"}
         </div>
       )}
       <aside>
@@ -260,7 +276,11 @@ export default function Workspace() {
           <div className="source">
             <ShieldCheck />{" "}
             {b.mode === "demo" ? "Demo workspace" : "Azure · read only"}
-            <small>{b.mode === "demo" ? "Simulated developer data" : "Verified team members · capacity requires confirmation"}</small>
+            <small>
+              {b.mode === "demo"
+                ? "Simulated developer data"
+                : "Confirm team membership and capacity"}
+            </small>
           </div>
           <div className="flex">
             <Avatar name="Delivery Manager" />
@@ -308,13 +328,18 @@ export default function Workspace() {
                   aria-label="Project"
                   value={b.project}
                   onChange={(e) => {
-                    window.localStorage.setItem("projectpilot.project", e.target.value);
+                    window.localStorage.setItem(
+                      "projectpilot.project",
+                      e.target.value,
+                    );
                     go(page);
                     run(() => refresh("", ""));
                   }}
                 >
                   {b.projects.map((p) => (
-                    <option key={p.id} value={p.id}>{p.name} · {p.team}</option>
+                    <option key={p.id} value={p.id}>
+                      {p.name} · {p.team}
+                    </option>
                   ))}
                 </select>
               )}
@@ -412,8 +437,38 @@ export default function Workspace() {
                     <div>
                       Acceptance criteria · {x.criteria || "Not provided"}
                     </div>
+                    {x.ownerName && <strong>Assigned to {x.ownerName}</strong>}
+                    {!!x.childIds?.length && (
+                      <details>
+                        <summary>
+                          Child work items · {x.childIds.length}
+                        </summary>
+                        {x.children?.map((c) => (
+                          <p key={c.id}>
+                            #{c.id} · {c.title} · {c.state} ·{" "}
+                            {c.ownerName || "Owner unconfirmed"} ·{" "}
+                            {hrs(c.remaining)} remaining
+                          </p>
+                        ))}
+                        {x.childIds
+                          .filter((k) => !x.children?.some((c) => c.id === k))
+                          .map((k) => (
+                            <p key={k}>
+                              #{k} · Outside current sprint view or unavailable
+                            </p>
+                          ))}
+                      </details>
+                    )}
                     {!!x.links?.length && (
-                      <small>Linked relationships · {x.links.join(", ")}</small>
+                      <small>
+                        Parent links ·{" "}
+                        {
+                          x.links.filter((t) => t.endsWith("Hierarchy-Reverse"))
+                            .length
+                        }{" "}
+                        · Development links ·{" "}
+                        {x.links.filter((t) => t === "ArtifactLink").length}
+                      </small>
                     )}
                     {x.warnings.length > 0 && (
                       <div className="amber pad">{x.warnings.join(" ")}</div>
@@ -421,27 +476,32 @@ export default function Workspace() {
                     {fields}
                     <button
                       className="primary"
+                      disabled={busy}
                       onClick={() =>
                         run(async () => {
                           clear();
-                          R(await api("analysis/" + path, payload));
+                          R(await analyzeItem());
                         })
                       }
                     >
                       <Sparkles />
                       Analyze and recommend
                     </button>
-                    {b.mode === "azure" ? "Azure mode is read-only. Offers are disabled." : pending
-                      ? "Pending offer · " + pending.name
-                      : !x.offerable
-                        ? "Offers disabled for owned, closed or unsupported items."
-                        : null}
+                    {b.mode === "azure"
+                      ? "Azure mode is read-only. Offers are disabled."
+                      : pending
+                        ? "Pending offer · " + pending.name
+                        : !x.offerable
+                          ? "Offers disabled for owned, closed or unsupported items."
+                          : null}
                   </section>
                   {r && (
                     <Matches
                       b={b}
                       r={r}
-                      disabled={b.mode !== "demo" || !x.offerable || !!pending || !end}
+                      disabled={
+                        b.mode !== "demo" || !x.offerable || !!pending || !end
+                      }
                       offer={(d) => {
                         C(d);
                         M("Offer story");
@@ -452,6 +512,15 @@ export default function Workspace() {
               ))}
             {page === 2 && (
               <>
+                {b.mode === "azure" && b.settings && (
+                  <TeamConfiguration
+                    key={b.project + "/" + b.configRevision}
+                    b={b}
+                    suggestions={r?.suggestions}
+                    refresh={() => refresh()}
+                    run={run}
+                  />
+                )}
                 <small>
                   Planning through sprint end · 8h per weekday · Pending offers
                   reserve no time.
@@ -487,7 +556,19 @@ export default function Workspace() {
                         <span className="grow">
                           <strong>{d.name}</strong>
                           <small>
-                            {d.team} · {d.role}
+                            {d.team} · {d.profile?.role || d.role} ·{" "}
+                            {d.profile?.tracks.join(", ")}
+                            {d.adoWork && (
+                              <span>
+                                {" "}
+                                · {d.adoWork.tasks} open tasks ·{" "}
+                                {d.adoWork.hours}h recorded ·{" "}
+                                {d.adoWork.missing} missing estimates
+                              </span>
+                            )}
+                            {d.capacityConflict && (
+                              <span> · Recheck commitment hours</span>
+                            )}
                           </small>
                         </span>
                         <small>
@@ -816,7 +897,9 @@ export default function Workspace() {
                 </summary>
                 {w.entries.map((e) => (
                   <p key={e.date}>
-                    {e.date} · {e.hours == null ? "Hours not evaluated" : `${e.hours}h`}<br />
+                    {e.date} ·{" "}
+                    {e.hours == null ? "Hours not evaluated" : `${e.hours}h`}
+                    <br />
                     {e.text}
                   </p>
                 ))}

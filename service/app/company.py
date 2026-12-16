@@ -7,7 +7,7 @@ from bson import ObjectId
 from pymongo import MongoClient
 from pymongo.read_preferences import ReadPreference
 from fastapi import HTTPException
-from .config import PROJECT
+from .config import PROJECT, selected_project
 from .store import read
 from .providers import azure
 
@@ -98,7 +98,7 @@ def company_db():
         raise HTTPException(503, 'Configure the company read-only MongoDB connection and database.')
     return MongoClient(
         uri,
-        serverSelectionTimeoutMS=10000,
+        serverSelectionTimeoutMS=10000, socketTimeoutMS=15000,
         appname='ProjectPilotReadOnly',
         read_preference=ReadPreference.SECONDARY_PREFERRED,
     )[name]
@@ -199,9 +199,9 @@ def histories(member):
     except Exception: raise HTTPException(503, 'Unable to read approved company timesheets.') from None
 
 
-def real_roster(project=None):
+def real_roster(project=None, members=None):
     result = []
-    for m in (team() if project is None else team(project)):
+    for m in (members if members is not None else team(project)):
         # Keep current Azure team members visible even before identity approval.
         # Unverified members intentionally expose no company-directory fields and
         # remain ineligible for evidence-based recommendations.
@@ -209,5 +209,6 @@ def real_roster(project=None):
         skills = e.get('skills') if isinstance(e.get('skills'), list) else []
         goals = e.get('learningGoals') if isinstance(e.get('learningGoals'), list) else []
         designation = ((e.get('job') or {}).get('designation') or {}).get('title') if isinstance(e.get('job'), dict) else None
-        result.append({'id':m['azure_id'], 'name':m['name'], 'team':PROJECT[2], 'role':str(e.get('role') or designation or ('Needs identity confirmation' if not m['verified'] else 'Team member')), 'skills':[x for x in skills if isinstance(x,str)], 'learning_goals':[x for x in goals if isinstance(x,str)], 'support':None, 'hours':None})
-    return result
+        result.append({'_employee_key':employee_key(e) if e else None,'id':m['azure_id'], 'name':m['name'], 'team':selected_project(project)[2], 'role':str(e.get('role') or designation or ('Needs identity confirmation' if not m['verified'] else 'Team member')), 'skills':[x for x in skills if isinstance(x,str)], 'learning_goals':[x for x in goals if isinstance(x,str)], 'support':None, 'hours':None})
+    from .team_roles import assign_profiles
+    return assign_profiles(result)

@@ -14,8 +14,22 @@ export type Item = {
   effort: number | null;
   revision?: number;
   links?: string[];
+  ownerName?: string;
+  childIds?: string[];
+  children?: Array<{
+    id: string;
+    title: string;
+    state: string;
+    ownerName?: string;
+    remaining: number | null;
+  }>;
 };
+export type Profile = { role: string; tracks: string[]; enabled: boolean };
 export type Dev = {
+  profile?: Profile;
+  mapped?: boolean;
+  capacityConflict?: boolean;
+  adoWork?: { tasks: number; hours: number; missing: number } | null;
   id: string;
   name: string;
   role: string;
@@ -36,6 +50,10 @@ export type Dev = {
   };
 };
 export type Pick = Dev & {
+  score?: number;
+  examples?: Array<{ text: string; source: string; date: string }>;
+  matched?: string[];
+  stream?: string;
   balance: number | null;
   growth: string[];
   gaps: string[];
@@ -44,6 +62,13 @@ export type Pick = Dev & {
   evidence: { text: string; date: string; source: string };
 };
 export type Result = {
+  suggestions?: Record<string, string[]>;
+  contacts?: string[];
+  technologies?: Record<string, string>;
+  exclusions?: Record<string, Array<{ name: string; reason: string }>>;
+  groups?: Record<string, Pick[]>;
+  notes?: string[];
+  assigned?: boolean;
   summary: string;
   outcome: string;
   skills: string[];
@@ -64,6 +89,8 @@ export type Offer = {
   snapshot: Pick;
 };
 export type Board = {
+  settings?: { frontend: string; backend: string };
+  configRevision?: number;
   mode: string;
   today: string;
   s: Sprint;
@@ -82,27 +109,53 @@ export type Week = {
   entries: { date: string; text: string; hours: number | null }[];
 };
 export async function api<T>(path: string, data?: unknown): Promise<T> {
-  const project = typeof window !== "undefined" ? window.localStorage.getItem("projectpilot.project") : "";
-  const r = await fetch(
-    "http://127.0.0.1:8000/" + path,
-    data
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...(project ? { "X-Project": project } : {}) },
-          body: JSON.stringify(data),
-        }
-      : { cache: "no-store", headers: project ? { "X-Project": project } : undefined },
+  const project =
+    typeof window !== "undefined"
+      ? window.localStorage.getItem("projectpilot.project")
+      : "";
+  const controller = new AbortController();
+  const timer = setTimeout(
+    () => controller.abort(),
+    path.startsWith("analysis/") ? 90000 : 45000,
   );
-  if (!r.ok) {
-    const e = await r.json().catch(() => ({}));
-    throw Error(
-      typeof e.detail === "string"
-        ? e.detail
-        : (e.detail?.[0]?.msg ??
-            "Service unavailable. Check database and retry."),
+  try {
+    const r = await fetch(
+      "http://127.0.0.1:8000/" + path,
+      data
+        ? {
+            signal: controller.signal,
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(project ? { "X-Project": project } : {}),
+            },
+            body: JSON.stringify(data),
+          }
+        : {
+            signal: controller.signal,
+            cache: "no-store",
+            headers: project ? { "X-Project": project } : undefined,
+          },
     );
+    if (!r.ok) {
+      const e = await r.json().catch(() => ({}));
+      throw Error(
+        typeof e.detail === "string"
+          ? e.detail
+          : (e.detail?.[0]?.msg ??
+              "Service unavailable. Check database and retry."),
+      );
+    }
+    return await r.json();
+  } catch (error) {
+    if (controller.signal.aborted)
+      throw new Error(
+        "Request timed out. The server may still be processing. Refresh before retrying.",
+      );
+    throw error;
+  } finally {
+    clearTimeout(timer);
   }
-  return r.json();
 }
 export const hrs = (h: number | null) => (h == null ? "Unknown" : h + "h");
 export const fmt = (x: string) =>

@@ -199,6 +199,31 @@ def histories(member):
     except Exception: raise HTTPException(503, 'Unable to read approved company timesheets.') from None
 
 
+def timesheet_context(user_email=None, include_all=False, start=None, end=None):
+    """Return approved timesheet evidence for RAG; this function only reads company data."""
+    result = []
+    requested = normalized_email(user_email)
+    for member in team():
+        if not member.get('verified'):
+            continue
+        employee_email = email_of(member.get('employee') or {})
+        if not include_all and employee_email != requested:
+            continue
+        for entry in histories(member)[-20:]:
+            entry_date = str(entry.get('date', ''))
+            if start and entry_date < start:
+                continue
+            if end and entry_date > end:
+                continue
+            result.append({
+                'developer': member.get('name', member.get('azure_id', '')),
+                'date': entry_date,
+                'text': entry.get('text', ''),
+                'source': 'Approved company timesheet',
+            })
+    return result
+
+
 def real_roster(project=None, members=None):
     result = []
     for m in (members if members is not None else (team() if project is None else team(project))):

@@ -128,9 +128,9 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
       "http://127.0.0.1:8000/" + path,
       data
         ? {
-          signal: controller.signal,
-          method: "POST",
-          credentials: "include",
+            signal: controller.signal,
+            method: "POST",
+            credentials: "include",
             headers: {
               "Content-Type": "application/json",
               ...(project ? { "X-Project": project } : {}),
@@ -163,6 +163,24 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
   } finally {
     clearTimeout(timer);
   }
+}
+export async function deleteApi<T>(path: string): Promise<T> {
+  const project =
+    typeof window !== "undefined"
+      ? window.localStorage.getItem("projectpilot.project")
+      : "";
+  const r = await fetch("http://127.0.0.1:8000/" + path, {
+    method: "DELETE",
+    credentials: "include",
+    headers: project ? { "X-Project": project } : undefined,
+  });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    throw Error(
+      typeof e.detail === "string" ? e.detail : "Unable to delete chat.",
+    );
+  }
+  return await r.json();
 }
 export const hrs = (h: number | null) => (h == null ? "Unknown" : h + "h");
 export const fmt = (x: string) =>

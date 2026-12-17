@@ -1,4 +1,5 @@
 from datetime import date, datetime, timezone
+import re
 from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Response, Request as FastRequest
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,6 +11,8 @@ from .store import read, save
 from .planning import dates, roster, risk, analyze
 from .auth import find_user, create_session, session_user, upsert_user, public_user
 from .notifications import notify_offer
+from .rag import answer as rag_answer, chats as rag_chats, create_chat as rag_create_chat, delete_chat as rag_delete_chat, documents as rag_documents, history as rag_history, save_document, save_history
+from .observations import collect_observations, context as observation_context, list_observations, observation_config
 
 app = FastAPI()
 origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
@@ -18,7 +21,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["content-type", "X-Project"],
 )
 
@@ -84,6 +87,17 @@ class Credentials(Input):
     name: str = Field("", max_length=120)
 
 
+class RagDocument(Input):
+    name: str = Field(min_length=1, max_length=180)
+    content: str = Field(min_length=1, max_length=2_000_000)
+
+
+class RagQuestion(Input):
+    question: str = Field(min_length=2, max_length=4000)
+    history: list[dict] = Field(default_factory=list, max_length=12)
+    chat_id: str | None = Field(default=None, max_length=80)
+
+
 def logged_user(req: FastRequest):
     user = session_user(req.cookies.get('pp_session'))
     if not user:
@@ -118,6 +132,107 @@ def me(req: FastRequest):
 def logout(response: Response):
     response.delete_cookie('pp_session')
     return {'ok': True}
+
+
+@app.get('/rag/documents')
+def rag_list(req: FastRequest):
+    logged_user(req)
+    return rag_documents()
+
+
+@app.get('/rag/history')
+def rag_chat_history(req: FastRequest):
+    user = logged_user(req)
+    return rag_history(user['email'], req.query_params.get('chat_id'))
+
+
+@app.get('/rag/chats')
+def rag_chat_list(req: FastRequest):
+    user = logged_user(req)
+    return rag_chats(user['email'])
+
+
+@app.post('/rag/chats')
+def rag_chat_create(req: FastRequest):
+    user = logged_user(req)
+    return rag_create_chat(user['email'])
+
+
+@app.delete('/rag/chats/{chat_id}')
+def rag_chat_delete(chat_id: str, req: FastRequest):
+    user = logged_user(req)
+    if not rag_delete_chat(user['email'], chat_id):
+        raise HTTPException(404, 'Chat not found.')
+    return {'ok': True, 'chat_id': chat_id}
+
+
+@app.post('/rag/documents')
+def rag_upload(q: RagDocument, req: FastRequest):
+    user = logged_user(req)
+    if user['role'] != 'manager':
+        raise HTTPException(403, 'Only the manager can upload project documents.')
+    return save_document(q.name, q.content)
+
+
+@app.get('/observations')
+def observations_list(req: FastRequest):
+    logged_user(req)
+    return {"config": observation_config(), "observations": list_observations()}
+
+
+@app.post('/observations/refresh')
+def observations_refresh(req: FastRequest):
+    user = logged_user(req)
+    if user['role'] != 'manager':
+        raise HTTPException(403, 'Only the manager can refresh approved application observations.')
+    rows = collect_observations()
+    return {"config": observation_config(), "observations": rows, "count": len(rows)}
+
+
+@app.post('/rag/chat')
+def rag_chat(q: RagQuestion, req: FastRequest):
+    user = logged_user(req)
+    options = sprints()
+    sprint = next((s for s in options if s['start'] <= str(today()) <= s['end']), options[0])
+    sprint_reference = re.search(r'\bsprint[- ]\d{2}-\d{2}\b', q.question, re.IGNORECASE)
+    if sprint_reference:
+        sprint = next((s for s in options if s['name'].casefold() == sprint_reference.group(0).replace(' ', '-').casefold()), sprint)
+    project = selected_project()[1]
+    chat_id = q.chat_id or rag_create_chat(user['email'])['id']
+    previous = rag_history(user['email'], chat_id)
+    try:
+        from .company import timesheet_context
+        timesheets = timesheet_context(user['email'], include_all=user['role'] == 'manager', start=sprint['start'], end=sprint['end'])
+    except HTTPException:
+        timesheets = []
+    rows = items(sprint)
+    observations = observation_context(q.question)
+    assignment_question = bool(re.search(r'\b(my|mine|assigned|assignment|user stories?|tasks?)\b', q.question, re.IGNORECASE))
+    if user['role'] == 'developer' and assignment_question:
+        email = user['email'].casefold()
+        assigned_rows = []
+        for row in rows:
+            if row.get('kind', '').casefold() == 'task':
+                if (row.get('assignee_email') or '').casefold() == email:
+                    assigned_rows.append(row)
+                continue
+            matching_children = [child for child in row.get('children', []) if (child.get('assignee_email') or '').casefold() == email]
+            if (row.get('assignee_email') or '').casefold() == email or matching_children:
+                assigned_rows.append(dict(row, children=matching_children))
+        if re.search(r'user stor', q.question, re.IGNORECASE):
+            assigned_rows = [row for row in assigned_rows if row.get('kind', '').casefold() not in {'task', 'bug'}]
+        rows = assigned_rows
+    rag_question = f"Authenticated user: {user.get('name') or user['email']}\nUser question: {q.question}"
+    if not observations:
+        rag_question += "\nNo matching approved-application observation snapshot is available. Do not claim that the deployed application implements the feature. State that deployment evidence is unavailable and separate Azure requirements/test cases from runtime evidence."
+    if assignment_question and user['role'] == 'developer':
+        rag_question += "\nThis is a strict assignment lookup. List only items in the filtered Azure assignment evidence; if it is empty, say no matching Azure assignments were found."
+    result = rag_answer(rag_question, rows, project, sprint['name'], previous, timesheets, observations)
+    conversation = previous + [{'role': 'user', 'text': q.question}, {'role': 'assistant', 'text': result['answer'], 'sources': result.get('sources', [])}]
+    save_history(user['email'], chat_id, conversation)
+    result['history'] = conversation[-40:]
+    result['chat_id'] = chat_id
+    return result
 
 
 @app.get('/developer/work')

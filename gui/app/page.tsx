@@ -19,6 +19,7 @@ import {
   MessageSquare,
   ArrowUpRight,
   LogOut,
+  FileUp,
 } from "lucide-react";
 import {
   api,
@@ -37,12 +38,14 @@ import { staffingAnswer } from "../src/services/answers";
 import Matches, { Avatar } from "../src/components/Matches";
 import Login, { AuthUser } from "../src/components/Login";
 import DeveloperView from "../src/components/DeveloperView";
+import ProjectChat from "../src/components/ProjectChat";
 const titles = [
   "Overview",
   "Work items",
   "Team workload",
   "Offers",
   "Ask Pilot",
+  "Project documents",
 ];
 const questions = [
   "Which issues threaten delivery?",
@@ -266,7 +269,7 @@ function Workspace() {
         </div>
         <small>WORKSPACE</small>
         <nav>
-          {[LayoutGrid, Layers, Users, Send, MessageSquare].map((Icon, i) => (
+          {[LayoutGrid, Layers, Users, Send, MessageSquare, FileUp].map((Icon, i) => (
             <button
               aria-label={titles[i]}
               key={i}
@@ -655,6 +658,7 @@ function Workspace() {
               </>
             )}
             {page === 4 && (
+              <>
               <section className="panel pad stack">
                 <h3>
                   <Sparkles /> Guided Q&A
@@ -713,7 +717,10 @@ function Workspace() {
                   </button>
                 )}
               </section>
+              <ProjectChat canObserve />
+              </>
             )}
+            {page === 5 && <ProjectChat canUpload documentsOnly />}
           </div>
         </div>
       </main>

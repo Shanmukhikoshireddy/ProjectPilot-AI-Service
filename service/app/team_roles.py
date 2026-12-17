@@ -17,6 +17,7 @@ class Profile(BaseModel):
 
 
 class Settings(BaseModel):
+    target: int = Field(3, ge=1, le=100)
     model_config = ConfigDict(extra="forbid")
     backend: Literal["", "Python", "Java"] = ""
     frontend: Literal["", "React", "Angular"] = ""
@@ -114,6 +115,16 @@ def workload(people, rows):
             for r in tasks
             if isinstance(r.get("remaining"), (int, float)) and r["remaining"] >= 0
         ]
+        p["assignedCount"] = len(
+            {
+                r["id"]
+                for r in rows
+                if r.get("assignee") == p["id"]
+                and r.get("kind", "").lower()
+                in ("story", "user story", "product backlog item", "bug")
+                and r.get("state", "").lower() != "removed"
+            }
+        )
         p["adoWork"] = (
             dict(tasks=len(tasks), hours=sum(known), missing=len(tasks) - len(known))
             if p.get("mapped")

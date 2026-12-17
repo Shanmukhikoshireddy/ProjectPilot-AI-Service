@@ -31,6 +31,7 @@ import {
   fmt,
 } from "../src/services/api";
 import Overview, { Row } from "../src/components/Overview";
+import Inbox from "../src/components/Inbox";
 import TeamConfiguration from "../src/components/TeamConfiguration";
 import { staffingAnswer } from "../src/services/answers";
 import Matches, { Avatar } from "../src/components/Matches";
@@ -86,7 +87,7 @@ export default function Workspace() {
   }
   function select(x: Item, v = b!) {
     I(x.id);
-    H(String(x.effort ?? ""));
+    H(v.mode === "azure" ? "" : String(x.effort ?? ""));
     J(
       v.release && v.release < v.s.end && v.release >= v.s.start
         ? v.release
@@ -140,6 +141,7 @@ export default function Workspace() {
     effort: eff ? Number(eff) : null,
     revision: x?.revision,
   };
+  const included = b.people.filter((d) => d.profile?.enabled !== false);
   const pending = b.offers.find((o) => o.key === id);
   const matching = (s: string) =>
     s.toLowerCase().includes(search.toLowerCase());
@@ -160,7 +162,9 @@ export default function Workspace() {
         />
       </label>
       <label>
-        Confirmed effort (h)
+        {b.mode === "azure"
+          ? "Hours for one responsibility"
+          : "Confirmed effort (h)"}
         <input
           type="number"
           min=".25"
@@ -191,7 +195,10 @@ export default function Workspace() {
     if (/offer/.test(q))
       reply =
         b!.offers
-          .map((o) => "#" + o.key + " · " + o.name + " · Pending")
+          .map(
+            (o) =>
+              "#" + o.key + " · " + o.name + " · " + (o.status || "Pending"),
+          )
           .join("\n") || "No pending offers.";
     else if (/risk|threat|critical|flag/.test(q))
       reply =
@@ -311,7 +318,7 @@ export default function Workspace() {
           {!modal && error}
           {notice && (
             <div className="pad green" role="status">
-              <Check /> {notice}
+              <Check /> {notice} <button onClick={() => Z("")}>Dismiss</button>
             </div>
           )}
           <div className="between heading">
@@ -371,7 +378,7 @@ export default function Workspace() {
           <div key={page + sid + detail} className="stack pop">
             {page === 0 && (
               <Overview
-                b={b}
+                b={{ ...b, people: included }}
                 open={open}
                 go={go}
                 release={() => M("Release date")}
@@ -437,6 +444,20 @@ export default function Workspace() {
                     <div>
                       Acceptance criteria · {x.criteria || "Not provided"}
                     </div>
+                    {b.history
+                      ?.filter(
+                        (o) =>
+                          o.key === id &&
+                          ["Accepted", "Pending", "Clarification"].includes(
+                            o.status || "",
+                          ),
+                      )
+                      .map((o) => (
+                        <p key={o.ref}>
+                          ProjectPilot · {o.stream} · {o.name} · {o.status} ·{" "}
+                          {o.effort}h
+                        </p>
+                      ))}
                     {x.ownerName && <strong>Assigned to {x.ownerName}</strong>}
                     {!!x.childIds?.length && (
                       <details>
@@ -488,7 +509,7 @@ export default function Workspace() {
                       Analyze and recommend
                     </button>
                     {b.mode === "azure"
-                      ? "Azure mode is read-only. Offers are disabled."
+                      ? "Azure stays read-only. Local offers require an open unassigned story or bug and confirmed capacity."
                       : pending
                         ? "Pending offer · " + pending.name
                         : !x.offerable
@@ -497,10 +518,15 @@ export default function Workspace() {
                   </section>
                   {r && (
                     <Matches
+                      itemId={id}
                       b={b}
                       r={r}
                       disabled={
-                        b.mode !== "demo" || !x.offerable || !!pending || !end
+                        busy ||
+                        !x.offerable ||
+                        (b.mode === "demo" && !!pending) ||
+                        !end ||
+                        end < b.today
                       }
                       offer={(d) => {
                         C(d);
@@ -517,16 +543,23 @@ export default function Workspace() {
                     key={b.project + "/" + b.configRevision}
                     b={b}
                     suggestions={r?.suggestions}
-                    refresh={() => refresh()}
+                    refresh={async () => {
+                      await refresh();
+                      Z(
+                        "Team saved in ProjectPilot. Reopen configuration to edit.",
+                      );
+                    }}
                     run={run}
                   />
                 )}
                 <small>
-                  Planning through sprint end · 8h per weekday · Pending offers
-                  reserve no time.
+                  Planning through sprint end · 8h per weekday ·{" "}
+                  {b.mode === "azure"
+                    ? "Pending offers reserve hours until answered or expired."
+                    : "Simulation only. No reservations."}
                 </small>
                 <div className="panel list">
-                  {b.people
+                  {included
                     .filter(
                       (d) =>
                         matching([d.name, d.team, ...d.skills].join(" ")) &&
@@ -575,7 +608,14 @@ export default function Workspace() {
                           {hrs(d.gross)} gross · {hrs(d.leave)} off ·{" "}
                           {hrs(d.plan.work)} committed ·{" "}
                           {b.offers.filter((o) => o.recipient === d.id).length}{" "}
-                          pending
+                          pending{" "}
+                          {b.mode === "azure" && (
+                            <span>
+                              {" "}
+                              · {d.held}h reserved · {d.localHours}h accepted ·{" "}
+                              {d.storyCount} recorded stories
+                            </span>
+                          )}
                         </small>
                         <span
                           className={
@@ -594,7 +634,16 @@ export default function Workspace() {
                 </div>
               </>
             )}
-            {page === 3 && (
+            {page === 3 && b.mode === "azure" && (
+              <Inbox
+                key={b.project + sid}
+                b={b}
+                run={run}
+                refresh={() => refresh()}
+                busy={busy}
+              />
+            )}
+            {page === 3 && b.mode === "demo" && (
               <>
                 <select
                   aria-label="Inbox"
@@ -777,6 +826,28 @@ export default function Workspace() {
           <form
             className="stack"
             onSubmit={submit(async (data) => {
+              if (b.mode === "azure") {
+                const result = await api<{ code: string }>(
+                  "local-offer/" + path,
+                  {
+                    ...payload,
+                    recipient: candidate.id,
+                    stream: candidate.stream,
+                    note: data.get("note"),
+                    responseHours: Number(data.get("responseHours")),
+                  },
+                );
+                M("");
+                go(3);
+                Z(
+                  "Offer saved. Share this private code only with " +
+                    candidate.name +
+                    " before leaving this page · " +
+                    result.code,
+                );
+                await refresh();
+                return;
+              }
               await api("offer/" + path, {
                 ...payload,
                 recipient: candidate.id,
@@ -799,10 +870,27 @@ export default function Workspace() {
               <textarea name="note" maxLength={500} />
             </label>
             <small>
-              Simulated offer only. No assignment or capacity change.
+              {b.mode === "azure" ? (
+                <label>
+                  {candidate.stream} · Local reservation · {candidate.balance}h
+                  left after offer. Response window in hours
+                  <input
+                    name="responseHours"
+                    type="number"
+                    min={1}
+                    max={168}
+                    defaultValue={24}
+                    required
+                  />
+                </label>
+              ) : (
+                "Simulated offer only. No assignment or capacity change."
+              )}
             </small>
             <button disabled={busy} className="primary">
-              Record pending offer
+              {b.mode === "azure"
+                ? "Send to local inbox"
+                : "Record pending offer"}
             </button>
           </form>
         )}
@@ -832,16 +920,20 @@ export default function Workspace() {
             {person.learning_goals.join(", ")}
             <div>
               {hrs(person.gross)} gross − {hrs(person.leave)} off −{" "}
-              {hrs(person.plan.work)} committed = {hrs(person.net)} available
+              {hrs(person.plan.work)} committed{" "}
+              {b.mode === "azure" && (
+                <span>
+                  − {person.held}h reserved − {person.localHours}h accepted
+                </span>
+              )}{" "}
+              = {hrs(person.net)} available
             </div>
             <label>
               Commitment reference
               <input
                 name="source"
                 maxLength={100}
-                defaultValue={
-                  person.plan.source || "Synthetic sprint commitments"
-                }
+                defaultValue={person.plan.source || "Manager confirmation"}
               />
             </label>
             <label>
@@ -857,7 +949,7 @@ export default function Workspace() {
               </select>
             </label>
             <label>
-              Outstanding commitments (h)
+              Outstanding commitments excluding local offers (h)
               <input
                 type="number"
                 step=".01"

@@ -26,6 +26,10 @@ export type Item = {
 };
 export type Profile = { role: string; tracks: string[]; enabled: boolean };
 export type Dev = {
+  configured?: boolean;
+  held?: number;
+  localHours?: number;
+  storyCount?: number;
   profile?: Profile;
   mapped?: boolean;
   capacityConflict?: boolean;
@@ -50,7 +54,7 @@ export type Dev = {
   };
 };
 export type Pick = Dev & {
-  score?: number;
+  basis?: string;
   examples?: Array<{ text: string; source: string; date: string }>;
   matched?: string[];
   stream?: string;
@@ -66,6 +70,7 @@ export type Result = {
   contacts?: string[];
   technologies?: Record<string, string>;
   exclusions?: Record<string, Array<{ name: string; reason: string }>>;
+  alternatives?: Record<string, Pick[]>;
   groups?: Record<string, Pick[]>;
   notes?: string[];
   assigned?: boolean;
@@ -78,6 +83,13 @@ export type Result = {
   others: Pick[];
 };
 export type Offer = {
+  status?: string;
+  title?: string;
+  stream?: string;
+  basis?: string;
+  matched?: string[];
+  expires?: string;
+  messages?: Array<{ action: string; text: string; at: string }>;
   ref: string;
   name: string;
   recipient: string;
@@ -89,7 +101,8 @@ export type Offer = {
   snapshot: Pick;
 };
 export type Board = {
-  settings?: { frontend: string; backend: string };
+  history?: Offer[];
+  settings?: { target?: number; frontend: string; backend: string };
   configRevision?: number;
   mode: string;
   today: string;

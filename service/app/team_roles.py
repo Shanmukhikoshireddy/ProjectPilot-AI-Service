@@ -3,7 +3,7 @@
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi import HTTPException
-from .config import selected_project, MODE
+from .config import selected_project, MODE, os
 from .store import read
 
 
@@ -101,29 +101,54 @@ def persist(q):
 
 
 def workload(people, rows):
+    from .store import read
+
+    # Local task overrides are keyed by developer email. Keep the pure workload
+    # calculation usable in read-only/test contexts that provide only Azure IDs.
+    overrides = read("task_hours") if any(p.get("email") for p in people) else {}
     for p in people:
-        tasks = [
+        assigned = [
             r
             for r in rows
-            if r.get("assignee") == p["id"]
-            and r["kind"].lower() == "task"
+            if ((p.get("email") and r.get("assignee_email")
+                 and r["assignee_email"].casefold() == p["email"].casefold())
+                or (not p.get("email") and r.get("assignee") == p["id"]))
             and r["state"].lower() not in ("closed", "done", "removed")
         ]
-        known = [
-            r["remaining"]
-            for r in tasks
-            if isinstance(r.get("remaining"), (int, float)) and r["remaining"] >= 0
+        email = (p.get("email") or "").casefold()
+        child_assigned = {
+            child["id"]
+            for parent in rows
+            for child in parent.get("children", [])
+            if email and (child.get("assignee_email") or "").casefold() == email
+        }
+        # Azure exposes parent stories and child tasks. Prefer assigned child
+        # tasks; count a parent only when no assigned child exists under it.
+        tasks = [
+            r for r in assigned
+            if r.get("kind", "").casefold() == "task" or r["id"] not in child_assigned
         ]
-        p["adoWork"] = (
-            dict(tasks=len(tasks), hours=sum(known), missing=len(tasks) - len(known))
-            if p.get("mapped")
-            else None
+        default_hours = float(os.getenv("DEFAULT_ASSIGNED_ITEM_HOURS", "8"))
+        known = [
+            overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining"))
+            if isinstance(overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining")), (int, float))
+            and overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining")) >= 0
+            else default_hours
+            for r in tasks
+        ]
+        missing = sum(
+            1 for r in tasks
+            if not isinstance(overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining")), (int, float))
         )
-        if (
-            p.get("mapped")
-            and p.get("net") is not None
-            and sum(known) > (p["plan"]["work"] or 0)
-        ):
+        assigned_hours = round(sum(known), 2)
+        p["adoWork"] = dict(tasks=len(tasks), hours=assigned_hours, missing=missing)
+        if p["plan"].get("work") is None:
+            p["plan"] = dict(p["plan"], work=assigned_hours)
+        p["assignedItems"] = len(tasks)
+        p["assignedHours"] = assigned_hours
+        if p.get("gross") is not None:
+            p["net"] = round(p["gross"] - p["leave"] - (p["plan"].get("work") or 0), 2)
+        if p.get("mapped") and assigned_hours > (p["plan"].get("work") or 0):
             p["net"] = None
             p["capacityConflict"] = True
     return people

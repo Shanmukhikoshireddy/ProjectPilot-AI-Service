@@ -15,6 +15,8 @@ export type Item = {
   revision?: number;
   links?: string[];
   ownerName?: string;
+  assignee_email?: string | null;
+  remaining?: number | null;
   childIds?: string[];
   children?: Array<{
     id: string;
@@ -30,8 +32,11 @@ export type Dev = {
   mapped?: boolean;
   capacityConflict?: boolean;
   adoWork?: { tasks: number; hours: number; missing: number } | null;
+  assignedItems?: number;
+  assignedHours?: number;
   id: string;
   name: string;
+  email?: string;
   role: string;
   team: string;
   skills: string[];
@@ -123,8 +128,9 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
       "http://127.0.0.1:8000/" + path,
       data
         ? {
-            signal: controller.signal,
-            method: "POST",
+          signal: controller.signal,
+          method: "POST",
+          credentials: "include",
             headers: {
               "Content-Type": "application/json",
               ...(project ? { "X-Project": project } : {}),
@@ -134,6 +140,7 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
         : {
             signal: controller.signal,
             cache: "no-store",
+            credentials: "include",
             headers: project ? { "X-Project": project } : undefined,
           },
     );

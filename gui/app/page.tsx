@@ -18,6 +18,7 @@ import {
   CalendarDays,
   MessageSquare,
   ArrowUpRight,
+  LogOut,
 } from "lucide-react";
 import {
   api,
@@ -34,6 +35,8 @@ import Overview, { Row } from "../src/components/Overview";
 import TeamConfiguration from "../src/components/TeamConfiguration";
 import { staffingAnswer } from "../src/services/answers";
 import Matches, { Avatar } from "../src/components/Matches";
+import Login, { AuthUser } from "../src/components/Login";
+import DeveloperView from "../src/components/DeveloperView";
 const titles = [
   "Overview",
   "Work items",
@@ -48,7 +51,7 @@ const questions = [
   "Why were others excluded?",
   "Which offers are pending?",
 ];
-export default function Workspace() {
+function Workspace() {
   const [b, board] = useState<Board>(),
     [page, P] = useState(0),
     [busy, B] = useState(false),
@@ -121,6 +124,10 @@ export default function Workspace() {
     go(1);
     if (id !== x.id) select(x);
     D(true);
+  }
+  async function managerLogout() {
+    await api("auth/logout", {});
+    location.reload();
   }
   const error = err && (
     <div role="alert" className="pad rose">
@@ -282,11 +289,16 @@ export default function Workspace() {
                 : "Confirm team membership and capacity"}
             </small>
           </div>
-          <div className="flex">
-            <Avatar name="Delivery Manager" />
+          <div className="manager-card">
+            <div className="flex">
+            <Avatar name="Pawan Pulivarthi" />
             <strong>
-              Delivery manager<small>Local workspace</small>
+              Pawan Pulivarthi<small>Manager account</small>
             </strong>
+            </div>
+            <button className="logout-button" onClick={() => void managerLogout()}>
+              <LogOut /> Log out
+            </button>
           </div>
         </footer>
       </aside>
@@ -411,6 +423,7 @@ export default function Workspace() {
                   {b.items
                     .filter(
                       (i) =>
+                        i.kind.toLowerCase() !== "task" &&
                         matching(i.title + i.id) &&
                         (filter === "All" ||
                           (filter === "At risk"
@@ -488,7 +501,7 @@ export default function Workspace() {
                       Analyze and recommend
                     </button>
                     {b.mode === "azure"
-                      ? "Azure mode is read-only. Offers are disabled."
+                      ? "Azure work items remain read-only; offers are stored in the local workspace."
                       : pending
                         ? "Pending offer · " + pending.name
                         : !x.offerable
@@ -500,7 +513,7 @@ export default function Workspace() {
                       b={b}
                       r={r}
                       disabled={
-                        b.mode !== "demo" || !x.offerable || !!pending || !end
+                        !x.offerable || !!pending || !end
                       }
                       offer={(d) => {
                         C(d);
@@ -573,7 +586,7 @@ export default function Workspace() {
                         </span>
                         <small>
                           {hrs(d.gross)} gross · {hrs(d.leave)} off ·{" "}
-                          {hrs(d.plan.work)} committed ·{" "}
+                          {hrs(d.plan.work)} assigned · {d.assignedItems ?? 0} assigned items ·{" "}
                           {b.offers.filter((o) => o.recipient === d.id).length}{" "}
                           pending
                         </small>
@@ -656,7 +669,7 @@ export default function Workspace() {
                     select(b.items.find((i) => i.id === e.target.value)!)
                   }
                 >
-                  {b.items.map((i) => (
+                  {b.items.filter((i) => i.kind.toLowerCase() !== "task").map((i) => (
                     <option key={i.id} value={i.id}>
                       #{i.id} · {i.title}
                     </option>
@@ -815,99 +828,44 @@ export default function Workspace() {
       >
         {error}
         {person && (
-          <form
-            className="stack"
-            onSubmit={submit(async (data) => {
-              await api("plan/" + sid + "/" + person.id, {
-                scheduled: data.get("scheduled") || null,
-                source: data.get("source"),
-                work: data.get("work") === "" ? null : Number(data.get("work")),
-                leave: data.getAll("leave"),
-                holidays: data.getAll("holidays"),
-              });
-              await refresh();
-            })}
-          >
-            <strong>{person.skills.join(", ")}</strong>Learning ·{" "}
-            {person.learning_goals.join(", ")}
-            <div>
-              {hrs(person.gross)} gross − {hrs(person.leave)} off −{" "}
-              {hrs(person.plan.work)} committed = {hrs(person.net)} available
+          <div className="stack workload-drawer">
+            <div className="panel pad">
+              <strong>{person.role}</strong>
+              <p>Capacity is calculated from 8h working days. Sundays, the second Saturday, and configured public holidays are excluded.</p>
+              <h3>{hrs(person.net)} available</h3>
+              <p>{hrs(person.gross)} sprint capacity − {hrs(person.leave)} leave − {hrs(person.plan.work)} assigned = {hrs(person.net)} remaining</p>
             </div>
-            <label>
-              Commitment reference
-              <input
-                name="source"
-                maxLength={100}
-                defaultValue={
-                  person.plan.source || "Synthetic sprint commitments"
-                }
-              />
-            </label>
-            <label>
-              Commitments begin
-              <select
-                name="scheduled"
-                defaultValue={person.plan.scheduled || ""}
-              >
-                <option value="">Undated · deduct in full</option>
-                {b.days.map((d) => (
-                  <option key={d}>{d}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Outstanding commitments (h)
-              <input
-                type="number"
-                step=".01"
-                min="0"
-                name="work"
-                defaultValue={person.plan.work ?? ""}
-              />
-            </label>
-            <small>
-              Blank hours mean unknown. Undated commitments take priority over
-              new work. Select full days off below.
-            </small>
-            {(["leave", "holidays"] as const).map((k) => (
-              <details key={k}>
-                <summary>{k}</summary>
-                {b.days.map((day) => (
-                  <label key={day}>
-                    <input
-                      type="checkbox"
-                      name={k}
-                      value={day}
-                      defaultChecked={person.plan[k].includes(day)}
-                    />{" "}
-                    {day}
-                  </label>
-                ))}
-              </details>
-            ))}
-            <button className="primary" disabled={busy}>
-              Save capacity
-            </button>
-            <h3>Weekly work history</h3>
-            {weeks.map((w) => (
+            <div className="panel pad">
+              <h3>Assigned work</h3>
+              <p>{person.assignedItems ?? 0} items · {hrs(person.assignedHours ?? person.plan.work)} committed</p>
+              {b.items.filter((item) => item.kind.toLowerCase() !== "task" && item.assignee_email && (person as Dev & { email?: string }).email && item.assignee_email.toLowerCase() === (person as Dev & { email: string }).email.toLowerCase()).map((item) => (
+                <p key={item.id}>#{item.id} · {item.title} · {item.remaining == null ? "8h default estimate" : `${item.remaining}h`}</p>
+              ))}
+            </div>
+            <div className="panel pad">
+              <h3>Pending offers</h3>
+              <p>{b.offers.filter((o) => o.recipient === person.id).length} pending stories</p>
+            </div>
+            <h3>Approved work history</h3>
+            {weeks.length ? weeks.map((w) => (
               <details key={w.start}>
-                <summary>
-                  {w.start} – {w.end}
-                </summary>
-                {w.entries.map((e) => (
-                  <p key={e.date}>
-                    {e.date} ·{" "}
-                    {e.hours == null ? "Hours not evaluated" : `${e.hours}h`}
-                    <br />
-                    {e.text}
-                  </p>
-                ))}
+                <summary>{w.start} – {w.end}</summary>
+                {w.entries.map((e) => <p key={e.date}>{e.date} · {e.text}</p>)}
               </details>
-            ))}
-          </form>
+            )) : <small>No approved history found.</small>}
+          </div>
         )}
       </Drawer>
     </div>
   );
+}
+
+export default function App() {
+  const [user, setUser] = useState<AuthUser | null | undefined>(undefined);
+  useEffect(() => {
+    void api<AuthUser>("auth/me").then(setUser).catch(() => setUser(null));
+  }, []);
+  if (user === undefined) return <main className="pad">Checking sign-in…</main>;
+  if (!user) return <Login onLogin={setUser} />;
+  return user.role === "developer" ? <DeveloperView user={user} /> : <Workspace />;
 }

@@ -201,7 +201,7 @@ def histories(member):
 
 def real_roster(project=None, members=None):
     result = []
-    for m in (members if members is not None else team(project)):
+    for m in (members if members is not None else (team() if project is None else team(project))):
         # Keep current Azure team members visible even before identity approval.
         # Unverified members intentionally expose no company-directory fields and
         # remain ineligible for evidence-based recommendations.
@@ -209,6 +209,9 @@ def real_roster(project=None, members=None):
         skills = e.get('skills') if isinstance(e.get('skills'), list) else []
         goals = e.get('learningGoals') if isinstance(e.get('learningGoals'), list) else []
         designation = ((e.get('job') or {}).get('designation') or {}).get('title') if isinstance(e.get('job'), dict) else None
-        result.append({'_employee_key':employee_key(e) if e else None,'id':m['azure_id'], 'name':m['name'], 'team':selected_project(project)[2], 'role':str(e.get('role') or designation or ('Needs identity confirmation' if not m['verified'] else 'Team member')), 'skills':[x for x in skills if isinstance(x,str)], 'learning_goals':[x for x in goals if isinstance(x,str)], 'support':None, 'hours':None})
+        person = {'_employee_key':employee_key(e) if e else None,'id':m['azure_id'], 'name':m['name'], 'team':selected_project(project)[2], 'role':str(e.get('role') or designation or ('Needs identity confirmation' if not m['verified'] else 'Team member')), 'skills':[x for x in skills if isinstance(x,str)], 'learning_goals':[x for x in goals if isinstance(x,str)], 'support':None, 'hours':None}
+        if email_of(e):
+            person['email'] = email_of(e)
+        result.append(person)
     from .team_roles import assign_profiles
     return assign_profiles(result)

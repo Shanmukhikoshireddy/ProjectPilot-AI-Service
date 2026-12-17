@@ -16,8 +16,29 @@ def dates(s):
     ]
 
 
+def capacity_dates(s, from_today=False):
+    if not s["start"] or not s["end"]:
+        return []
+    start = date.fromisoformat(s["start"])
+    if from_today:
+        start = max(start, today())
+    holidays = {
+        date.fromisoformat(value.strip())
+        for value in os.getenv("PUBLIC_HOLIDAYS", "").split(",")
+        if value.strip()
+    }
+    result = []
+    for i in range((date.fromisoformat(s["end"]) - start).days + 1):
+        day = start + timedelta(days=i)
+        # Sunday and the second Saturday are non-working days.
+        second_saturday = day.weekday() == 5 and 8 <= day.day <= 14
+        if day.weekday() != 6 and not second_saturday and day not in holidays:
+            result.append(str(day))
+    return result
+
+
 def roster(s, end=None, project=None, members=None):
-    days = dates(s)
+    days = capacity_dates(s, from_today=end is not None)
     plans = read("plans")
     result = []
     if MODE == "azure":

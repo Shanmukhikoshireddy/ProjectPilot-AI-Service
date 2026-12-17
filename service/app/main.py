@@ -1,6 +1,6 @@
 from datetime import date, datetime, timezone
 from uuid import uuid4
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Response, Request as FastRequest
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field, ConfigDict
@@ -8,6 +8,8 @@ from .config import MODE, today, PROJECT_OPTIONS, ACTIVE_PROJECT, selected_proje
 from .providers import sprints, items
 from .store import read, save
 from .planning import dates, roster, risk, analyze
+from .auth import find_user, create_session, session_user, upsert_user, public_user
+from .notifications import notify_offer
 
 app = FastAPI()
 origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
@@ -15,6 +17,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["content-type", "X-Project"],
 )
@@ -75,6 +78,84 @@ class Story(Input):
     kind: str = Field(pattern="^(Bug|Story)$")
 
 
+class Credentials(Input):
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=1, max_length=200)
+    name: str = Field("", max_length=120)
+
+
+def logged_user(req: FastRequest):
+    user = session_user(req.cookies.get('pp_session'))
+    if not user:
+        raise HTTPException(401, 'Sign in to continue.')
+    return user
+
+
+@app.post('/auth/signup')
+def signup(q: Credentials):
+    if '@' not in q.email:
+        raise HTTPException(422, 'Enter a valid email address.')
+    if read('users').get(q.email.strip().casefold()):
+        raise HTTPException(409, 'An account already exists for this email.')
+    return upsert_user(q.email, q.password, q.name, 'developer')
+
+
+@app.post('/auth/login')
+def login(q: Credentials, response: Response):
+    user = find_user(q.email, q.password)
+    if not user:
+        raise HTTPException(401, 'Email or password is incorrect.')
+    response.set_cookie('pp_session', create_session(user), httponly=True, samesite='lax', max_age=604800)
+    return public_user(user)
+
+
+@app.get('/auth/me')
+def me(req: FastRequest):
+    return logged_user(req)
+
+
+@app.post('/auth/logout')
+def logout(response: Response):
+    response.delete_cookie('pp_session')
+    return {'ok': True}
+
+
+@app.get('/developer/work')
+def developer_work(req: FastRequest):
+    user = logged_user(req)
+    if user['role'] != 'developer':
+        raise HTTPException(403, 'This view is for developer accounts.')
+    sprint_rows = sprints()
+    sprint = next((s for s in sprint_rows if s['start'] <= str(today()) <= s['end']), sprint_rows[0])
+    rows = items(sprint)
+    email = user['email'].casefold()
+    overrides = read('task_hours')
+    result = []
+    for story in rows:
+        # Tasks are rendered inside their parent story in the developer view.
+        if story.get('kind', '').casefold() == 'task':
+            continue
+        children = [child for child in story.get('children', []) if (child.get('assignee_email') or '').casefold() == email]
+        if (story.get('assignee_email') or '').casefold() == email or children:
+            for child in children:
+                child['hours'] = overrides.get(f"{email}:{child['id']}", child.get('remaining') or 8)
+            result.append(dict(story, children=children, assigned_hours=sum(float(c['hours']) for c in children)))
+    return {'user': user, 'stories': result}
+
+
+class TaskHours(Input):
+    hours: float = Field(ge=0, le=200)
+
+
+@app.post('/developer/tasks/{item_id}/hours')
+def update_task_hours(item_id: str, q: TaskHours, req: FastRequest):
+    user = logged_user(req)
+    if user['role'] != 'developer':
+        raise HTTPException(403, 'Developer accounts only.')
+    save('task_hours', f"{user['email']}:{item_id}", q.hours)
+    return {'id': item_id, 'hours': q.hours}
+
+
 from .team_roles import configuration, persist, Update, workload
 
 @app.post("/team-config")
@@ -82,7 +163,10 @@ def update_team(payload: Update):
     return persist(payload)
 
 @app.get("/workspace")
-def workspace(sid: str = ""):
+def workspace(req: FastRequest, sid: str = ""):
+    user = logged_user(req)
+    if user['role'] != 'manager':
+        raise HTTPException(403, 'Developer accounts use the developer workspace.')
     options = sprints()
     if not options:
         raise HTTPException(404, "No team iterations found.")
@@ -98,6 +182,7 @@ def workspace(sid: str = ""):
     return dict(
         settings=cfg.get("settings"),configRevision=cfg.get("revision"),
         mode=MODE,
+        user=user,
         today=today(),
         projects=PROJECT_OPTIONS,
         project=selected_project()[1],
@@ -185,11 +270,10 @@ def analysis(sid: str, key: str, q: Request):
 
 @app.post("/offer/{sid}/{key}")
 def offer(sid: str, key: str, q: Request):
-    if MODE != "demo": raise HTTPException(403,"Azure offers are disabled.")
-    s, x, _, _ = context(sid, key, q)
+    s, x, rows, options = context(sid, key, q)
     if not x["offerable"]:
         raise HTTPException(409, "Story is owned, closed or ineligible.")
-    person = find(analyze(s, x, q)["picks"], q.recipient)
+    person = find(analyze(s, x, q, rows=rows, options=options)["picks"], q.recipient)
     payload = dict(q.model_dump(mode="json"), sid=sid, key=key)
     row = dict(
         payload,
@@ -203,4 +287,5 @@ def offer(sid: str, key: str, q: Request):
     saved = read("offers")[key]
     if any(saved[k] != v for k, v in payload.items()):
         raise HTTPException(409, "Another offer already exists.")
+    notify_offer(person.get("email"), person["name"], x["title"], saved["ref"])
     return saved["ref"]

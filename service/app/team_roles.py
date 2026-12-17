@@ -3,7 +3,7 @@
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi import HTTPException
-from .config import selected_project, MODE
+from .config import selected_project, MODE, os
 from .store import read
 
 
@@ -102,39 +102,145 @@ def persist(q):
 
 
 def workload(people, rows):
+    rows = [
+        {**row, "id": row.get("id") or f"temporary-{index}"}
+        for index, row in enumerate(rows)
+    ]
+    from .store import read
+    from .config import today
+
+    overrides = (
+        read("task_hours")
+        if any(p.get("email") for p in people)
+        else {}
+    )
+
+    default_hours = float(
+        os.getenv("DEFAULT_ASSIGNED_ITEM_HOURS", "8")
+    )
+
+    closed_states = {"closed", "done", "removed", "resolved"}
+
     for p in people:
+        email = (p.get("email") or "").strip().casefold()
+
+        def belongs_to_person(item):
+            assigned_email = (
+                item.get("assignee_email") or ""
+            ).strip().casefold()
+
+            if email and assigned_email:
+                return email == assigned_email
+
+            return (
+                bool(item.get("assignee"))
+                and item["assignee"] == p["id"]
+            )
+
+        assigned = [
+            r for r in rows
+            if belongs_to_person(r)
+            and r.get("state", "").casefold() not in closed_states
+        ]
+
+        # Avoid counting both parent and child effort.
+        assigned_task_ids = {
+            r["id"]
+            for r in assigned
+            if r.get("kind", "").casefold() == "task"
+        }
+
         tasks = [
-            r
+            r for r in assigned
+            if r.get("kind", "").casefold() == "task"
+            or not any(
+                child.get("id") in assigned_task_ids
+                for child in r.get("children", [])
+            )
+        ]
+
+        # Story count for workload balancing.
+        p["assignedCount"] = len({
+            r["id"]
             for r in rows
-            if r.get("assignee") == p["id"]
-            and r["kind"].lower() == "task"
-            and r["state"].lower() not in ("closed", "done", "removed")
-        ]
-        known = [
-            r["remaining"]
-            for r in tasks
-            if isinstance(r.get("remaining"), (int, float)) and r["remaining"] >= 0
-        ]
-        p["assignedCount"] = len(
-            {
-                r["id"]
-                for r in rows
-                if r.get("assignee") == p["id"]
-                and r.get("kind", "").lower()
-                in ("story", "user story", "product backlog item", "bug")
-                and r.get("state", "").lower() != "removed"
-            }
-        )
-        p["adoWork"] = (
-            dict(tasks=len(tasks), hours=sum(known), missing=len(tasks) - len(known))
-            if p.get("mapped")
-            else None
-        )
+            if belongs_to_person(r)
+            and r.get("kind", "").casefold() in (
+                "story",
+                "user story",
+                "product backlog item",
+                "bug",
+            )
+            and r.get("state", "").casefold() != "removed"
+        })
+
+        known = []
+        missing = 0
+
+        for task in tasks:
+            task_id = task.get("id", "")
+            override_key = f"{email}:{task_id}"
+
+            hours = overrides.get(
+                override_key,
+                task.get("remaining")
+            )
+
+            if (
+                isinstance(hours, (int, float))
+                and not isinstance(hours, bool)
+                and hours >= 0
+            ):
+                known.append(hours)
+            else:
+                known.append(default_hours)
+                missing += 1
+
+        assigned_hours = round(sum(known), 2)
+
+        p["adoWork"] = {
+            "tasks": len(tasks),
+            "hours": assigned_hours,
+            "missing": missing,
+        }
+
+        p["assignedItems"] = len(tasks)
+        p["assignedHours"] = assigned_hours
+
+        plan = p.get("plan") or {}
+        committed = plan.get("work")
+        p["capacityConflict"] = False
+
+        if committed is None and (
+            p.get("mapped") or assigned
+        ):
+            committed = assigned_hours
+            p["plan"] = dict(
+                plan,
+                work=assigned_hours
+            )
+
         if (
-            p.get("mapped")
-            and p.get("net") is not None
-            and sum(known) > (p["plan"]["work"] or 0)
+            committed is not None
+            and assigned_hours > committed
         ):
             p["net"] = None
             p["capacityConflict"] = True
+
+        elif committed is None:
+            p["net"] = None
+
+        elif (
+            plan.get("asof")
+            and plan["asof"] != str(today())
+        ):
+            p["net"] = None
+
+        elif p.get("gross") is not None:
+            p["net"] = round(
+                p["gross"]
+                - (p.get("leave") or 0)
+                - committed,
+                2,
+            )
+
     return people

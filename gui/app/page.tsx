@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Modal, Drawer } from "antd";
 import {
+  Settings,
   LayoutGrid,
   Layers,
   Users,
@@ -18,6 +19,7 @@ import {
   CalendarDays,
   MessageSquare,
   ArrowUpRight,
+  LogOut,
 } from "lucide-react";
 import {
   api,
@@ -35,12 +37,15 @@ import Inbox from "../src/components/Inbox";
 import TeamConfiguration from "../src/components/TeamConfiguration";
 import { staffingAnswer } from "../src/services/answers";
 import Matches, { Avatar } from "../src/components/Matches";
+import Login, { AuthUser } from "../src/components/Login";
+import DeveloperView from "../src/components/DeveloperView";
 const titles = [
   "Overview",
   "Work items",
   "Team workload",
   "Offers",
   "Ask Pilot",
+  "Team configuration",
 ];
 const questions = [
   "Which issues threaten delivery?",
@@ -49,7 +54,7 @@ const questions = [
   "Why were others excluded?",
   "Which offers are pending?",
 ];
-export default function Workspace() {
+function Workspace() {
   const [b, board] = useState<Board>(),
     [page, P] = useState(0),
     [busy, B] = useState(false),
@@ -95,15 +100,18 @@ export default function Workspace() {
     );
     clear();
   }
-  async function refresh(sid = b?.s.id || "", key = id) {
+  const projectFilter = "New & unassigned · All sprints + backlog";
+  const projectView = page === 1 && filter === projectFilter;
+  async function refresh(sid = b?.s.id || "", key = id, wide = projectView) {
     clear();
-    const v = await api<Board>("workspace?sid=" + encodeURIComponent(sid));
+    const v = await api<Board & {backlog?: Item[]}>("workspace?sid=" + encodeURIComponent(sid) + (wide ? "&backlog_view=true" : ""));
     board(v);
     T(
       new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     );
     M("");
-    const x = v.items.find((y) => y.id === key) || v.items[0];
+    const list = wide ? v.backlog ?? [] : v.items;
+    const x = list.find((y) => y.id === key) || list[0];
     if (x) select(x, v);
     else I("");
   }
@@ -119,9 +127,13 @@ export default function Workspace() {
     window.scrollTo(0, 0);
   }
   function open(x: Item) {
-    go(1);
+    go(1, page === 1 ? filter : "All");
     if (id !== x.id) select(x);
     D(true);
+  }
+  async function managerLogout() {
+    await api("auth/logout", {});
+    location.reload();
   }
   const error = err && (
     <div role="alert" className="pad rose">
@@ -133,7 +145,8 @@ export default function Workspace() {
     return (
       <main className="pad">{error || "Connecting to ProjectPilot…"}</main>
     );
-  const x = b.items.find((z) => z.id === id),
+  const visibleItems = projectView ? (b as Board & {backlog?: Item[]}).backlog ?? [] : b.items;
+  const x = visibleItems.find((z) => z.id === id),
     sid = b.s.id,
     path = sid + "/" + id;
   const payload = {
@@ -169,7 +182,8 @@ export default function Workspace() {
           type="number"
           min=".25"
           step=".25"
-          placeholder="Unknown"
+          id="offer-hours"
+          placeholder="Enter hours"
           value={eff}
           onChange={(e) => {
             H(e.target.value);
@@ -257,7 +271,7 @@ export default function Workspace() {
           {analyzing ? "Checking experience and capacity…" : "Working…"}
         </div>
       )}
-      <aside>
+      <aside style={{overflowY:"auto"}}>
         <div className="brand">
           <span>
             <Compass size={26} />
@@ -266,7 +280,9 @@ export default function Workspace() {
         </div>
         <small>WORKSPACE</small>
         <nav>
-          {[LayoutGrid, Layers, Users, Send, MessageSquare].map((Icon, i) => (
+          {(b.mode === "azure" && b.settings ? [0, 1, 2, 5, 3, 4] : [0, 1, 2, 3, 4]).map(i => {
+            const Icon = [LayoutGrid, Layers, Users, Send, MessageSquare, Settings][i];
+            return (
             <button
               aria-label={titles[i]}
               key={i}
@@ -277,7 +293,7 @@ export default function Workspace() {
               <span>{titles[i]}</span>
               {i === 3 && b.offers.length > 0 && <b>{b.offers.length}</b>}
             </button>
-          ))}
+          );})}
         </nav>
         <footer>
           <div className="source">
@@ -289,11 +305,16 @@ export default function Workspace() {
                 : "Confirm team membership and capacity"}
             </small>
           </div>
-          <div className="flex">
-            <Avatar name="Delivery Manager" />
+          <div className="manager-card">
+            <div className="flex">
+            <Avatar name="Pawan Pulivarthi" />
             <strong>
-              Delivery manager<small>Local workspace</small>
+              Pawan Pulivarthi<small>Manager account</small>
             </strong>
+            </div>
+            <button className="logout-button" onClick={() => void managerLogout()}>
+              <LogOut /> Log out
+            </button>
           </div>
         </footer>
       </aside>
@@ -340,7 +361,7 @@ export default function Workspace() {
                       e.target.value,
                     );
                     go(page);
-                    run(() => refresh("", ""));
+                    run(() => refresh("", "", false));
                   }}
                 >
                   {b.projects.map((p) => (
@@ -354,7 +375,7 @@ export default function Workspace() {
                 aria-label="Sprint"
                 value={sid}
                 onChange={(e) => {
-                  go(page);
+                  go(page, filter);
                   run(() => refresh(e.target.value, ""));
                 }}
               >
@@ -401,10 +422,20 @@ export default function Workspace() {
                 <select
                   aria-label="Filter"
                   value={filter}
-                  onChange={(e) => F(e.target.value)}
+                  disabled={busy}
+                  style={{maxWidth:"100%", width:"auto"}}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    if (next === projectFilter) {
+                      void run(async () => {
+                        await refresh(sid, "", true);
+                        F(next);
+                      });
+                    } else F(next);
+                  }}
                 >
                   {(page === 1
-                    ? ["All", "At risk", "Unassigned"]
+                    ? ["All", "At risk", "Unassigned", ...(b.mode === "azure" ? [projectFilter] : [])]
                     : ["All", "8h+", "Limited", "Overloaded", "Unknown"]
                   ).map((f) => (
                     <option key={f}>{f}</option>
@@ -415,9 +446,12 @@ export default function Workspace() {
             {page === 1 &&
               (!detail || !x ? (
                 <section className="panel list">
-                  {b.items
+                  {projectView && <p className="pad">All project iterations and backlog · Planning capacity in {b.s.name}. Azure iteration stays unchanged.
+                    {!visibleItems.some(i => matching(i.title + i.id)) && " No matching New, unassigned user stories."}</p>}
+                  {visibleItems
                     .filter(
                       (i) =>
+                        i.kind.toLowerCase() !== "task" &&
                         matching(i.title + i.id) &&
                         (filter === "All" ||
                           (filter === "At risk"
@@ -495,6 +529,9 @@ export default function Workspace() {
                       <div className="amber pad">{x.warnings.join(" ")}</div>
                     )}
                     {fields}
+                    {b.mode === "azure" && x.offerable && !eff && (
+                      <small>Enter estimated hours for one person before sending an offer. You can still preview matches.</small>
+                    )}
                     <button
                       className="primary"
                       disabled={busy}
@@ -509,15 +546,21 @@ export default function Workspace() {
                       Analyze and recommend
                     </button>
                     {b.mode === "azure"
-                      ? "Azure stays read-only. Local offers require an open unassigned story or bug and confirmed capacity."
+                      ? "Only New, unassigned User Stories with confirmed capacity can receive local offers. Azure stays read-only."
                       : pending
                         ? "Pending offer · " + pending.name
                         : !x.offerable
                           ? "Offers disabled for owned, closed or unsupported items."
                           : null}
                   </section>
+                  {projectView && <p>Azure iteration · {(x as Item & {iterationPath?:string}).iterationPath} · Local planning sprint · {b.s.name}</p>}
                   {r && (
                     <Matches
+                      owner={x.ownerName}
+                      blockedBy={x.owned ? "Already assigned. These matches are for support or review."
+                        : !x.offerable ? "Choose a New, unassigned User Story."
+                        : !end || end < b.today ? "Choose a current or future deadline in the planning sprint."
+                        : busy ? "Checking availability…" : ""}
                       itemId={id}
                       b={b}
                       r={r}
@@ -536,9 +579,7 @@ export default function Workspace() {
                   )}
                 </>
               ))}
-            {page === 2 && (
-              <>
-                {b.mode === "azure" && b.settings && (
+                {page === 5 && b.mode === "azure" && b.settings && (
                   <TeamConfiguration
                     key={b.project + "/" + b.configRevision}
                     b={b}
@@ -546,12 +587,14 @@ export default function Workspace() {
                     refresh={async () => {
                       await refresh();
                       Z(
-                        "Team saved in ProjectPilot. Reopen configuration to edit.",
+                        "Team saved in ProjectPilot.",
                       );
                     }}
                     run={run}
                   />
                 )}
+            {page === 2 && (
+              <>
                 <small>
                   Planning through sprint end · 8h per weekday ·{" "}
                   {b.mode === "azure"
@@ -606,7 +649,7 @@ export default function Workspace() {
                         </span>
                         <small>
                           {hrs(d.gross)} gross · {hrs(d.leave)} off ·{" "}
-                          {hrs(d.plan.work)} committed ·{" "}
+                          {hrs(d.plan.work)} assigned · {d.assignedItems ?? 0} assigned items ·{" "}
                           {b.offers.filter((o) => o.recipient === d.id).length}{" "}
                           pending{" "}
                           {b.mode === "azure" && (
@@ -705,7 +748,7 @@ export default function Workspace() {
                     select(b.items.find((i) => i.id === e.target.value)!)
                   }
                 >
-                  {b.items.map((i) => (
+                  {b.items.filter((i) => i.kind.toLowerCase() !== "task").map((i) => (
                     <option key={i.id} value={i.id}>
                       #{i.id} · {i.title}
                     </option>
@@ -827,7 +870,7 @@ export default function Workspace() {
             className="stack"
             onSubmit={submit(async (data) => {
               if (b.mode === "azure") {
-                const result = await api<{ code: string }>(
+                const result = await api<{ code?: string; delivery: string }>(
                   "local-offer/" + path,
                   {
                     ...payload,
@@ -840,10 +883,8 @@ export default function Workspace() {
                 M("");
                 go(3);
                 Z(
-                  "Offer saved. Share this private code only with " +
-                    candidate.name +
-                    " before leaving this page · " +
-                    result.code,
+                  "Offer saved for " + candidate.name + ". " + result.delivery +
+                  (result.code ? ". Share this code privately with the recipient · " + result.code : ". Check Offers for their reply."),
                 );
                 await refresh();
                 return;
@@ -889,7 +930,7 @@ export default function Workspace() {
             </small>
             <button disabled={busy} className="primary">
               {b.mode === "azure"
-                ? "Send to local inbox"
+                ? "Send offer and notify"
                 : "Record pending offer"}
             </button>
           </form>
@@ -981,25 +1022,45 @@ export default function Workspace() {
             <button className="primary" disabled={busy}>
               Save capacity
             </button>
-            <h3>Weekly work history</h3>
-            {weeks.map((w) => (
+            <div className="stack workload-drawer">
+            <div className="panel pad">
+              <strong>{person.role}</strong>
+              <p>Capacity is calculated from 8h working days. Sundays, the second Saturday, and configured public holidays are excluded.</p>
+              <h3>{hrs(person.net)} available</h3>
+              <p>{hrs(person.gross)} sprint capacity − {hrs(person.leave)} leave − {hrs(person.plan.work)} assigned = {hrs(person.net)} remaining</p>
+            </div>
+            <div className="panel pad">
+              <h3>Assigned work</h3>
+              <p>{person.assignedItems ?? 0} items · {hrs(person.assignedHours ?? person.plan.work)} committed</p>
+              {b.items.filter((item) => item.kind.toLowerCase() !== "task" && item.assignee_email && (person as Dev & { email?: string }).email && item.assignee_email.toLowerCase() === (person as Dev & { email: string }).email.toLowerCase()).map((item) => (
+                <p key={item.id}>#{item.id} · {item.title} · {item.remaining == null ? "8h default estimate" : `${item.remaining}h`}</p>
+              ))}
+            </div>
+            <div className="panel pad">
+              <h3>Pending offers</h3>
+              <p>{b.offers.filter((o) => o.recipient === person.id).length} pending stories</p>
+            </div>
+            <h3>Approved work history</h3>
+            {weeks.length ? weeks.map((w) => (
               <details key={w.start}>
-                <summary>
-                  {w.start} – {w.end}
-                </summary>
-                {w.entries.map((e) => (
-                  <p key={e.date}>
-                    {e.date} ·{" "}
-                    {e.hours == null ? "Hours not evaluated" : `${e.hours}h`}
-                    <br />
-                    {e.text}
-                  </p>
-                ))}
+                <summary>{w.start} – {w.end}</summary>
+                {w.entries.map((e) => <p key={e.date}>{e.date} · {e.text}</p>)}
               </details>
-            ))}
+            )) : <small>No approved history found.</small>}
+          </div>
           </form>
         )}
       </Drawer>
     </div>
   );
+}
+
+export default function App() {
+  const [user, setUser] = useState<AuthUser | null | undefined>(undefined);
+  useEffect(() => {
+    void api<AuthUser>("auth/me").then(setUser).catch(() => setUser(null));
+  }, []);
+  if (user === undefined) return <main className="pad">Checking sign-in…</main>;
+  if (!user) return <Login onLogin={setUser} />;
+  return user.role === "developer" ? <DeveloperView user={user} /> : <Workspace />;
 }

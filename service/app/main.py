@@ -1,6 +1,6 @@
 from datetime import date, datetime, timezone
 from uuid import uuid4
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Response, Request as FastRequest
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field, ConfigDict
@@ -8,6 +8,8 @@ from .config import MODE, today, PROJECT_OPTIONS, ACTIVE_PROJECT, selected_proje
 from .providers import sprints, items
 from .store import read, save
 from .planning import dates, roster, risk, analyze
+from .auth import find_user, create_session, session_user, upsert_user, public_user
+from .notifications import notify_offer
 
 app = FastAPI()
 origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
@@ -15,6 +17,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["content-type", "X-Project"],
 )
@@ -79,6 +82,83 @@ class Story(Input):
     kind: str = Field(pattern="^(Bug|Story)$")
 
 
+class Credentials(Input):
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=1, max_length=200)
+    name: str = Field("", max_length=120)
+
+
+def logged_user(req: FastRequest):
+    user = session_user(req.cookies.get('pp_session'))
+    if not user:
+        raise HTTPException(401, 'Sign in to continue.')
+    return user
+
+
+@app.post('/auth/signup')
+def signup(q: Credentials):
+    if '@' not in q.email:
+        raise HTTPException(422, 'Enter a valid email address.')
+    if read('users').get(q.email.strip().casefold()):
+        raise HTTPException(409, 'An account already exists for this email.')
+    return upsert_user(q.email, q.password, q.name, 'developer')
+
+
+@app.post('/auth/login')
+def login(q: Credentials, response: Response):
+    user = find_user(q.email, q.password)
+    if not user:
+        raise HTTPException(401, 'Email or password is incorrect.')
+    response.set_cookie('pp_session', create_session(user), httponly=True, samesite='lax', max_age=604800)
+    return public_user(user)
+
+
+@app.get('/auth/me')
+def me(req: FastRequest):
+    return logged_user(req)
+
+
+@app.post('/auth/logout')
+def logout(response: Response):
+    response.delete_cookie('pp_session')
+    return {'ok': True}
+
+
+@app.get('/developer/work')
+def developer_work(req: FastRequest):
+    user = logged_user(req)
+    if user['role'] != 'developer':
+        raise HTTPException(403, 'This view is for developer accounts.')
+    sprint_rows = sprints()
+    sprint = next((s for s in sprint_rows if s['start'] <= str(today()) <= s['end']), sprint_rows[0])
+    rows = items(sprint)
+    email = user['email'].casefold()
+    overrides = read('task_hours')
+    result = []
+    for story in rows:
+        # Tasks are rendered inside their parent story in the developer view.
+        if story.get('kind', '').casefold() == 'task':
+            continue
+        children = [child for child in story.get('children', []) if (child.get('assignee_email') or '').casefold() == email]
+        if (story.get('assignee_email') or '').casefold() == email or children:
+            for child in children:
+                child['hours'] = overrides.get(f"{email}:{child['id']}", child.get('remaining') or 8)
+            result.append(dict(story, children=children, assigned_hours=sum(float(c['hours']) for c in children)))
+    return {'user': user, 'stories': result, 'project': selected_project()[1], 'sprint': sprint.get('name','')}
+
+
+class TaskHours(Input):
+    hours: float = Field(ge=0, le=200)
+
+
+@app.post('/developer/tasks/{item_id}/hours')
+def update_task_hours(item_id: str, q: TaskHours, req: FastRequest):
+    user = logged_user(req)
+    if user['role'] != 'developer':
+        raise HTTPException(403, 'Developer accounts only.')
+    save('task_hours', f"{user['email']}:{item_id}", q.hours)
+    return {'id': item_id, 'hours': q.hours}
+
 from .team_roles import configuration, persist, Update, workload
 
 
@@ -88,7 +168,10 @@ def update_team(payload: Update):
 
 
 @app.get("/workspace")
-def workspace(sid: str = ""):
+def workspace(req: FastRequest, sid: str = "", backlog_view: bool = False):
+    user = logged_user(req)
+    if user['role'] != 'manager':
+        raise HTTPException(403, 'Developer accounts use the developer workspace.')
     options = sprints()
     if not options:
         raise HTTPException(404, "No team iterations found.")
@@ -100,6 +183,13 @@ def workspace(sid: str = ""):
         )
     )
     rows = list(map(risk, items(s)))
+    backlog_rows = []
+    if MODE == "azure":
+        from .providers import backlog, eligible_story
+        for row in rows:
+            row["offerable"] = eligible_story(row)
+        if backlog_view:
+            backlog_rows = [dict(risk(row), offerable=True) for row in backlog()]
     cfg = configuration() if MODE == "azure" else {}
     people = workload(roster(s), rows)
     history = []
@@ -111,6 +201,7 @@ def workspace(sid: str = ""):
         settings=cfg.get("settings"),
         configRevision=cfg.get("revision"),
         mode=MODE,
+        user=user,
         today=today(),
         projects=PROJECT_OPTIONS,
         project=selected_project()[1],
@@ -119,7 +210,7 @@ def workspace(sid: str = ""):
         days=dates(s),
         people=people,
         release=read("release").get(s["id"]),
-        items=rows,
+        items=rows, backlog=backlog_rows,
         offers=(
             [o for o in history if o["status"] in local_flow.WAITING]
             if MODE == "azure"
@@ -199,7 +290,18 @@ def context(sid, key, q):
     options = sprints()
     s = find(options, sid)
     rows = items(s)
-    x = risk(find(rows, key))
+    if MODE == "azure" and not any(r["id"] == key for r in rows):
+        from .providers import load_items, eligible_story
+        if not key.isdecimal() or len(key) > 10:
+            raise HTTPException(422, "Invalid story ID.")
+        x = risk(find(load_items([int(key)]), key))
+        if not eligible_story(x):
+            raise HTTPException(409, "Story no longer New and unassigned. Refresh.")
+    else:
+        x = risk(find(rows, key))
+    if MODE == "azure":
+        from .providers import eligible_story
+        x["offerable"] = eligible_story(x)
     if x.get("revision") != q.revision:
         raise HTTPException(409, "Story changed. Refresh first.")
     return s, x, rows, options
@@ -218,7 +320,7 @@ def offer(sid: str, key: str, q: Request):
     s, x, _, _ = context(sid, key, q)
     if not x["offerable"]:
         raise HTTPException(409, "Story is owned, closed or ineligible.")
-    person = find(analyze(s, x, q)["picks"], q.recipient)
+    person = find(analyze(s, x, q, rows=rows, options=options)["picks"], q.recipient)
     payload = dict(q.model_dump(mode="json"), sid=sid, key=key)
     row = dict(
         payload,
@@ -232,10 +334,11 @@ def offer(sid: str, key: str, q: Request):
     saved = read("offers")[key]
     if any(saved[k] != v for k, v in payload.items()):
         raise HTTPException(409, "Another offer already exists.")
+    notify_offer(person.get("email"), person["name"], x["title"], saved["ref"])
     return saved["ref"]
 
 
-from . import local_offers as local_flow
+from . import local_offers as local_flow, offer_mail
 
 
 class Invitation(Request):
@@ -251,7 +354,7 @@ def check_fit(sid, key, q):
         )
     s, x, rows, options = context(sid, key, q)
     if not x["offerable"]:
-        raise HTTPException(409, "Choose an unassigned open story or bug.")
+        raise HTTPException(409, "Choose a New, unassigned User Story.")
     result = analyze(s, x, q, rows=rows, options=options)
     candidates = result["groups"].get(q.stream, []) + result["alternatives"].get(
         q.stream, []
@@ -260,16 +363,69 @@ def check_fit(sid, key, q):
 
 
 @app.post("/local-offer/{sid}/{key}")
-def invite(sid: str, key: str, q: Invitation):
+def invite(sid: str, key: str, q: Invitation, req: FastRequest):
+    manager = logged_user(req)
+    if manager["role"] != "manager":
+        raise HTTPException(403, "Manager account required.")
     if MODE != "azure":
         raise HTTPException(403, "Use the Azure workspace for local commitments.")
     doc = local_flow.ledger(sid)
     x, person = check_fit(sid, key, q)
-    return local_flow.create(doc, x, q, person)
+    options = sprints()
+    for sprint in options:
+        if sprint["id"] != sid and any(
+            o["key"] == key and o["stream"] == q.stream and o["status"] in local_flow.ACTIVE
+            for o in local_flow.ledger(sprint["id"])["rows"]
+        ):
+            raise HTTPException(409, "This responsibility is already planned in another sprint.")
+    from .offer_content import details
+    x = dict(x, details=details(x, find(options, sid).get("name",""), manager["name"]))
+    offer_mail.address(person)
+    saved = local_flow.create(doc, x, q, person)
+    return offer_mail.deliver(doc["rows"][-1], saved["code"])
+
+
+def account(req, role):
+    user = logged_user(req)
+    if user["role"] != role or MODE != "azure":
+        raise HTTPException(403, "Account cannot perform this action.")
+    return user
+
+
+@app.get("/developer/offers")
+def developer_offers(req: FastRequest):
+    user = logged_user(req)
+    if user["role"] != "developer":
+        raise HTTPException(403, "Developer account required.")
+    return offer_mail.available(req, user) if MODE == "azure" else []
+
+
+class Unlock(Input):
+    code: str = Field(min_length=1, max_length=100)
+
+
+@app.post("/developer/offers/{sid}/{ref}/open")
+def unlock_offer(req: FastRequest, sid: str, ref: str, q: Unlock):
+    offer_mail.verify(req, account(req, "developer"), sid, ref, q.code)
+    return {"ok": True}
+
+
+@app.post("/offer-email/{sid}/{ref}")
+def resend_offer(req: FastRequest, sid: str, ref: str):
+    account(req, "manager")
+    return offer_mail.resend(sid, ref)
 
 
 @app.post("/local-response/{sid}/{ref}")
-def reply(sid: str, ref: str, q: local_flow.Action):
+def authenticated_response(req: FastRequest, sid: str, ref: str, q: local_flow.Action):
+    if q.action in ("Accept", "Ask", "Decline"):
+        digest = offer_mail.verify(req, account(req, "developer"), sid, ref)
+        return reply(sid, ref, q, digest)
+    account(req, "manager")
+    return reply(sid, ref, q)
+
+
+def reply(sid: str, ref: str, q: local_flow.Action, verified_digest=None):
     if MODE != "azure":
         raise HTTPException(403, "Azure workspace required.")
     doc = local_flow.ledger(sid)
@@ -295,4 +451,6 @@ def reply(sid: str, ref: str, q: local_flow.Action):
                 409, "Capacity or role changed. Ask the manager to review."
             )
 
-    return local_flow.respond(doc, o, q, recheck)
+    if verified_digest is not None and verified_digest != o["digest"]:
+        raise HTTPException(409, "Offer changed. Reopen it with the latest code.")
+    return local_flow.respond(doc, o, q, recheck, authorized=verified_digest is not None)

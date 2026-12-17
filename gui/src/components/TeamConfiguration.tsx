@@ -14,7 +14,7 @@ export default function TeamConfiguration({
 }) {
   const [draft, setDraft] = useState<Record<string, Profile>>({});
   const [settings, setSettings] = useState(b.settings!);
-  const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
   const roles = ["Developer", "QA", "Product Owner", "Unconfirmed"];
   const options = [
     "Frontend",
@@ -44,11 +44,11 @@ export default function TeamConfiguration({
     settings.backend !== b.settings?.backend ||
     settings.frontend !== b.settings?.frontend;
   return (
-    <details className="panel pad">
-      <summary>
-        Team configuration · {included} included · {b.people.length - included}{" "}
+    <section className="panel pad stack">
+      <h3>
+        {included} included · {b.people.length - included}{" "}
         excluded
-      </summary>
+      </h3>
       <p>
         Project defaults apply when the work item leaves the technology open.
         Python and Java enable backend matching. Developer sanity checks remain
@@ -218,26 +218,28 @@ export default function TeamConfiguration({
                 (d) =>
                   d.profile?.enabled && !d.configured && d.mapped !== undefined,
               )) ||
-            saved ||
+            saving ||
             (settings.target ?? 3) < 1 ||
             (settings.target ?? 3) > 100
           }
           onClick={() =>
             run(async () => {
+              setSaving(true);
+            try {
               await api("team-config", {
                 profiles,
                 settings,
                 revision: b.configRevision,
               });
-              setSaved(true);
               await refresh();
+              } finally { setSaving(false); }
             })
           }
         >
           Confirm and save team
         </button>
         <button
-          disabled={!changed || saved}
+          disabled={!changed || saving}
           onClick={() => {
             setDraft({});
             setSettings(b.settings!);
@@ -247,12 +249,12 @@ export default function TeamConfiguration({
         </button>
       </div>
       <small>
-        {saved
-          ? "Saved. Refresh the workspace."
+        {saving
+          ? "Saving team…"
           : changed
             ? "Unsaved changes"
             : "Azure DevOps and company employee records remain unchanged."}
       </small>
-    </details>
+    </section>
   );
 }

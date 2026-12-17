@@ -1,0 +1,458 @@
+.ppdev {
+  --ink: #162d40;
+  --sub: #52677b;
+  --teal: #08776b;
+  --rule: #dce6eb;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  background: #f4f7fa;
+  color: var(--ink);
+  min-height: 100dvh;
+  font:
+    15px/1.55 "Segoe UI",
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.ppdev * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.ppdev h1,
+.ppdev h2,
+.ppdev h3,
+.ppdev p,
+.ppdev form {
+  margin: 0;
+  color: inherit;
+  line-height: 1.35;
+}
+.ppdev h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.04em;
+}
+.ppdev h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+.ppdev h3 {
+  font-size: 16px;
+  margin-top: 10px;
+}
+.ppdev p,
+.ppdev li {
+  color: #405569;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.ppdev small,
+.ppdev .eyebrow {
+  color: var(--sub);
+  font-size: 13px;
+}
+.ppdev .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.ppdev svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.ppdev .rail {
+  background: white;
+  border-right: 1px solid var(--rule);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+}
+.ppdev .logo,
+.ppdev .line,
+.ppdev .bar,
+.ppdev .banner,
+.ppdev .task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ppdev .logo {
+  font-size: 21px;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+.ppdev .logo svg {
+  background: var(--teal);
+  color: white;
+  border-radius: 11px;
+  width: 37px;
+  height: 37px;
+  padding: 7px;
+}
+.ppdev .logo small,
+.ppdev .pill,
+.ppdev .tabs b {
+  color: #086556;
+  background: #def5ef;
+  padding: 4px 11px;
+  border-radius: 18px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.ppdev .logo small {
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.ppdev .pill[data-status="Pending"] {
+  background: #fff1cf;
+  color: #89520a;
+}
+.ppdev
+  .pill:is(
+    [data-status="Declined"],
+    [data-status="Expired"],
+    [data-status="Cancelled"]
+  ) {
+  background: #eff2f5;
+  color: #506078;
+}
+.ppdev button,
+.ppdev input,
+.ppdev textarea,
+.ppdev select {
+  position: static;
+  width: auto;
+  min-height: 42px;
+  height: auto;
+  border-radius: 9px;
+  padding: 10px 15px;
+  border: 1px solid #cddbe2;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: white;
+  box-shadow: none;
+}
+.ppdev button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ppdev button:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: #effaf7;
+  color: #086556;
+}
+.ppdev button.solid,
+.ppdev .banner button,
+.ppdev .tabs b {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.ppdev button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ppdev :focus-visible {
+  outline: 3px solid #3ba9a5;
+  outline-offset: 2px;
+}
+.ppdev .tabs,
+.ppdev .profile,
+.ppdev .sheet,
+.ppdev .requirements,
+.ppdev .decision,
+.ppdev label {
+  display: grid;
+  gap: 12px;
+}
+.ppdev .tabs button {
+  border-color: transparent;
+  justify-content: flex-start;
+  font-size: 15px;
+  padding: 13px;
+  color: var(--sub);
+}
+.ppdev .tabs button[aria-current] {
+  background: #def5ef;
+  color: #056658;
+}
+.ppdev .tabs b {
+  margin-left: auto;
+  padding: 1px 8px;
+}
+.ppdev .profile {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  gap: 4px;
+}
+.ppdev .profile .line {
+  color: var(--sub);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.ppdev .desk {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ppdev .bar,
+.ppdev .task {
+  justify-content: space-between;
+}
+.ppdev .banner,
+.ppdev .note {
+  background: #e1f5ef;
+  border: 1px solid #bce8db;
+  color: #075e54;
+  padding: 15px 18px;
+  border-radius: 13px;
+}
+.ppdev .banner button {
+  margin-left: auto;
+}
+.ppdev .sheet,
+.ppdev .metrics > div {
+  padding: clamp(17px, 2.5vw, 30px);
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #19374d05;
+}
+.ppdev .sheet {
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ppdev .metrics,
+.ppdev .facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ppdev .metrics > div,
+.ppdev .facts > div {
+  font-size: 14px;
+  color: var(--sub);
+}
+.ppdev .metrics svg,
+.ppdev .facts svg {
+  color: var(--teal);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.ppdev .metrics strong,
+.ppdev .facts strong,
+.ppdev .task strong {
+  display: block;
+  color: var(--ink);
+  margin-top: 5px;
+}
+.ppdev .metrics strong {
+  font-size: 28px;
+}
+.ppdev .facts {
+  background: #f3f7fa;
+  border-radius: 12px;
+  padding: 18px;
+}
+.ppdev .facts strong {
+  font-size: 17px;
+}
+.ppdev .locked {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+}
+.ppdev .locked > svg {
+  background: #e2f4f1;
+  color: var(--teal);
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  padding: 11px;
+}
+.ppdev .locked p {
+  margin-top: 6px;
+}
+.ppdev .locked form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 20px 0 9px;
+  flex-wrap: wrap;
+}
+.ppdev .locked label {
+  flex: 1 1 220px;
+}
+.ppdev label {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ppdev input,
+.ppdev textarea {
+  display: block;
+  width: 100%;
+  font-weight: 400;
+}
+.ppdev textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.ppdev .task,
+.ppdev .decision {
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+}
+.ppdev .task > div {
+  flex: 1 1 180px;
+}
+.ppdev .task label {
+  width: 85px;
+}
+.ppdev summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 600;
+}
+.ppdev .requirements ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.ppdev li + li {
+  margin-top: 8px;
+}
+.ppdev .danger,
+.ppdev [role="alert"],
+.ppdev .rose {
+  color: #9c3737;
+  background: #fff5f4;
+  border-color: #f2d0cd;
+}
+.ppdev.sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at top left, #d6f4ee, transparent 55%), #f2f6fa;
+}
+.ppdev.sign form {
+  width: min(100%, 440px);
+  padding: clamp(22px, 5vw, 40px);
+  box-shadow: 0 18px 60px #162d4012;
+}
+.ppdev.sign .link {
+  border: 0;
+  color: var(--teal);
+}
+@media (max-width: 900px) {
+  .ppdev {
+    display: block;
+  }
+  .ppdev .rail {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+  .ppdev .rail .eyebrow,
+  .ppdev .profile .line,
+  .ppdev .profile small {
+    display: none;
+  }
+  .ppdev .rail .logo {
+    margin: 0;
+    font-size: 18px;
+  }
+  .ppdev .exit {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 8px;
+  }
+  .ppdev .tabs {
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1/-1;
+  }
+  .ppdev .profile {
+    grid-column: 1/-1;
+    grid-row: 2;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+    color: var(--sub);
+  }
+}
+@media (max-width: 640px) {
+  .ppdev .desk {
+    gap: 15px;
+    padding: 14px;
+  }
+  .ppdev .metrics,
+  .ppdev .facts {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .ppdev .metrics > div,
+  .ppdev .facts > div {
+    display: flex;
+    align-items: center;
+    padding: 9px 14px;
+  }
+  .ppdev .metrics strong,
+  .ppdev .facts strong {
+    margin: 0 0 0 auto;
+    font-size: 16px;
+  }
+  .ppdev .facts {
+    padding: 5px;
+  }
+  .ppdev .bar > div {
+    flex: 1;
+  }
+  .ppdev .banner button,
+  .ppdev .locked button,
+  .ppdev .decision button {
+    width: 100%;
+  }
+  .ppdev .banner strong {
+    flex: 1;
+  }
+  .ppdev .locked {
+    display: block;
+  }
+  .ppdev .locked > svg {
+    margin-bottom: 8px;
+  }
+  .ppdev .tabs button {
+    padding: 9px;
+  }
+  .ppdev .task {
+    flex-wrap: nowrap;
+  }
+  .ppdev .task label {
+    flex: none;
+    width: 72px;
+  }
+}

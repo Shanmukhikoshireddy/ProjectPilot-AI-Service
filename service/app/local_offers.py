@@ -50,7 +50,7 @@ def commit(doc):
 
 
 def public(rows):
-    return [{k: v for k, v in o.items() if k != "digest"} for o in rows]
+    return [{k: v for k, v in o.items() if k not in ("digest", "recipientEmail")} for o in rows]
 
 
 def apply_load(people, rows):
@@ -95,8 +95,10 @@ def create(doc, x, q, person):
         ref=uuid4().hex,
         key=x["id"],
         title=x["title"],
+        details=x.get("details"),
         revision=x.get("revision"),
         recipient=person["id"],
+        recipientEmail=(person.get("email") or "").strip().casefold(),
         name=person["name"],
         effort=q.effort,
         stream=q.stream,
@@ -115,9 +117,9 @@ def create(doc, x, q, person):
     return dict(ref=row["ref"], code=code)
 
 
-def respond(doc, o, q, recheck):
+def respond(doc, o, q, recheck, *, authorized=False):
     action = q.action
-    if action in ("Accept", "Decline", "Ask") and not compare_digest(
+    if not authorized and action in ("Accept", "Decline", "Ask") and not compare_digest(
         sha256(q.code.encode()).hexdigest(), o["digest"]
     ):
         raise HTTPException(

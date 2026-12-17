@@ -427,7 +427,7 @@ def recommend(s, x, q, end, project, roster, encoder, rows, options):
 
     log = logging.getLogger("uvicorn.error")
     start = monotonic()
-    members = team(project)
+    members = team() if project is None else team(project)
     people = roster(s, end, project, members)
     verified = {m["azure_id"] for m in members if m["verified"]}
     if any("profile" in p for p in people):

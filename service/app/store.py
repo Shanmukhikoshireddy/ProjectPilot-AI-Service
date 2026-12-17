@@ -3,7 +3,7 @@ from pymongo.errors import DuplicateKeyError
 from .config import os, fixture, SCOPE, MODE, selected_project
 import json
 
-TABLES = ('team_config','developers', 'weeks', 'experience', 'plans', 'offers', 'manual', 'release', 'identity_mappings')
+TABLES = ('team_config','developers', 'weeks', 'experience', 'plans', 'offers', 'manual', 'release', 'identity_mappings', 'users', 'sessions', 'task_hours')
 client = MongoClient(os.environ['MONGODB_URI'], serverSelectionTimeoutMS=10000)
 db = client[os.getenv('MONGODB_DATABASE', 'projectpilot')]
 

@@ -27,6 +27,15 @@ def azure(operation, iteration=None, ids=None, skip=0, project=None):
     elif operation == "members":
         path = f"_apis/projects/{project_name}/teams/{team}/members"
         base = f"https://dev.azure.com/{org}/"
+    elif operation == "backlog":
+        path = "_apis/wit/wiql"
+        method = "POST"
+        body = {"query": (
+            "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project "
+            "AND [System.WorkItemType] = 'User Story' AND [System.State] = 'New' "
+            "AND [System.AssignedTo] = '' AND [System.Id] > " + str(int(skip)) +
+            " ORDER BY [System.Id] ASC"
+        )}
     elif operation == "batch":
         path = "_apis/wit/workitemsbatch"
         body = {"ids": ids, "$expand": "Relations", "errorPolicy": "Omit"}
@@ -39,7 +48,7 @@ def azure(operation, iteration=None, ids=None, skip=0, project=None):
             method,
             base + path,
             json=body,
-            params={"api-version": ADO_API_VERSION, **({"$top": 100, "$skip": skip} if operation == "members" else {})},
+            params={"api-version": ADO_API_VERSION, **({"$top": 100, "$skip": skip} if operation == "members" else {"$top": 1000} if operation == "backlog" else {})},
             auth=("", os.environ["ADO_PAT"]),
             timeout=18,
             follow_redirects=False,
@@ -88,6 +97,31 @@ def items(s, project=None):
         ]
     links = azure("items", s["id"], project=project)["workItemRelations"]
     ids = sorted({l["target"]["id"] for l in links if l.get("target")})
+    return load_items(ids, s["path"], project)
+
+
+def eligible_story(row):
+    return (row["kind"].casefold() == "user story"
+            and row["state"].casefold() == "new" and not row["owned"])
+
+
+def backlog():
+    ids = []
+    while True:
+        cursor = ids[-1] if ids else 0
+        page = azure("backlog", skip=cursor)["workItems"]
+        if not page:
+            break
+        batch = sorted({int(i["id"]) for i in page})
+        if batch[0] <= cursor:
+            raise HTTPException(503, "Azure backlog pagination failed.")
+        ids.extend(batch)
+        if len(page) < 1000:
+            break
+    return [r for r in load_items(ids) if eligible_story(r)]
+
+
+def load_items(ids, iteration_path=None, project=None):
     output = []
     for i in range(0, len(ids), 200):
         batch = ids[i : i + 200]
@@ -103,13 +137,13 @@ def items(s, project=None):
                 raise HTTPException(503, "Azure returned incomplete work item fields.")
             if f["System.TeamProject"].casefold() != selected_project(project)[1].casefold():
                 raise HTTPException(403, "Outside approved project.")
-            if f["System.IterationPath"] != s["path"]:
+            if iteration_path is not None and f["System.IterationPath"] != iteration_path:
                 continue
             ms = "Microsoft.VSTS.Common."
             tags = f.get("System.Tags", "").lower().split("; ")
             output.append(
                 dict(
-                    id=str(r["id"]),
+                    id=str(r["id"]), iterationPath=f["System.IterationPath"],
                     title=clean(f["System.Title"]),
                     kind=f["System.WorkItemType"],
                     state=f["System.State"],
@@ -122,6 +156,7 @@ def items(s, project=None):
                     childIds=[link.get("url","").rstrip("/").split("/")[-1] for link in r.get("relations",[]) if link.get("rel")=="System.LinkTypes.Hierarchy-Forward"],
                     owned=bool(f.get("System.AssignedTo")),
                     assignee=(f["System.AssignedTo"].get("id") if isinstance(f.get("System.AssignedTo"),dict) else None),
+                    assignee_email=(f["System.AssignedTo"].get("uniqueName") if isinstance(f.get("System.AssignedTo"),dict) else None),
                     critical=str(f.get(ms + "Severity", "")).startswith("1"),
                     urgent=f.get(ms + "Priority") == 1,
                     blocked="blocked" in tags,
@@ -135,5 +170,5 @@ def items(s, project=None):
             )
     lookup={r["id"]:r for r in output}
     for row in output:
-        row["children"]=[{k:lookup[key][k] for k in ("id","title","state","kind","ownerName","remaining")} for key in row["childIds"] if key in lookup]
+        row["children"]=[{k:lookup[key][k] for k in ("id","title","state","kind","ownerName","remaining","assignee_email")} for key in row["childIds"] if key in lookup]
     return output

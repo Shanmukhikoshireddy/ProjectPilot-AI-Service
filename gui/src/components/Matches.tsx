@@ -19,19 +19,32 @@ export default function Matches({
   r,
   b,
   offer,
+  blockedBy,
+  owner,
   itemId,
   disabled,
 }: {
   r: Result;
   b: Board;
   offer: (p: Pick) => void;
+  blockedBy?: string;
+  owner?: string;
   itemId?: string;
   disabled: boolean;
 }) {
   if (r.groups) {
+    const same = (name:string) => !!owner && name.trim().toLowerCase() === owner.trim().toLowerCase();
     const cards = (candidates: Pick[], stream: string) => (
       <div className="cards">
-        {candidates.map((d) => (
+        {candidates.map((d) => {
+          const active = b.history?.find(o => o.key === itemId && o.stream === stream &&
+            ["Pending", "Accepted", "Clarification"].includes(o.status || ""));
+          const reason = active ? "Already offered or accepted. See Offers."
+            : blockedBy || d.reasons.map(reason => reason === "Confirm effort"
+              ? "Enter hours above and click Analyze and recommend again."
+              : reason.replace("Confirm project inclusion in Team workload", "Confirm inclusion in Team configuration")).join(" · ")
+              || (disabled ? "Check the story and planning deadline." : "");
+          return (
           <article key={d.id} className="panel pad">
             <strong>{d.name}</strong>
             <small>
@@ -46,10 +59,16 @@ export default function Matches({
               {d.net == null ? "Availability unknown" : hrs(d.net) + " free"}
             </strong>
             {d.balance != null && <span> · {hrs(d.balance)} after work</span>}
-            <p>
-              {d.reasons.join(" · ") ||
-                "Planning checks passed. Review with manager."}
-            </p>
+            <div style={{margin:"16px 0", display:"grid", gap:8}}>
+              <button type="button" className="primary" disabled={!!reason}
+                aria-label={`Send offer to ${d.name} for ${stream}`}
+                onClick={() => offer({ ...d, stream })}>
+                <Send /> Send offer
+              </button>
+              <small>{reason || "Review hours and add a note before sending."}</small>
+              {!active && !blockedBy && d.reasons.includes("Confirm effort") &&
+                <a className="link" href="#offer-hours" onClick={() => document.getElementById("offer-hours")?.focus()}>Enter hours</a>}
+            </div>
             <small>
               {d.storyCount ?? 0} recorded stories · {d.held ?? 0}h reserved ·{" "}
               {d.localHours ?? 0}h accepted
@@ -82,28 +101,8 @@ export default function Matches({
               ))}
               {!!d.gaps.length && <p>Check coverage of {d.gaps.join(", ")}</p>}
             </details>
-            {!disabled &&
-              !d.reasons.length &&
-              (b.history?.some(
-                (o) =>
-                  o.key === itemId &&
-                  o.stream === stream &&
-                  ["Pending", "Accepted", "Clarification"].includes(
-                    o.status || "",
-                  ),
-              ) ? (
-                <small>Already offered or accepted · see Offers</small>
-              ) : (
-                <button
-                  className="primary"
-                  onClick={() => offer({ ...d, stream })}
-                >
-                  <Send />
-                  Send offer
-                </button>
-              ))}
           </article>
-        ))}
+        );})}
       </div>
     );
     const all = [...r.picks, ...r.others];
@@ -115,9 +114,21 @@ export default function Matches({
           <h3>{r.summary}</h3>
           <p>
             {r.assigned
-              ? "Already assigned. Use these matches for support or review."
+              ? "Current Azure owner · " + (owner || "Name unavailable") + ". Suggestions are for support or review only."
               : "Review candidates with the team before assignment."}
           </p>
+          {r.assigned && owner && Object.entries(r.groups).map(([stream, rows]) => {
+            const shown = rows.filter(d => same(d.name));
+            const other = (r.alternatives?.[stream] ?? []).filter(d => same(d.name));
+            const excluded = (r.exclusions?.[stream] ?? []).filter(d => same(d.name));
+            const d = shown[0] || other[0];
+            return <p key={stream}><strong>{stream} · </strong>
+              {shown.length + other.length + excluded.length !== 1 ? "Owner could not be uniquely matched by name. Check team configuration." :
+                d ? [shown.length ? "Shown below" : "Other eligible members · three suggestions shown", d.basis,
+                  d.matched?.join(", "), d.net == null ? "Availability unknown" : hrs(d.net)+" free",
+                  (d.storyCount ?? 0)+" recorded stories", ...d.reasons].filter(Boolean).join(" · ") : excluded[0].reason}
+            </p>;
+          })}
           <strong>
             {technical.length} potential contributors · {ready.length} pass
             planning checks

@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Modal, Drawer } from "antd";
 import {
+  Settings,
   LayoutGrid,
   Layers,
   Users,
@@ -33,11 +34,13 @@ import {
   fmt,
 } from "../src/services/api";
 import Overview, { Row } from "../src/components/Overview";
+import Inbox from "../src/components/Inbox";
 import TeamConfiguration from "../src/components/TeamConfiguration";
 import { staffingAnswer } from "../src/services/answers";
 import Matches, { Avatar } from "../src/components/Matches";
 import Login, { AuthUser } from "../src/components/Login";
 import DeveloperView from "../src/components/DeveloperView";
+import { ThemeToggle } from "../src/components/ThemeProvider";
 import ProjectChat from "../src/components/ProjectChat";
 const titles = [
   "Overview",
@@ -46,6 +49,7 @@ const titles = [
   "Offers",
   "Ask Pilot",
   "Project documents",
+  "Team configuration",
 ];
 const questions = [
   "Which issues threaten delivery?",
@@ -92,7 +96,7 @@ function Workspace() {
   }
   function select(x: Item, v = b!) {
     I(x.id);
-    H(String(x.effort ?? ""));
+    H(v.mode === "azure" ? "" : String(x.effort ?? ""));
     J(
       v.release && v.release < v.s.end && v.release >= v.s.start
         ? v.release
@@ -100,15 +104,21 @@ function Workspace() {
     );
     clear();
   }
-  async function refresh(sid = b?.s.id || "", key = id) {
+  const projectFilter = "New & unassigned · All sprints + backlog";
+  const projectView = page === 1 && filter === projectFilter;
+  async function refresh(sid = b?.s.id || "", key = id, wide = projectView) {
     clear();
-    const v = await api<Board>("workspace?sid=" + encodeURIComponent(sid));
+    const v = await api<Board & {backlog?: Item[]}>("workspace?sid=" + encodeURIComponent(sid) + (wide ? "&backlog_view=true" : ""));
+    if (wide && !Array.isArray(v.backlog)) {
+      throw new Error("The backend does not support the all-project backlog yet. Restart the ProjectPilot backend and refresh.");
+    }
     board(v);
     T(
       new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     );
     M("");
-    const x = v.items.find((y) => y.id === key) || v.items[0];
+    const list = wide ? v.backlog ?? [] : v.items;
+    const x = list.find((y) => y.id === key) || list[0];
     if (x) select(x, v);
     else I("");
   }
@@ -124,7 +134,7 @@ function Workspace() {
     window.scrollTo(0, 0);
   }
   function open(x: Item) {
-    go(1);
+    go(1, page === 1 ? filter : "All");
     if (id !== x.id) select(x);
     D(true);
   }
@@ -142,7 +152,8 @@ function Workspace() {
     return (
       <main className="pad">{error || "Connecting to ProjectPilot…"}</main>
     );
-  const x = b.items.find((z) => z.id === id),
+  const visibleItems = projectView ? (b as Board & {backlog?: Item[]}).backlog ?? [] : b.items;
+  const x = visibleItems.find((z) => z.id === id),
     sid = b.s.id,
     path = sid + "/" + id;
   const payload = {
@@ -150,6 +161,7 @@ function Workspace() {
     effort: eff ? Number(eff) : null,
     revision: x?.revision,
   };
+  const included = b.people.filter((d) => d.profile?.enabled !== false);
   const pending = b.offers.find((o) => o.key === id);
   const matching = (s: string) =>
     s.toLowerCase().includes(search.toLowerCase());
@@ -170,12 +182,15 @@ function Workspace() {
         />
       </label>
       <label>
-        Confirmed effort (h)
+        {b.mode === "azure"
+          ? "Hours for one responsibility"
+          : "Confirmed effort (h)"}
         <input
           type="number"
           min=".25"
           step=".25"
-          placeholder="Unknown"
+          id="offer-hours"
+          placeholder="Enter hours"
           value={eff}
           onChange={(e) => {
             H(e.target.value);
@@ -201,7 +216,10 @@ function Workspace() {
     if (/offer/.test(q))
       reply =
         b!.offers
-          .map((o) => "#" + o.key + " · " + o.name + " · Pending")
+          .map(
+            (o) =>
+              "#" + o.key + " · " + o.name + " · " + (o.status || "Pending"),
+          )
           .join("\n") || "No pending offers.";
     else if (/risk|threat|critical|flag/.test(q))
       reply =
@@ -260,7 +278,7 @@ function Workspace() {
           {analyzing ? "Checking experience and capacity…" : "Working…"}
         </div>
       )}
-      <aside>
+      <aside style={{overflowY:"auto"}}>
         <div className="brand">
           <span>
             <Compass size={26} />
@@ -269,7 +287,9 @@ function Workspace() {
         </div>
         <small>WORKSPACE</small>
         <nav>
-          {[LayoutGrid, Layers, Users, Send, MessageSquare, FileUp].map((Icon, i) => (
+          {(b.mode === "azure" && b.settings ? [0, 1, 2, 5, 3, 4] : [0, 1, 2, 3, 4]).map(i => {
+            const Icon = [LayoutGrid, Layers, Users, Send, MessageSquare, Settings][i];
+            return (
             <button
               aria-label={titles[i]}
               key={i}
@@ -280,9 +300,10 @@ function Workspace() {
               <span>{titles[i]}</span>
               {i === 3 && b.offers.length > 0 && <b>{b.offers.length}</b>}
             </button>
-          ))}
+          );})}
         </nav>
         <footer>
+          <ThemeToggle />
           <div className="source">
             <ShieldCheck />{" "}
             {b.mode === "demo" ? "Demo workspace" : "Azure · read only"}
@@ -307,6 +328,7 @@ function Workspace() {
       </aside>
       <main>
         <header>
+          <div className="mobile-theme"><ThemeToggle /></div>
           <div className="flex">
             Workspace <ChevronRight /> <strong>{titles[page]}</strong>
           </div>
@@ -326,7 +348,7 @@ function Workspace() {
           {!modal && error}
           {notice && (
             <div className="pad green" role="status">
-              <Check /> {notice}
+              <Check /> {notice} <button onClick={() => Z("")}>Dismiss</button>
             </div>
           )}
           <div className="between heading">
@@ -348,7 +370,7 @@ function Workspace() {
                       e.target.value,
                     );
                     go(page);
-                    run(() => refresh("", ""));
+                    run(() => refresh("", "", false));
                   }}
                 >
                   {b.projects.map((p) => (
@@ -362,7 +384,7 @@ function Workspace() {
                 aria-label="Sprint"
                 value={sid}
                 onChange={(e) => {
-                  go(page);
+                  go(page, filter);
                   run(() => refresh(e.target.value, ""));
                 }}
               >
@@ -386,7 +408,7 @@ function Workspace() {
           <div key={page + sid + detail} className="stack pop">
             {page === 0 && (
               <Overview
-                b={b}
+                b={{ ...b, people: included }}
                 open={open}
                 go={go}
                 release={() => M("Release date")}
@@ -409,10 +431,20 @@ function Workspace() {
                 <select
                   aria-label="Filter"
                   value={filter}
-                  onChange={(e) => F(e.target.value)}
+                  disabled={busy}
+                  style={{maxWidth:"100%", width:"auto"}}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    if (next === projectFilter) {
+                      void run(async () => {
+                        await refresh(sid, "", true);
+                        F(next);
+                      });
+                    } else F(next);
+                  }}
                 >
                   {(page === 1
-                    ? ["All", "At risk", "Unassigned"]
+                    ? ["All", "At risk", "Unassigned", ...(b.mode === "azure" ? [projectFilter] : [])]
                     : ["All", "8h+", "Limited", "Overloaded", "Unknown"]
                   ).map((f) => (
                     <option key={f}>{f}</option>
@@ -423,12 +455,16 @@ function Workspace() {
             {page === 1 &&
               (!detail || !x ? (
                 <section className="panel list">
-                  {b.items
+                  {projectView && <p className="pad">All project iterations and backlog · Planning capacity in {b.s.name}. Azure iteration stays unchanged.
+                    {!visibleItems.some(i => matching(i.title + i.id)) && " No matching New, unassigned user stories."}</p>}
+                  {visibleItems
                     .filter(
                       (i) =>
                         i.kind.toLowerCase() !== "task" &&
                         matching(i.title + i.id) &&
-                        (filter === "All" ||
+                        (projectView
+                          ? i.kind.toLowerCase() === "user story" && i.state.toLowerCase() === "new" && !i.owned
+                          : filter === "All" ||
                           (filter === "At risk"
                             ? i.warnings.length
                             : !i.closed && !i.owned)),
@@ -453,6 +489,20 @@ function Workspace() {
                     <div>
                       Acceptance criteria · {x.criteria || "Not provided"}
                     </div>
+                    {b.history
+                      ?.filter(
+                        (o) =>
+                          o.key === id &&
+                          ["Accepted", "Pending", "Clarification"].includes(
+                            o.status || "",
+                          ),
+                      )
+                      .map((o) => (
+                        <p key={o.ref}>
+                          ProjectPilot · {o.stream} · {o.name} · {o.status} ·{" "}
+                          {o.effort}h
+                        </p>
+                      ))}
                     {x.ownerName && <strong>Assigned to {x.ownerName}</strong>}
                     {!!x.childIds?.length && (
                       <details>
@@ -490,6 +540,9 @@ function Workspace() {
                       <div className="amber pad">{x.warnings.join(" ")}</div>
                     )}
                     {fields}
+                    {b.mode === "azure" && x.offerable && !eff && (
+                      <small>Enter estimated hours for one person before sending an offer. You can still preview matches.</small>
+                    )}
                     <button
                       className="primary"
                       disabled={busy}
@@ -504,19 +557,30 @@ function Workspace() {
                       Analyze and recommend
                     </button>
                     {b.mode === "azure"
-                      ? "Azure work items remain read-only; offers are stored in the local workspace."
+                      ? "Only New, unassigned User Stories with confirmed capacity can receive local offers. Azure assignment writeback is opt-in."
                       : pending
                         ? "Pending offer · " + pending.name
                         : !x.offerable
                           ? "Offers disabled for owned, closed or unsupported items."
                           : null}
                   </section>
+                  {projectView && <p>Azure iteration · {(x as Item & {iterationPath?:string}).iterationPath} · Local planning sprint · {b.s.name}</p>}
                   {r && (
                     <Matches
+                      owner={x.ownerName}
+                      blockedBy={x.owned ? "Already assigned. These matches are for support or review."
+                        : !x.offerable ? "Choose a New, unassigned User Story."
+                        : !end || end < b.today ? "Choose a current or future deadline in the planning sprint."
+                        : busy ? "Checking availability…" : ""}
+                      itemId={id}
                       b={b}
                       r={r}
                       disabled={
-                        !x.offerable || !!pending || !end
+                        busy ||
+                        !x.offerable ||
+                        (b.mode === "demo" && !!pending) ||
+                        !end ||
+                        end < b.today
                       }
                       offer={(d) => {
                         C(d);
@@ -526,23 +590,30 @@ function Workspace() {
                   )}
                 </>
               ))}
-            {page === 2 && (
-              <>
-                {b.mode === "azure" && b.settings && (
+                {page === 6 && b.mode === "azure" && b.settings && (
                   <TeamConfiguration
                     key={b.project + "/" + b.configRevision}
                     b={b}
                     suggestions={r?.suggestions}
-                    refresh={() => refresh()}
+                    refresh={async () => {
+                      await refresh();
+                      Z(
+                        "Team saved in ProjectPilot.",
+                      );
+                    }}
                     run={run}
                   />
                 )}
+            {page === 2 && (
+              <>
                 <small>
-                  Planning through sprint end · 8h per weekday · Pending offers
-                  reserve no time.
+                  Planning through sprint end · 8h per weekday ·{" "}
+                  {b.mode === "azure"
+                    ? "Pending offers reserve hours until answered or expired."
+                    : "Simulation only. No reservations."}
                 </small>
-                <div className="panel list">
-                  {b.people
+                <div className="panel list team-workload-list">
+                  {included
                     .filter(
                       (d) =>
                         matching([d.name, d.team, ...d.skills].join(" ")) &&
@@ -559,7 +630,7 @@ function Workspace() {
                     .map((d) => (
                       <button
                         key={d.id}
-                        className="row"
+                        className="row team-member-row"
                         onClick={() =>
                           run(async () => {
                             W(await api("weeks/" + d.id));
@@ -569,7 +640,7 @@ function Workspace() {
                         }
                       >
                         <Avatar name={d.name} />
-                        <span className="grow">
+                        <span className="grow team-member-identity">
                           <strong>{d.name}</strong>
                           <small>
                             {d.team} · {d.profile?.role || d.role} ·{" "}
@@ -587,11 +658,24 @@ function Workspace() {
                             )}
                           </small>
                         </span>
-                        <small>
+                        <span className="team-member-metrics">
+                          <span className="workload-metric"><b>{hrs(d.gross)}</b><small>capacity</small></span>
+                          <span className="workload-metric"><b>{hrs(d.plan.work)}</b><small>assigned</small></span>
+                          <span className="workload-metric"><b>{d.assignedItems ?? 0}</b><small>items</small></span>
+                          <span className="workload-metric"><b>{(d.held ?? 0) + (d.localHours ?? 0)}h</b><small>offers</small></span>
+                        </span>
+                        <small className="team-member-detail">
                           {hrs(d.gross)} gross · {hrs(d.leave)} off ·{" "}
                           {hrs(d.plan.work)} assigned · {d.assignedItems ?? 0} assigned items ·{" "}
                           {b.offers.filter((o) => o.recipient === d.id).length}{" "}
-                          pending
+                          pending{" "}
+                          {b.mode === "azure" && (
+                            <span>
+                              {" "}
+                              · {d.held}h reserved · {d.localHours}h accepted ·{" "}
+                              {d.storyCount} recorded stories
+                            </span>
+                          )}
                         </small>
                         <span
                           className={
@@ -610,7 +694,16 @@ function Workspace() {
                 </div>
               </>
             )}
-            {page === 3 && (
+            {page === 3 && b.mode === "azure" && (
+              <Inbox
+                key={b.project + sid}
+                b={b}
+                run={run}
+                refresh={() => refresh()}
+                busy={busy}
+              />
+            )}
+            {page === 3 && b.mode === "demo" && (
               <>
                 <select
                   aria-label="Inbox"
@@ -797,6 +890,26 @@ function Workspace() {
           <form
             className="stack"
             onSubmit={submit(async (data) => {
+              if (b.mode === "azure") {
+                const result = await api<{ code?: string; delivery: string }>(
+                  "local-offer/" + path,
+                  {
+                    ...payload,
+                    recipient: candidate.id,
+                    stream: candidate.stream,
+                    note: data.get("note"),
+                    responseHours: Number(data.get("responseHours")),
+                  },
+                );
+                M("");
+                go(3);
+                Z(
+                  "Offer saved for " + candidate.name + ". " + result.delivery +
+                  (result.code ? ". Share this code privately with the recipient · " + result.code : ". Check Offers for their reply."),
+                );
+                await refresh();
+                return;
+              }
               await api("offer/" + path, {
                 ...payload,
                 recipient: candidate.id,
@@ -819,10 +932,27 @@ function Workspace() {
               <textarea name="note" maxLength={500} />
             </label>
             <small>
-              Simulated offer only. No assignment or capacity change.
+              {b.mode === "azure" ? (
+                <label>
+                  {candidate.stream} · Local reservation · {candidate.balance}h
+                  left after offer. Response window in hours
+                  <input
+                    name="responseHours"
+                    type="number"
+                    min={1}
+                    max={168}
+                    defaultValue={24}
+                    required
+                  />
+                </label>
+              ) : (
+                "Simulated offer only. No assignment or capacity change."
+              )}
             </small>
             <button disabled={busy} className="primary">
-              Record pending offer
+              {b.mode === "azure"
+                ? "Send offer and notify"
+                : "Record pending offer"}
             </button>
           </form>
         )}
@@ -835,25 +965,73 @@ function Workspace() {
       >
         {error}
         {person && (
-          <div className="stack workload-drawer">
-            <div className="panel pad">
+          <form
+            className="stack workload-form"
+            onSubmit={submit(async (data) => {
+              await api("plan/" + sid + "/" + person.id, {
+                leave: data.getAll("leave"),
+                holidays: data.getAll("holidays"),
+              });
+              await refresh();
+            })}
+          >
+            <strong>{person.skills.join(", ")}</strong>Learning ·{" "}
+            {person.learning_goals.join(", ")}
+            <div>
+              {hrs(person.gross)} gross − {hrs(person.leave)} off −{" "}
+              {hrs(person.plan.work)} committed{" "}
+              {b.mode === "azure" && (
+                <span>
+                  − {person.held}h reserved − {person.localHours}h accepted
+                </span>
+              )}{" "}
+              = {hrs(person.net)} available
+            </div>
+            <div className="workload-days-label">
+              Days off and holidays
+            </div>
+            <small>
+              Capacity is calculated from approved work, offers, 8-hour working
+              days, leave, Sundays, second Saturdays, and public holidays.
+            </small>
+            {(["leave", "holidays"] as const).map((k) => (
+              <details key={k}>
+                <summary>{k}</summary>
+                {b.days.map((day) => (
+                  <label key={day}>
+                    <input
+                      type="checkbox"
+                      name={k}
+                      value={day}
+                      defaultChecked={person.plan[k].includes(day)}
+                    />{" "}
+                    {day}
+                  </label>
+                ))}
+              </details>
+            ))}
+            <button className="primary" disabled={busy}>
+              Save capacity
+            </button>
+            <div className="stack workload-drawer">
+            <div className="panel pad workload-capacity-card">
               <strong>{person.role}</strong>
               <p>Capacity is calculated from 8h working days. Sundays, the second Saturday, and configured public holidays are excluded.</p>
               <h3>{hrs(person.net)} available</h3>
               <p>{hrs(person.gross)} sprint capacity − {hrs(person.leave)} leave − {hrs(person.plan.work)} assigned = {hrs(person.net)} remaining</p>
             </div>
-            <div className="panel pad">
+            <div className="panel pad workload-info-card">
               <h3>Assigned work</h3>
               <p>{person.assignedItems ?? 0} items · {hrs(person.assignedHours ?? person.plan.work)} committed</p>
               {b.items.filter((item) => item.kind.toLowerCase() !== "task" && item.assignee_email && (person as Dev & { email?: string }).email && item.assignee_email.toLowerCase() === (person as Dev & { email: string }).email.toLowerCase()).map((item) => (
                 <p key={item.id}>#{item.id} · {item.title} · {item.remaining == null ? "8h default estimate" : `${item.remaining}h`}</p>
               ))}
             </div>
-            <div className="panel pad">
+            <div className="panel pad workload-info-card workload-offers-card">
               <h3>Pending offers</h3>
               <p>{b.offers.filter((o) => o.recipient === person.id).length} pending stories</p>
             </div>
-            <h3>Approved work history</h3>
+            <h3 className="workload-history-title">Approved work history</h3>
             {weeks.length ? weeks.map((w) => (
               <details key={w.start}>
                 <summary>{w.start} – {w.end}</summary>
@@ -861,6 +1039,7 @@ function Workspace() {
               </details>
             )) : <small>No approved history found.</small>}
           </div>
+          </form>
         )}
       </Drawer>
     </div>

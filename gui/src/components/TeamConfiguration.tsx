@@ -14,7 +14,7 @@ export default function TeamConfiguration({
 }) {
   const [draft, setDraft] = useState<Record<string, Profile>>({});
   const [settings, setSettings] = useState(b.settings!);
-  const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
   const roles = ["Developer", "QA", "Product Owner", "Unconfirmed"];
   const options = [
     "Frontend",
@@ -25,19 +25,56 @@ export default function TeamConfiguration({
     "Angular",
     "DevOps",
   ];
+  const [filter, setFilter] = useState("All");
+  const included = b.people.filter(
+    (d) => (draft[d.id] || d.profile)?.enabled,
+  ).length;
+  const profiles = Object.fromEntries(
+    b.people
+      .filter((d) => d.profile && d.mapped !== undefined)
+      .map((d) => [d.id, draft[d.id] || d.profile]),
+  );
   const changed =
-    Object.keys(draft).length > 0 ||
+    b.people.some(
+      (d) =>
+        draft[d.id] &&
+        JSON.stringify(draft[d.id]) !== JSON.stringify(d.profile),
+    ) ||
+    (settings.target ?? 3) !== (b.settings?.target ?? 3) ||
     settings.backend !== b.settings?.backend ||
     settings.frontend !== b.settings?.frontend;
   return (
-    <details className="panel pad">
-      <summary>Team configuration · {b.people.length} people</summary>
+    <section className="panel pad stack">
+      <h3>
+        {included} included · {b.people.length - included}{" "}
+        excluded
+      </h3>
       <p>
         Project defaults apply when the work item leaves the technology open.
         Python and Java enable backend matching. Developer sanity checks remain
         part of development.
       </p>
       <div className="actions">
+        <label>
+          Stories per person · flexible target
+          <input
+            type="number"
+            min={1}
+            max={100}
+            value={settings.target ?? 3}
+            onChange={(e) =>
+              setSettings({ ...settings, target: Number(e.target.value) })
+            }
+          />
+        </label>
+        <label>
+          Show members
+          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+            {["All", "Included", "Excluded", ...roles].map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        </label>
         {(["backend", "frontend"] as const).map((k) => (
           <label key={k}>
             {k === "backend" ? "Backend" : "Frontend"} technology
@@ -66,6 +103,12 @@ export default function TeamConfiguration({
       <div style={{ maxHeight: "52vh", overflowY: "auto" }}>
         {b.people.map((d) => {
           const p = draft[d.id] || d.profile;
+          if (
+            filter !== "All" &&
+            filter !== (p?.enabled ? "Included" : "Excluded") &&
+            filter !== p?.role
+          )
+            return null;
           if (!p || d.mapped === undefined)
             return <p key={d.id}>{d.name} · Verify employee identity first</p>;
           const edit = (fields: Partial<Profile>) =>
@@ -82,7 +125,9 @@ export default function TeamConfiguration({
             >
               <legend>
                 <strong>{d.name}</strong> ·{" "}
-                {d.mapped ? "Azure verified" : "Directory only"}
+                {d.mapped
+                  ? "Azure verified"
+                  : "Directory identity · Azure link unverified"}
               </legend>
               <div className="actions">
                 <label>
@@ -167,23 +212,34 @@ export default function TeamConfiguration({
       <div className="actions">
         <button
           className="primary"
-          disabled={!changed || saved}
+          disabled={
+            (!changed &&
+              !b.people.some(
+                (d) =>
+                  d.profile?.enabled && !d.configured && d.mapped !== undefined,
+              )) ||
+            saving ||
+            (settings.target ?? 3) < 1 ||
+            (settings.target ?? 3) > 100
+          }
           onClick={() =>
             run(async () => {
+              setSaving(true);
+            try {
               await api("team-config", {
-                profiles: draft,
+                profiles,
                 settings,
                 revision: b.configRevision,
               });
-              setSaved(true);
               await refresh();
+              } finally { setSaving(false); }
             })
           }
         >
-          Save to ProjectPilot
+          Confirm and save team
         </button>
         <button
-          disabled={!changed || saved}
+          disabled={!changed || saving}
           onClick={() => {
             setDraft({});
             setSettings(b.settings!);
@@ -193,12 +249,12 @@ export default function TeamConfiguration({
         </button>
       </div>
       <small>
-        {saved
-          ? "Saved. Refresh the workspace."
+        {saving
+          ? "Saving team…"
           : changed
             ? "Unsaved changes"
             : "Azure DevOps and company employee records remain unchanged."}
       </small>
-    </details>
+    </section>
   );
 }

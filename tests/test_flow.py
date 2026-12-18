@@ -12,7 +12,7 @@ def result(item=248, h=6):
 
 
 @pytest.fixture(scope="module", autouse=True)
-def setup():
+def setup(request):
     assert main.MODE == "demo"
     assert (
         not store.read("plans")
@@ -20,10 +20,23 @@ def setup():
         and not store.read("manual")
         and not store.read("release")
     ), "Use clean demo database"
+    request.config._pp_seeded = True
     store.seed()
     search.build()
     store.seed()
     search.build()
+    # A fresh Atlas index is asynchronous. Wait for the seeded vectors.
+    import time
+    until = time.monotonic() + 120
+    while True:
+        try:
+            if search.retrieve("Reporting"):
+                break
+        except ValueError:
+            pass
+        if time.monotonic() >= until:
+            pytest.fail("Demo vector index did not become ready within 120 seconds.")
+        time.sleep(2)
     yield
     store.reset()
 
@@ -50,7 +63,8 @@ def test_plan():
     store.reset()
 
 
-def test_offer():
+def test_offer(monkeypatch):
+    monkeypatch.setattr(main, "session_user", lambda cookie: {"role": "manager"})
     def submit(i):
         return (
             post("offer/24/248", recipient="dev-priya", effort=6, deadline="2026-12-11")
@@ -102,7 +116,7 @@ def test_search_failure(monkeypatch):
 def test_azure(monkeypatch, code):
     monkeypatch.setenv("ADO_PAT", "dummy")
     monkeypatch.setattr(providers, "MODE", "azure")
-    monkeypatch.setattr(providers, "PROJECT", ["org", "p", "team"])
+    monkeypatch.setattr(providers, "selected_project", lambda project=None: ("org", "p", "team"))
     calls = []
 
     def mock(method, url, **kwargs):

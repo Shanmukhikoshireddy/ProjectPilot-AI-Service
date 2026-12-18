@@ -14,6 +14,12 @@ export function staffingAnswer(r: Result, question: string) {
         (count - ready) +
         " matched but still need checks.",
     ];
+    for (const [stream, rows] of Object.entries(r.alternatives || {})) {
+      if (rows.length)
+        lines.push(
+          stream + " · Also eligible · " + rows.map((d) => d.name).join(", "),
+        );
+    }
     for (const [stream, rows] of Object.entries(r.exclusions || {})) {
       const counts = new Map<string, number>();
       for (const row of rows)
@@ -26,6 +32,12 @@ export function staffingAnswer(r: Result, question: string) {
             .join(", ") || "No exclusions"),
       );
     }
+    const checks = all.filter((d) => d.stream && d.reasons.length);
+    if (checks.length)
+      lines.push(
+        "Planning checks · " +
+          [...new Set(checks.flatMap((d) => d.reasons))].join(", "),
+      );
     lines.push(
       "Each workstream is counted separately. See Review exclusions for individual reasons.",
     );
@@ -47,7 +59,7 @@ export function staffingAnswer(r: Result, question: string) {
             (d) =>
               d.name +
               " · " +
-              (d.matched?.join(", ") || "Related evidence") +
+              (d.matched?.join(", ") || d.basis || "Review evidence") +
               " · " +
               (d.reasons.join(", ") || "Capacity fits"),
           )

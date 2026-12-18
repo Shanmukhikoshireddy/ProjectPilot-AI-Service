@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException, Response, Request as FastRequest
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field, ConfigDict
-from .config import MODE, today, PROJECT_OPTIONS, ACTIVE_PROJECT, selected_project
+from .config import MODE, today, PROJECT_OPTIONS, ACTIVE_PROJECT, selected_project, ADO_WRITEBACK_ENABLED
 from .providers import sprints, items
 from .store import read, save
 from .planning import dates, roster, risk, analyze
@@ -34,7 +34,11 @@ async def local(req, next_handler):
     ):
         return Response(status_code=403)
     try:
-        token = ACTIVE_PROJECT.set(selected_project(req.query_params.get("project") or req.headers.get("x-project", "")))
+        token = ACTIVE_PROJECT.set(
+            selected_project(
+                req.query_params.get("project") or req.headers.get("x-project", "")
+            )
+        )
     except ValueError:
         return Response(status_code=422, content="Unknown approved project.")
     try:
@@ -236,13 +240,18 @@ def rag_chat(q: RagQuestion, req: FastRequest):
 
 
 @app.get('/developer/work')
-def developer_work(req: FastRequest):
+def developer_work(req: FastRequest, sid: str = "all"):
     user = logged_user(req)
     if user['role'] != 'developer':
         raise HTTPException(403, 'This view is for developer accounts.')
     sprint_rows = sprints()
-    sprint = next((s for s in sprint_rows if s['start'] <= str(today()) <= s['end']), sprint_rows[0])
-    rows = items(sprint)
+    if sid == 'all':
+        from .providers import assigned_items
+        rows = assigned_items(user['email'])
+        sprint = {'name': 'All sprints and backlog'}
+    else:
+        sprint = find(sprint_rows, sid)
+        rows = items(sprint)
     email = user['email'].casefold()
     overrides = read('task_hours')
     result = []
@@ -255,7 +264,7 @@ def developer_work(req: FastRequest):
             for child in children:
                 child['hours'] = overrides.get(f"{email}:{child['id']}", child.get('remaining') or 8)
             result.append(dict(story, children=children, assigned_hours=sum(float(c['hours']) for c in children)))
-    return {'user': user, 'stories': result}
+    return {'user': user, 'stories': result, 'project': selected_project()[1], 'sprint': sprint.get('name',''), 'options': sprint_rows, 'sid': sid}
 
 
 class TaskHours(Input):
@@ -270,15 +279,16 @@ def update_task_hours(item_id: str, q: TaskHours, req: FastRequest):
     save('task_hours', f"{user['email']}:{item_id}", q.hours)
     return {'id': item_id, 'hours': q.hours}
 
-
 from .team_roles import configuration, persist, Update, workload
+
 
 @app.post("/team-config")
 def update_team(payload: Update):
     return persist(payload)
 
+
 @app.get("/workspace")
-def workspace(req: FastRequest, sid: str = ""):
+def workspace(req: FastRequest, sid: str = "", backlog_view: bool = False):
     user = logged_user(req)
     if user['role'] != 'manager':
         raise HTTPException(403, 'Developer accounts use the developer workspace.')
@@ -292,10 +302,24 @@ def workspace(req: FastRequest, sid: str = ""):
             (r for r in options if r["start"] <= str(today()) <= r["end"]), options[0]
         )
     )
-    rows=list(map(risk,items(s)))
-    cfg=configuration() if MODE=="azure" else {}
+    rows = list(map(risk, items(s)))
+    backlog_rows = []
+    if MODE == "azure":
+        from .providers import backlog, eligible_story
+        for row in rows:
+            row["offerable"] = eligible_story(row)
+        if backlog_view:
+            backlog_rows = [dict(risk(row), offerable=eligible_story(row)) for row in backlog()]
+    cfg = configuration() if MODE == "azure" else {}
+    people = workload(roster(s), rows)
+    history = []
+    if MODE == "azure":
+        history = local_flow.public(local_flow.ledger(s["id"])["rows"])
+        local_flow.apply_load(people, history)
     return dict(
-        settings=cfg.get("settings"),configRevision=cfg.get("revision"),
+        history=history,
+        settings=cfg.get("settings"),
+        configRevision=cfg.get("revision"),
         mode=MODE,
         user=user,
         today=today(),
@@ -304,10 +328,14 @@ def workspace(req: FastRequest, sid: str = ""):
         options=options,
         s=s,
         days=dates(s),
-        people=workload(roster(s),rows),
+        people=people,
         release=read("release").get(s["id"]),
-        items=rows,
-        offers=[o for o in read("offers").values() if o["sid"] == s["id"]],
+        items=rows, backlog=backlog_rows,
+        offers=(
+            [o for o in history if o["status"] in local_flow.WAITING]
+            if MODE == "azure"
+            else [o for o in read("offers").values() if o["sid"] == s["id"]]
+        ),
     )
 
 
@@ -321,9 +349,20 @@ def release(sid: str, q: Request):
 def weeks(person: str):
     if MODE == "azure":
         from .company import team, histories
-        member = next((m for m in team() if m["azure_id"] == person and m["verified"]), None)
-        if not member: raise HTTPException(404, "Verified team member not found.")
-        return [{"start": e["date"], "end": e["date"], "entries": [{"date":e["date"], "text":e["text"], "hours":None}]} for e in histories(member)]
+
+        member = next(
+            (m for m in team() if m["azure_id"] == person and m["verified"]), None
+        )
+        if not member:
+            raise HTTPException(404, "Verified team member not found.")
+        return [
+            {
+                "start": e["date"],
+                "end": e["date"],
+                "entries": [{"date": e["date"], "text": e["text"], "hours": None}],
+            }
+            for e in histories(member)
+        ]
     return sorted(
         [w for w in read("weeks", "fiction").values() if w["developer"] == person],
         key=lambda w: w["start"],
@@ -339,7 +378,10 @@ def plan(sid: str, person: str, q: Plan):
         for d in q.leave + q.holidays + ([q.scheduled] if q.scheduled else [])
     ):
         raise HTTPException(422, "Dates must be remaining weekdays.")
-    save("plans", sid + person, dict(q.model_dump(mode="json"), asof=str(today())))
+    current = read("plans").get(sid + person, {})
+    values = current | q.model_dump(mode="json", exclude_unset=True)
+    values["asof"] = str(today())
+    save("plans", sid + person, values)
 
 
 @app.post("/manual/{sid}")
@@ -371,7 +413,18 @@ def context(sid, key, q):
     options = sprints()
     s = find(options, sid)
     rows = items(s)
-    x = risk(find(rows, key))
+    if MODE == "azure" and not any(r["id"] == key for r in rows):
+        from .providers import load_items, eligible_story
+        if not key.isdecimal() or len(key) > 10:
+            raise HTTPException(422, "Invalid story ID.")
+        x = risk(find(load_items([int(key)]), key))
+        if not eligible_story(x):
+            raise HTTPException(409, "Story no longer New and unassigned. Refresh.")
+    else:
+        x = risk(find(rows, key))
+    if MODE == "azure":
+        from .providers import eligible_story
+        x["offerable"] = eligible_story(x)
     if x.get("revision") != q.revision:
         raise HTTPException(409, "Story changed. Refresh first.")
     return s, x, rows, options
@@ -379,13 +432,15 @@ def context(sid, key, q):
 
 @app.post("/analysis/{sid}/{key}")
 def analysis(sid: str, key: str, q: Request):
-    s,x,rows,options = context(sid,key,q)
-    return analyze(s,x,q,rows=rows,options=options)
+    s, x, rows, options = context(sid, key, q)
+    return analyze(s, x, q, rows=rows, options=options)
 
 
 @app.post("/offer/{sid}/{key}")
 def offer(sid: str, key: str, q: Request):
-    s, x, rows, options = context(sid, key, q)
+    if MODE != "demo":
+        raise HTTPException(403, "Azure offers are disabled.")
+    s, x, _, _ = context(sid, key, q)
     if not x["offerable"]:
         raise HTTPException(409, "Story is owned, closed or ineligible.")
     person = find(analyze(s, x, q, rows=rows, options=options)["picks"], q.recipient)
@@ -404,3 +459,149 @@ def offer(sid: str, key: str, q: Request):
         raise HTTPException(409, "Another offer already exists.")
     notify_offer(person.get("email"), person["name"], x["title"], saved["ref"])
     return saved["ref"]
+
+
+from . import local_offers as local_flow, offer_mail
+
+
+class Invitation(Request):
+    stream: str = Field(min_length=1, max_length=40)
+    responseHours: int = Field(24, ge=1, le=168)
+
+
+def check_fit(sid, key, q):
+    if not q.effort or not q.deadline or q.deadline < today():
+        raise HTTPException(
+            422,
+            "Enter hours for this responsibility and a current or future sprint deadline.",
+        )
+    s, x, rows, options = context(sid, key, q)
+    if not x["offerable"]:
+        raise HTTPException(409, "Choose a New, unassigned User Story.")
+    result = analyze(s, x, q, rows=rows, options=options)
+    candidates = result["groups"].get(q.stream, []) + result["alternatives"].get(
+        q.stream, []
+    )
+    return x, find(candidates, q.recipient)
+
+
+@app.post("/local-offer/{sid}/{key}")
+def invite(sid: str, key: str, q: Invitation, req: FastRequest):
+    manager = logged_user(req)
+    if manager["role"] != "manager":
+        raise HTTPException(403, "Manager account required.")
+    if MODE != "azure":
+        raise HTTPException(403, "Use the Azure workspace for local commitments.")
+    doc = local_flow.ledger(sid)
+    x, person = check_fit(sid, key, q)
+    options = sprints()
+    for sprint in options:
+        if sprint["id"] != sid and any(
+            o["key"] == key and o["stream"] == q.stream and o["status"] in local_flow.ACTIVE
+            for o in local_flow.ledger(sprint["id"])["rows"]
+        ):
+            raise HTTPException(409, "This responsibility is already planned in another sprint.")
+    from .offer_content import details
+    x = dict(x, details=details(x, find(options, sid).get("name",""), manager["name"]))
+    offer_mail.address(person)
+    saved = local_flow.create(doc, x, q, person)
+    return offer_mail.deliver(doc["rows"][-1], saved["code"])
+
+
+def account(req, role):
+    user = logged_user(req)
+    if user["role"] != role or MODE != "azure":
+        raise HTTPException(403, "Account cannot perform this action.")
+    return user
+
+
+@app.get("/developer/offers")
+def developer_offers(req: FastRequest):
+    user = logged_user(req)
+    if user["role"] != "developer":
+        raise HTTPException(403, "Developer account required.")
+    return offer_mail.available(req, user) if MODE == "azure" else []
+
+
+class Unlock(Input):
+    code: str = Field(min_length=1, max_length=100)
+
+
+@app.post("/developer/offers/{sid}/{ref}/open")
+def unlock_offer(req: FastRequest, sid: str, ref: str, q: Unlock):
+    offer_mail.verify(req, account(req, "developer"), sid, ref, q.code)
+    return {"ok": True}
+
+
+@app.post("/offer-email/{sid}/{ref}")
+def resend_offer(req: FastRequest, sid: str, ref: str):
+    account(req, "manager")
+    return offer_mail.resend(sid, ref)
+
+
+@app.post("/local-response/{sid}/{ref}")
+def authenticated_response(req: FastRequest, sid: str, ref: str, q: local_flow.Action):
+    if q.action in ("Accept", "Ask", "Decline"):
+        digest = offer_mail.verify(req, account(req, "developer"), sid, ref)
+        return reply(sid, ref, q, digest)
+    account(req, "manager")
+    return reply(sid, ref, q)
+
+
+def reply(sid: str, ref: str, q: local_flow.Action, verified_digest=None):
+    if MODE != "azure":
+        raise HTTPException(403, "Azure workspace required.")
+    doc = local_flow.ledger(sid)
+    o = next((o for o in doc["rows"] if o["ref"] == ref), None)
+    if not o:
+        raise HTTPException(404, "Offer unavailable.")
+
+    def recheck(row):
+        revision = row["revision"]
+        if ADO_WRITEBACK_ENABLED:
+            from .providers import load_items
+            current = find(load_items([int(row["key"])]), row["key"])
+            recipient = (row.get("recipientEmail") or "").strip().casefold()
+            if recipient and (current.get("assignee_email") or "").strip().casefold() == recipient:
+                # Recover a previous successful Azure write whose local commit failed.
+                row["azureAssigned"] = recipient
+                return
+            if current.get("revision") != revision:
+                info = row.get("details") or {}
+                unchanged = (
+                    current.get("title") == row.get("title")
+                    and "description" in info and "criteria" in info
+                    and current.get("description", "") == info["description"]
+                    and current.get("criteria", "") == info["criteria"]
+                )
+                if not unchanged:
+                    raise HTTPException(409, "Story requirements changed since this offer. Ask the manager to review and send an updated offer.")
+                # Unrelated Azure edits must not invalidate unchanged story requirements.
+                # context() still checks New/unassigned eligibility and this fresh revision.
+                revision = current["revision"]
+        request = Invitation(
+            **{
+                k: row[k]
+                for k in ("recipient", "revision", "deadline", "effort", "stream")
+            }
+        )
+        request.revision = revision
+        _, person = check_fit(sid, row["key"], request)
+        # This offer is already deducted from net. Avoid charging it twice.
+        if (
+            person["net"] is None
+            or person["net"] < 0
+            or any("shortfall" not in r for r in person["reasons"])
+        ):
+            raise HTTPException(
+                409, "Capacity or role changed. Ask the manager to review."
+            )
+        # Validate first: assigning in Azure makes the story ineligible for a new offer.
+        if ADO_WRITEBACK_ENABLED and not row.get("azureAssigned"):
+            from .providers import azure
+            azure("assign", iteration=row["key"], ids=row.get("recipientEmail"))
+            row["azureAssigned"] = row.get("recipientEmail")
+
+    if verified_digest is not None and verified_digest != o["digest"]:
+        raise HTTPException(409, "Offer changed. Reopen it with the latest code.")
+    return local_flow.respond(doc, o, q, recheck, authorized=verified_digest is not None)

@@ -19,19 +19,119 @@ function Matches({
   r,
   b,
   offer,
+  blockedBy,
+  owner,
+  itemId,
   disabled
 }) {
   if (r.groups) {
+    const same = (name) => !!owner && name.trim().toLowerCase() === owner.trim().toLowerCase();
+    const cards = (candidates, stream) => /* @__PURE__ */ jsx("div", { className: "cards", children: candidates.map((d) => {
+      const active = b.history?.find((o) => o.key === itemId && o.stream === stream && ["Pending", "Accepted", "Clarification"].includes(o.status || ""));
+      const reason = active ? "Already offered or accepted. See Offers." : blockedBy || d.reasons.map((reason2) => reason2 === "Confirm effort" ? "Enter hours above and click Analyze and recommend again." : reason2.replace("Confirm project inclusion in Team workload", "Confirm inclusion in Team configuration")).join(" \xB7 ") || (disabled ? "Check the story and planning deadline." : "");
+      return /* @__PURE__ */ jsxs("article", { className: "panel pad", children: [
+        /* @__PURE__ */ jsx("strong", { children: d.name }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          d.profile?.role || d.role,
+          " \xB7 ",
+          d.profile?.tracks.join(", ")
+        ] }),
+        /* @__PURE__ */ jsx("p", { className: "tag green", children: d.basis }),
+        /* @__PURE__ */ jsx("p", { children: d.matched?.join(" \xB7 ") || "Confirm the functional requirements together." }),
+        /* @__PURE__ */ jsx("strong", { children: d.net == null ? "Availability unknown" : hrs(d.net) + " free" }),
+        d.balance != null && /* @__PURE__ */ jsxs("span", { children: [
+          " \xB7 ",
+          hrs(d.balance),
+          " after work"
+        ] }),
+        /* @__PURE__ */ jsxs("div", { style: { margin: "16px 0", display: "grid", gap: 8 }, children: [
+          /* @__PURE__ */ jsxs(
+            "button",
+            {
+              type: "button",
+              className: "primary",
+              disabled: !!reason,
+              "aria-label": `Send offer to ${d.name} for ${stream}`,
+              onClick: () => offer({ ...d, stream }),
+              children: [
+                /* @__PURE__ */ jsx(Send, {}),
+                " Send offer"
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsx("small", { children: reason || "Review hours and add a note before sending." }),
+          !active && !blockedBy && d.reasons.includes("Confirm effort") && /* @__PURE__ */ jsx("a", { className: "link", href: "#offer-hours", onClick: () => document.getElementById("offer-hours")?.focus(), children: "Enter hours" })
+        ] }),
+        /* @__PURE__ */ jsxs("small", { children: [
+          d.storyCount ?? 0,
+          " recorded stories \xB7 ",
+          d.held ?? 0,
+          "h reserved \xB7",
+          " ",
+          d.localHours ?? 0,
+          "h accepted"
+        ] }),
+        d.net != null && d.balance != null && d.balance >= 0 && /* @__PURE__ */ jsxs("small", { children: [
+          "Fits the entered hours \xB7",
+          " ",
+          (d.storyCount ?? 0) < (b.settings?.target ?? 3) ? "Below flexible story target" : "At or above flexible target"
+        ] }),
+        d.mapped === false && /* @__PURE__ */ jsx("small", { children: "ProjectPilot only \xB7 Azure link unverified" }),
+        /* @__PURE__ */ jsxs("p", { children: [
+          d.evidence.text.slice(0, 160),
+          d.evidence.text.length > 160 ? "\u2026" : ""
+        ] }),
+        !!d.gaps.length && /* @__PURE__ */ jsxs("small", { children: [
+          "Discuss ",
+          d.gaps.join(", ")
+        ] }),
+        /* @__PURE__ */ jsxs("details", { children: [
+          /* @__PURE__ */ jsx("summary", { children: "Review evidence" }),
+          (d.examples?.length ? d.examples : [d.evidence]).map((e, i) => /* @__PURE__ */ jsxs("div", { children: [
+            /* @__PURE__ */ jsxs("small", { children: [
+              e.source,
+              " \xB7 ",
+              e.date
+            ] }),
+            /* @__PURE__ */ jsx("p", { style: { overflowWrap: "anywhere" }, children: e.text })
+          ] }, i)),
+          !!d.gaps.length && /* @__PURE__ */ jsxs("p", { children: [
+            "Check coverage of ",
+            d.gaps.join(", ")
+          ] })
+        ] })
+      ] }, d.id);
+    }) });
     const all = [...r.picks, ...r.others];
     const technical = all.filter((d) => d.stream);
     const ready = technical.filter((d) => !d.reasons.length);
     return /* @__PURE__ */ jsxs("section", { className: "stack pop", "aria-label": "Experience comparison", children: [
       /* @__PURE__ */ jsxs("article", { className: "panel pad", children: [
         /* @__PURE__ */ jsx("h3", { children: r.summary }),
-        /* @__PURE__ */ jsx("p", { children: r.assigned ? "Already assigned. Use these matches for support or review." : "Review candidates with the team before assignment." }),
+        /* @__PURE__ */ jsx("p", { children: r.assigned ? "Current Azure owner \xB7 " + (owner || "Name unavailable") + ". Suggestions are for support or review only." : "Review candidates with the team before assignment." }),
+        r.assigned && owner && Object.entries(r.groups).map(([stream, rows]) => {
+          const shown = rows.filter((d2) => same(d2.name));
+          const other = (r.alternatives?.[stream] ?? []).filter((d2) => same(d2.name));
+          const excluded = (r.exclusions?.[stream] ?? []).filter((d2) => same(d2.name));
+          const d = shown[0] || other[0];
+          return /* @__PURE__ */ jsxs("p", { children: [
+            /* @__PURE__ */ jsxs("strong", { children: [
+              stream,
+              " \xB7 "
+            ] }),
+            shown.length + other.length + excluded.length !== 1 ? "Owner could not be uniquely matched by name. Check team configuration." : d ? [
+              shown.length ? "Shown below" : "Other eligible members \xB7 three suggestions shown",
+              d.basis,
+              d.matched?.join(", "),
+              d.net == null ? "Availability unknown" : hrs(d.net) + " free",
+              (d.storyCount ?? 0) + " recorded stories",
+              ...d.reasons
+            ].filter(Boolean).join(" \xB7 ") : excluded[0].reason
+          ] }, stream);
+        }),
         /* @__PURE__ */ jsxs("strong", { children: [
           technical.length,
-          " experience matches \xB7 ",
+          " potential contributors \xB7 ",
           ready.length,
           " pass planning checks"
         ] }),
@@ -43,7 +143,11 @@ function Matches({
         r.notes?.map((n) => /* @__PURE__ */ jsx("p", { children: n }, n)),
         technical.some((d) => d.reasons.includes("Confirm effort")) && /* @__PURE__ */ jsx("p", { children: "Enter confirmed hours above and run again to check capacity." }),
         technical.some((d) => d.net == null) && /* @__PURE__ */ jsx("p", { children: "Confirm commitments in Team workload. Unknown capacity stays unconfirmed." }),
-        /* @__PURE__ */ jsx("small", { children: "Technical fit is a provisional score out of 100. Up to three matches per workstream. Hours apply to the full effort entered above. A past assignment alone does not prove proficiency." })
+        /* @__PURE__ */ jsxs("small", { children: [
+          "Suggestions consider experience, role, commitments and a flexible target of ",
+          b.settings?.target ?? 3,
+          " stories. Enter hours for one responsibility at a time. Review gaps before offering work. Developer sanity checks are separate from QA."
+        ] })
       ] }),
       Object.entries(r.groups).map(([stream, rows]) => /* @__PURE__ */ jsxs("section", { children: [
         /* @__PURE__ */ jsxs("h3", { children: [
@@ -53,43 +157,15 @@ function Matches({
           " ",
           r.technologies?.[stream] || ""
         ] }),
-        !rows.length && /* @__PURE__ */ jsx("p", { children: "No matching work recorded for this workstream." }),
-        /* @__PURE__ */ jsx("div", { className: "cards", children: rows.map((d) => /* @__PURE__ */ jsxs("article", { className: "panel pad", children: [
-          /* @__PURE__ */ jsx("strong", { children: d.name }),
-          /* @__PURE__ */ jsxs("small", { children: [
-            d.profile?.role || d.role,
-            " \xB7 ",
-            d.profile?.tracks.join(", ")
+        !rows.length && /* @__PURE__ */ jsx("p", { children: "No eligible project members for this responsibility. Review roles and project inclusion." }),
+        cards(rows, stream),
+        !!r.alternatives?.[stream]?.length && /* @__PURE__ */ jsxs("details", { className: "panel pad", children: [
+          /* @__PURE__ */ jsxs("summary", { children: [
+            "Other eligible members \xB7 ",
+            r.alternatives[stream].length
           ] }),
-          /* @__PURE__ */ jsxs("strong", { children: [
-            "Technical fit \xB7 ",
-            d.score,
-            "/100"
-          ] }),
-          /* @__PURE__ */ jsx("p", { children: d.matched?.join(" \xB7 ") || "Similar description only" }),
-          /* @__PURE__ */ jsx("strong", { children: d.net == null ? "Availability unknown" : hrs(d.net) + " free" }),
-          d.balance != null && /* @__PURE__ */ jsxs("span", { children: [
-            " \xB7 ",
-            hrs(d.balance),
-            " after work"
-          ] }),
-          /* @__PURE__ */ jsx("p", { children: d.reasons.join(" \xB7 ") || "Planning checks passed. Review with manager." }),
-          /* @__PURE__ */ jsxs("details", { children: [
-            /* @__PURE__ */ jsx("summary", { children: "Review evidence" }),
-            (d.examples || [d.evidence]).map((e, i) => /* @__PURE__ */ jsxs("div", { children: [
-              /* @__PURE__ */ jsxs("small", { children: [
-                e.source,
-                " \xB7 ",
-                e.date
-              ] }),
-              /* @__PURE__ */ jsx("p", { style: { overflowWrap: "anywhere" }, children: e.text })
-            ] }, i)),
-            !!d.gaps.length && /* @__PURE__ */ jsxs("p", { children: [
-              "Check coverage of ",
-              d.gaps.join(", ")
-            ] })
-          ] })
-        ] }, d.id)) }),
+          cards(r.alternatives[stream], stream)
+        ] }),
         /* @__PURE__ */ jsxs("details", { className: "panel pad", children: [
           /* @__PURE__ */ jsxs("summary", { children: [
             "Review exclusions \xB7 ",
@@ -104,7 +180,7 @@ function Matches({
       ] }, stream)),
       /* @__PURE__ */ jsxs("details", { className: "panel pad", children: [
         /* @__PURE__ */ jsxs("summary", { children: [
-          "All team members \xB7 ",
+          "Included team members \xB7 ",
           all.length
         ] }),
         all.map((d) => /* @__PURE__ */ jsxs("p", { children: [
@@ -123,10 +199,7 @@ function Matches({
       /* @__PURE__ */ jsxs("div", { className: "flex", children: [
         /* @__PURE__ */ jsx(Avatar, { name: d.name }),
         /* @__PURE__ */ jsxs("div", { className: "grow", children: [
-          /* @__PURE__ */ jsxs("strong", { children: [
-            top && !d.reasons.length && "#" + (i + 1) + " \xB7 ",
-            d.name
-          ] }),
+          /* @__PURE__ */ jsx("strong", { children: d.name }),
           /* @__PURE__ */ jsx("small", { children: d.role })
         ] }),
         /* @__PURE__ */ jsx("span", { className: "tag " + (d.learner ? "purple" : "green"), children: d.learner ? "Growth fit" : d.gaps.length ? "Transferable" : "Direct fit" })

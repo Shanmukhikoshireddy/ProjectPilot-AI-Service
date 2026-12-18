@@ -1,7 +1,4 @@
-import os
-os.environ.update(DATA_MODE='azure',ADO_DATA_APPROVED='true',ADO_ORGANIZATION='o',ADO_PROJECT='p',ADO_TEAM='t',ADO_PAT='test',MONGODB_URI='mongodb://localhost',COMPANY_MONGODB_URI='mongodb://localhost',COMPANY_MONGODB_DATABASE='company')
-import pymongo, mongomock
-pymongo.MongoClient = mongomock.MongoClient
+import mongomock
 from pymongo.read_preferences import ReadPreference
 import pytest
 from service.app import company, planning, search
@@ -11,6 +8,20 @@ from types import SimpleNamespace
 
 A='00000000-0000-0000-0000-000000000001'
 B='00000000-0000-0000-0000-000000000002'
+
+@pytest.fixture(autouse=True)
+def company_sandbox(monkeypatch):
+    from service.app import config, store, local_offers, team_roles
+    isolated = mongomock.MongoClient().projectpilot
+    for module in (store, local_offers):
+        monkeypatch.setattr(module, "db", isolated)
+    for module in (planning, store, team_roles, config):
+        monkeypatch.setattr(module, "MODE", "azure")
+    token = config.ACTIVE_PROJECT.set(("o", "p", "t"))
+    try:
+        yield
+    finally:
+        config.ACTIVE_PROJECT.reset(token)
 
 def member(uid,name,email): return {'identity':{'id':uid,'displayName':name,'uniqueName':email}}
 
@@ -45,7 +56,16 @@ def test_company_source_is_configured_for_reads_only(monkeypatch):
     assert database.client.options.read_preference == ReadPreference.SECONDARY_PREFERRED
     company.company_db.cache_clear()
 
-def test_live_roster_and_conditional_recommendations(monkeypatch):
+@pytest.mark.parametrize("effort", [None, 6])
+def test_live_roster_and_conditional_recommendations(monkeypatch, effort):
+    if effort is not None:
+        # Simulate unavailable capacity independently of automatic task estimates.
+        from service.app import team_roles
+        def unknown_capacity(people, rows):
+            for person in people:
+                person["net"] = None
+            return people
+        monkeypatch.setattr(team_roles, "workload", unknown_capacity)
     monkeypatch.setenv('COMPANY_EMPLOYEES_COLLECTION', 'employees')
     monkeypatch.setenv('COMPANY_TIMESHEETS_COLLECTION', 'timesheets')
     monkeypatch.delenv('COMPANY_MANAGER_EMAIL', raising=False)
@@ -61,12 +81,16 @@ def test_live_roster_and_conditional_recommendations(monkeypatch):
     save('identity_mappings',B,{'employee_id':'2','eligible':True})
     monkeypatch.setattr(search.encoder,'encode_many',lambda texts:[[1.0,0.0] for _ in texts])
     sprint={'id':'s','start':'2026-12-01','end':'2026-12-31'}
-    story={'title':'Reporting totals','description':'Reconcile totals','criteria':'','kind':'Bug'}
-    result=planning.analyze(sprint,story,SimpleNamespace(deadline=None,effort=6))
+    save("team_config", "active", {"settings": {}, "revision": 1,
+        "profiles": {key: {"role": "Developer", "tracks": ["Python"], "enabled": True} for key in ("1", "2")}})
+    story={'id':'101','owned':False,'title' :'Reporting totals','description':'Reconcile totals','criteria':'','kind':'Bug'}
+    result=planning.analyze(sprint,story,SimpleNamespace(deadline=None,effort=effort))
     assert not result['picks']
     byname={d['name']:d for d in result['others']}
-    assert 'Confirm availability' in byname['Priya Nair']['reasons']
-    assert 'Confirm relevant experience' in byname['Mira Rao']['reasons']
+    assert ('Confirm effort' if effort is None else 'Confirm availability') in byname['Priya Nair']['reasons']
+    assert 'Reporting' in byname['Priya Nair']['matched']
+    assert byname['Mira Rao']['basis'] == 'Project role'
+    assert not byname['Mira Rao']['examples']
 
 def test_unverified_members_remain_visible_without_company_fields(monkeypatch):
     monkeypatch.setattr(company, 'team', lambda: [
@@ -82,4 +106,5 @@ def test_unverified_members_remain_visible_without_company_fields(monkeypatch):
         'learning_goals': [],
         'support': None,
         'hours': None,
+        'profile': {'role':'Unconfirmed','tracks':[], 'enabled':False},
     }]

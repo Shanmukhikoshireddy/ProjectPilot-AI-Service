@@ -17,6 +17,7 @@ class Profile(BaseModel):
 
 
 class Settings(BaseModel):
+    target: int = Field(3, ge=1, le=100)
     model_config = ConfigDict(extra="forbid")
     backend: Literal["", "Python", "Java"] = ""
     frontend: Literal["", "React", "Angular"] = ""
@@ -101,54 +102,145 @@ def persist(q):
 
 
 def workload(people, rows):
+    rows = [
+        {**row, "id": row.get("id") or f"temporary-{index}"}
+        for index, row in enumerate(rows)
+    ]
     from .store import read
+    from .config import today
 
-    # Local task overrides are keyed by developer email. Keep the pure workload
-    # calculation usable in read-only/test contexts that provide only Azure IDs.
-    overrides = read("task_hours") if any(p.get("email") for p in people) else {}
+    overrides = (
+        read("task_hours")
+        if any(p.get("email") for p in people)
+        else {}
+    )
+
+    default_hours = float(
+        os.getenv("DEFAULT_ASSIGNED_ITEM_HOURS", "8")
+    )
+
+    closed_states = {"closed", "done", "removed", "resolved"}
+
     for p in people:
+        email = (p.get("email") or "").strip().casefold()
+
+        def belongs_to_person(item):
+            assigned_email = (
+                item.get("assignee_email") or ""
+            ).strip().casefold()
+
+            if email and assigned_email:
+                return email == assigned_email
+
+            return (
+                bool(item.get("assignee"))
+                and item["assignee"] == p["id"]
+            )
+
         assigned = [
-            r
-            for r in rows
-            if ((p.get("email") and r.get("assignee_email")
-                 and r["assignee_email"].casefold() == p["email"].casefold())
-                or (not p.get("email") and r.get("assignee") == p["id"]))
-            and r["state"].lower() not in ("closed", "done", "removed")
+            r for r in rows
+            if belongs_to_person(r)
+            and r.get("state", "").casefold() not in closed_states
         ]
-        email = (p.get("email") or "").casefold()
-        child_assigned = {
-            child["id"]
-            for parent in rows
-            for child in parent.get("children", [])
-            if email and (child.get("assignee_email") or "").casefold() == email
+
+        # Avoid counting both parent and child effort.
+        assigned_task_ids = {
+            r["id"]
+            for r in assigned
+            if r.get("kind", "").casefold() == "task"
         }
-        # Azure exposes parent stories and child tasks. Prefer assigned child
-        # tasks; count a parent only when no assigned child exists under it.
+
         tasks = [
             r for r in assigned
-            if r.get("kind", "").casefold() == "task" or r["id"] not in child_assigned
+            if r.get("kind", "").casefold() == "task"
+            or not any(
+                child.get("id") in assigned_task_ids
+                for child in r.get("children", [])
+            )
         ]
-        default_hours = float(os.getenv("DEFAULT_ASSIGNED_ITEM_HOURS", "8"))
-        known = [
-            overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining"))
-            if isinstance(overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining")), (int, float))
-            and overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining")) >= 0
-            else default_hours
-            for r in tasks
-        ]
-        missing = sum(
-            1 for r in tasks
-            if not isinstance(overrides.get(f"{email}:{r.get('id', '')}", r.get("remaining")), (int, float))
-        )
+
+        # Story count for workload balancing.
+        p["assignedCount"] = len({
+            r["id"]
+            for r in rows
+            if belongs_to_person(r)
+            and r.get("kind", "").casefold() in (
+                "story",
+                "user story",
+                "product backlog item",
+                "bug",
+            )
+            and r.get("state", "").casefold() != "removed"
+        })
+
+        known = []
+        missing = 0
+
+        for task in tasks:
+            task_id = task.get("id", "")
+            override_key = f"{email}:{task_id}"
+
+            hours = overrides.get(
+                override_key,
+                task.get("remaining")
+            )
+
+            if (
+                isinstance(hours, (int, float))
+                and not isinstance(hours, bool)
+                and hours >= 0
+            ):
+                known.append(hours)
+            else:
+                known.append(default_hours)
+                missing += 1
+
         assigned_hours = round(sum(known), 2)
-        p["adoWork"] = dict(tasks=len(tasks), hours=assigned_hours, missing=missing)
-        if p["plan"].get("work") is None:
-            p["plan"] = dict(p["plan"], work=assigned_hours)
+
+        p["adoWork"] = {
+            "tasks": len(tasks),
+            "hours": assigned_hours,
+            "missing": missing,
+        }
+
         p["assignedItems"] = len(tasks)
         p["assignedHours"] = assigned_hours
-        if p.get("gross") is not None:
-            p["net"] = round(p["gross"] - p["leave"] - (p["plan"].get("work") or 0), 2)
-        if p.get("mapped") and assigned_hours > (p["plan"].get("work") or 0):
+
+        plan = p.get("plan") or {}
+        committed = plan.get("work")
+        p["capacityConflict"] = False
+
+        if committed is None and (
+            p.get("mapped") or assigned
+        ):
+            committed = assigned_hours
+            p["plan"] = dict(
+                plan,
+                work=assigned_hours
+            )
+
+        if (
+            committed is not None
+            and assigned_hours > committed
+        ):
             p["net"] = None
             p["capacityConflict"] = True
+
+        elif committed is None:
+            p["net"] = None
+
+        elif (
+            plan.get("asof")
+            and plan["asof"] != str(today())
+        ):
+            p["net"] = None
+
+        elif p.get("gross") is not None:
+            p["net"] = round(
+                p["gross"]
+                - (p.get("leave") or 0)
+                - committed,
+                2,
+            )
+
     return people

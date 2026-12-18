@@ -19,14 +19,92 @@ export default function Matches({
   r,
   b,
   offer,
+  blockedBy,
+  owner,
+  itemId,
   disabled,
 }: {
   r: Result;
   b: Board;
   offer: (p: Pick) => void;
+  blockedBy?: string;
+  owner?: string;
+  itemId?: string;
   disabled: boolean;
 }) {
   if (r.groups) {
+    const same = (name:string) => !!owner && name.trim().toLowerCase() === owner.trim().toLowerCase();
+    const cards = (candidates: Pick[], stream: string) => (
+      <div className="cards">
+        {candidates.map((d) => {
+          const active = b.history?.find(o => o.key === itemId && o.stream === stream &&
+            ["Pending", "Accepted", "Clarification"].includes(o.status || ""));
+          const reason = active ? "Already offered or accepted. See Offers."
+            : blockedBy || d.reasons.map(reason => reason === "Confirm effort"
+              ? "Enter hours above and click Analyze and recommend again."
+              : reason.replace("Confirm project inclusion in Team workload", "Confirm inclusion in Team configuration")).join(" · ")
+              || (disabled ? "Check the story and planning deadline." : "");
+          return (
+          <article key={d.id} className="panel pad">
+            <strong>{d.name}</strong>
+            <small>
+              {d.profile?.role || d.role} · {d.profile?.tracks.join(", ")}
+            </small>
+            <p className="tag green">{d.basis}</p>
+            <p>
+              {d.matched?.join(" · ") ||
+                "Confirm the functional requirements together."}
+            </p>
+            <strong>
+              {d.net == null ? "Availability unknown" : hrs(d.net) + " free"}
+            </strong>
+            {d.balance != null && <span> · {hrs(d.balance)} after work</span>}
+            <div style={{margin:"16px 0", display:"grid", gap:8}}>
+              <button type="button" className="primary" disabled={!!reason}
+                aria-label={`Send offer to ${d.name} for ${stream}`}
+                onClick={() => offer({ ...d, stream })}>
+                <Send /> Send offer
+              </button>
+              <small>{reason || "Review hours and add a note before sending."}</small>
+              {!active && !blockedBy && d.reasons.includes("Confirm effort") &&
+                <a className="link" href="#offer-hours" onClick={() => document.getElementById("offer-hours")?.focus()}>Enter hours</a>}
+            </div>
+            <small>
+              {d.storyCount ?? 0} recorded stories · {d.held ?? 0}h reserved ·{" "}
+              {d.localHours ?? 0}h accepted
+            </small>
+            {d.net != null && d.balance != null && d.balance >= 0 && (
+              <small>
+                Fits the entered hours ·{" "}
+                {(d.storyCount ?? 0) < (b.settings?.target ?? 3)
+                  ? "Below flexible story target"
+                  : "At or above flexible target"}
+              </small>
+            )}
+            {d.mapped === false && (
+              <small>ProjectPilot only · Azure link unverified</small>
+            )}
+            <p>
+              {d.evidence.text.slice(0, 160)}
+              {d.evidence.text.length > 160 ? "…" : ""}
+            </p>
+            {!!d.gaps.length && <small>Discuss {d.gaps.join(", ")}</small>}
+            <details>
+              <summary>Review evidence</summary>
+              {(d.examples?.length ? d.examples : [d.evidence]).map((e, i) => (
+                <div key={i}>
+                  <small>
+                    {e.source} · {e.date}
+                  </small>
+                  <p style={{ overflowWrap: "anywhere" }}>{e.text}</p>
+                </div>
+              ))}
+              {!!d.gaps.length && <p>Check coverage of {d.gaps.join(", ")}</p>}
+            </details>
+          </article>
+        );})}
+      </div>
+    );
     const all = [...r.picks, ...r.others];
     const technical = all.filter((d) => d.stream);
     const ready = technical.filter((d) => !d.reasons.length);
@@ -36,12 +114,24 @@ export default function Matches({
           <h3>{r.summary}</h3>
           <p>
             {r.assigned
-              ? "Already assigned. Use these matches for support or review."
+              ? "Current Azure owner · " + (owner || "Name unavailable") + ". Suggestions are for support or review only."
               : "Review candidates with the team before assignment."}
           </p>
+          {r.assigned && owner && Object.entries(r.groups).map(([stream, rows]) => {
+            const shown = rows.filter(d => same(d.name));
+            const other = (r.alternatives?.[stream] ?? []).filter(d => same(d.name));
+            const excluded = (r.exclusions?.[stream] ?? []).filter(d => same(d.name));
+            const d = shown[0] || other[0];
+            return <p key={stream}><strong>{stream} · </strong>
+              {shown.length + other.length + excluded.length !== 1 ? "Owner could not be uniquely matched by name. Check team configuration." :
+                d ? [shown.length ? "Shown below" : "Other eligible members · three suggestions shown", d.basis,
+                  d.matched?.join(", "), d.net == null ? "Availability unknown" : hrs(d.net)+" free",
+                  (d.storyCount ?? 0)+" recorded stories", ...d.reasons].filter(Boolean).join(" · ") : excluded[0].reason}
+            </p>;
+          })}
           <strong>
-            {technical.length} experience matches · {ready.length} pass planning
-            checks
+            {technical.length} potential contributors · {ready.length} pass
+            planning checks
           </strong>
           {!!r.contacts?.length && (
             <p>Requirements contact · {r.contacts.join(", ")}</p>
@@ -63,9 +153,10 @@ export default function Matches({
             </p>
           )}
           <small>
-            Technical fit is a provisional score out of 100. Up to three matches
-            per workstream. Hours apply to the full effort entered above. A past
-            assignment alone does not prove proficiency.
+            Suggestions consider experience, role, commitments and a flexible
+            target of {b.settings?.target ?? 3} stories. Enter hours for one
+            responsibility at a time. Review gaps before offering work.
+            Developer sanity checks are separate from QA.
           </small>
         </article>
         {Object.entries(r.groups).map(([stream, rows]) => (
@@ -74,46 +165,20 @@ export default function Matches({
               {stream} · {rows.length} {r.technologies?.[stream] || ""}
             </h3>
             {!rows.length && (
-              <p>No matching work recorded for this workstream.</p>
+              <p>
+                No eligible project members for this responsibility. Review
+                roles and project inclusion.
+              </p>
             )}
-            <div className="cards">
-              {rows.map((d) => (
-                <article key={d.id} className="panel pad">
-                  <strong>{d.name}</strong>
-                  <small>
-                    {d.profile?.role || d.role} · {d.profile?.tracks.join(", ")}
-                  </small>
-                  <strong>Technical fit · {d.score}/100</strong>
-                  <p>{d.matched?.join(" · ") || "Similar description only"}</p>
-                  <strong>
-                    {d.net == null
-                      ? "Availability unknown"
-                      : hrs(d.net) + " free"}
-                  </strong>
-                  {d.balance != null && (
-                    <span> · {hrs(d.balance)} after work</span>
-                  )}
-                  <p>
-                    {d.reasons.join(" · ") ||
-                      "Planning checks passed. Review with manager."}
-                  </p>
-                  <details>
-                    <summary>Review evidence</summary>
-                    {(d.examples || [d.evidence]).map((e, i) => (
-                      <div key={i}>
-                        <small>
-                          {e.source} · {e.date}
-                        </small>
-                        <p style={{ overflowWrap: "anywhere" }}>{e.text}</p>
-                      </div>
-                    ))}
-                    {!!d.gaps.length && (
-                      <p>Check coverage of {d.gaps.join(", ")}</p>
-                    )}
-                  </details>
-                </article>
-              ))}
-            </div>
+            {cards(rows, stream)}
+            {!!r.alternatives?.[stream]?.length && (
+              <details className="panel pad">
+                <summary>
+                  Other eligible members · {r.alternatives[stream].length}
+                </summary>
+                {cards(r.alternatives[stream], stream)}
+              </details>
+            )}
             <details className="panel pad">
               <summary>Review exclusions · {stream}</summary>
               {r.exclusions?.[stream]?.map((p, i) => (
@@ -125,7 +190,7 @@ export default function Matches({
           </section>
         ))}
         <details className="panel pad">
-          <summary>All team members · {all.length}</summary>
+          <summary>Included team members · {all.length}</summary>
           {all.map((d) => (
             <p key={d.id}>
               {d.name} · {d.stream || "No confirmed match"} ·{" "}
@@ -142,10 +207,7 @@ export default function Matches({
         <div className="flex">
           <Avatar name={d.name} />
           <div className="grow">
-            <strong>
-              {top && !d.reasons.length && "#" + (i + 1) + " · "}
-              {d.name}
-            </strong>
+            <strong>{d.name}</strong>
             <small>{d.role}</small>
           </div>
           <span className={"tag " + (d.learner ? "purple" : "green")}>

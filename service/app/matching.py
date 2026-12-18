@@ -172,6 +172,7 @@ def suggest(entries):
 
 def rank(item, people, records, encoder, namespace, effort, verified):
     text, needs, roles = scope(item)
+    people = [d for d in people if d.get("profile", {}).get("enabled", True)]
     records = [e for e in records if e["developer"] in verified and e["text"].strip()]
     query, *encoded = (
         vectors(encoder, namespace, [text] + [e["text"] for e in records])
@@ -242,7 +243,7 @@ def rank(item, people, records, encoder, namespace, effort, verified):
                     continue
                 seen.add(key)
                 evidence.append((len(overlap), direct, sim, overlap, e))
-            if reason or not evidence:
+            if reason or (not evidence and not config):
                 why = reason or "No relevant evidence found"
                 misses.append(role + " · " + why)
                 exclusions[role].append(dict(name=d.get("name", uid), reason=why))
@@ -253,7 +254,7 @@ def rank(item, people, records, encoder, namespace, effort, verified):
             selected = [t for t in evidence if t[1] == direct][:5]
             overlap = set().union(*(t[3] for t in selected))
             coverage = len(overlap) / max(1, len(required))
-            semantic = max(0, min(1, max(t[2] for t in selected)))
+            semantic = max(0, min(1, max((t[2] for t in selected), default=0)))
             completed_count = sum(
                 t[4]["source"].startswith("Completed ADO") for t in selected
             )
@@ -277,15 +278,15 @@ def rank(item, people, records, encoder, namespace, effort, verified):
                 reasons.append("Confirm availability")
             if balance is not None and balance < 0:
                 reasons.append(f"{-balance:g}h shortfall")
-            if not direct:
+            if not config and not direct:
                 reasons.append("Review workstream evidence")
-            if not overlap:
+            if not config and not overlap:
                 reasons.append("Check functional fit")
             gaps = sorted(required - overlap - prof)
-            if gaps:
+            if gaps and not config:
                 reasons.append("Check " + ", ".join(gaps))
-            if uid.startswith("company:"):
-                reasons.append("Verify Azure team membership")
+            if uid.startswith("company:") and not d.get("configured"):
+                reasons.append("Confirm project inclusion in Team workload")
             if config and role == "Backend" and not tech:
                 reasons.append("Confirm backend language")
             if tech == "Mixed":
@@ -296,7 +297,22 @@ def rank(item, people, records, encoder, namespace, effort, verified):
                 dict(
                     d,
                     score=score,
-                    evidence=selected[0][4],
+                    stream=role,
+                    basis=(
+                        "Related work"
+                        if direct
+                        and any(t[4]["source"] != "Recorded skills" for t in selected)
+                        else "Transferable skills" if selected else "Project role"
+                    ),
+                    evidence=(
+                        selected[0][4]
+                        if selected
+                        else dict(
+                            source="Project configuration",
+                            date="",
+                            text="Role and specialization match. No similar work found in available records.",
+                        )
+                    ),
                     examples=[t[4] for t in selected],
                     balance=balance,
                     matched=sorted(overlap),
@@ -320,22 +336,46 @@ def rank(item, people, records, encoder, namespace, effort, verified):
                 )
             )
     overall = {}
+    alternatives = {}
+    target = item.get("settings", {}).get("target", 3)
+
+    def priority(row):
+        count = row.get("storyCount", row.get("assignedCount", 0))
+        net = row["net"]
+        # Soft penalties preserve specialization. Unknown capacity cannot outrank a feasible plan.
+        utilization = (
+            0
+            if net is None
+            else max(0, 1 - net / max(row.get("gross", 0) - row.get("leave", 0), 1))
+        )
+        merit = (
+            row["score"] * 0.45 - min(1, utilization) * 30 - min(count / target, 2) * 15
+        )
+        tie = sha256(
+            (str(item.get("id", item["title"])) + "|" + row["id"]).encode()
+        ).hexdigest()
+        return (
+            bool(row["reasons"]),
+            row["balance"] is not None and row["balance"] < 0,
+            -merit,
+            tie,
+        )
+
     for role, rows in groups.items():
-        rows.sort(key=lambda r: (-r["score"], r["id"]))
+        rows.sort(key=priority)
         for row in rows:
             overall.setdefault(row["id"], []).append((role, row))
-        for row in rows[3:]:
-            exclusions[role].append(
-                dict(
-                    name=row.get("name", row["id"]), reason="Matched outside top three"
-                )
-            )
         groups[role] = rows[:3]
+        alternatives[role] = rows[3:]
+
     review = []
     for entries in overall.values():
         role, best = max(entries, key=lambda p: (not p[1]["reasons"], p[1]["score"]))
         review.append(dict(best, stream=role))
-    review.sort(key=lambda r: (-r["score"], r["id"]))
+    review.sort(key=priority)
+    for collection in [review, others, *groups.values(), *alternatives.values()]:
+        for row in collection:
+            row.pop("score", None)
     return dict(
         summary=item["title"],
         outcome=item.get("criteria", ""),
@@ -343,6 +383,7 @@ def rank(item, people, records, encoder, namespace, effort, verified):
         steps="Compare experience for each workstream.",
         question="Confirm effort and capacity.",
         groups=groups,
+        alternatives=alternatives,
         exclusions=exclusions,
         suggestions=suggestions,
         technologies={r: technology(item, r) for r in roles},
@@ -393,6 +434,9 @@ def recommend(s, x, q, end, project, roster, encoder, rows, options):
         from .team_roles import workload, configuration
 
         workload(people, rows)
+        from .local_offers import apply_load, ledger
+
+        apply_load(people, ledger(s["id"])["rows"])
         x = dict(x, settings=configuration()["settings"])
         active = {
             p["id"]

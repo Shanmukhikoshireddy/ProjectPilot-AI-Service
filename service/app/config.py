@@ -21,6 +21,7 @@ MODE = os.getenv("DATA_MODE", "demo").strip().lower()
 assert MODE in ("demo", "azure")
 PROJECT = tuple(os.getenv("ADO_" + k, "").strip() for k in ("ORGANIZATION", "PROJECT", "TEAM"))
 ADO_API_VERSION = os.getenv("ADO_API_VERSION", "7.1").strip()
+ADO_WRITEBACK_ENABLED = os.getenv("ADO_WRITEBACK_ENABLED", "false").strip().casefold() == "true"
 SCOPE = "demo" if MODE == "demo" else json.dumps(PROJECT)
 
 def _project_options():

@@ -15,7 +15,6 @@ import {
   ArrowLeft,
   Check,
   Compass,
-  ShieldCheck,
   CalendarDays,
   MessageSquare,
   ArrowUpRight,
@@ -278,7 +277,7 @@ function Workspace() {
           {analyzing ? "Checking experience and capacity…" : "Working…"}
         </div>
       )}
-      <aside style={{overflowY:"auto"}}>
+      <aside className="manager-sidebar">
         <div className="brand">
           <span>
             <Compass size={26} />
@@ -303,16 +302,6 @@ function Workspace() {
           );})}
         </nav>
         <footer>
-          <ThemeToggle />
-          <div className="source">
-            <ShieldCheck />{" "}
-            {b.mode === "demo" ? "Demo workspace" : "Azure · read only"}
-            <small>
-              {b.mode === "demo"
-                ? "Simulated developer data"
-                : "Confirm team membership and capacity"}
-            </small>
-          </div>
           <div className="manager-card">
             <div className="flex">
             <Avatar name="Pawan Pulivarthi" />
@@ -328,7 +317,6 @@ function Workspace() {
       </aside>
       <main>
         <header>
-          <div className="mobile-theme"><ThemeToggle /></div>
           <div className="flex">
             Workspace <ChevronRight /> <strong>{titles[page]}</strong>
           </div>
@@ -342,6 +330,7 @@ function Workspace() {
               <Sparkles />
               Ask Pilot
             </button>
+            <ThemeToggle />
           </div>
         </header>
         <div className="content">

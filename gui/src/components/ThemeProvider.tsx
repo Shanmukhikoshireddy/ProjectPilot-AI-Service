@@ -40,6 +40,6 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
 export function ThemeToggle() {
   const { mode, toggle } = useContext(ThemeContext);
   return <button className="theme-toggle" type="button" onClick={toggle} aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`} title={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}>
-    {mode === "dark" ? <Sun size={18} /> : <Moon size={18} />}<span>{mode === "dark" ? "Light mode" : "Dark mode"}</span>
+    {mode === "dark" ? <Sun size={18} /> : <Moon size={18} />}
   </button>;
 }

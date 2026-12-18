@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   Bell,
   BookOpen,
@@ -10,12 +9,12 @@ import {
   LogOut,
   MessageSquare,
   RefreshCw,
-  ShieldCheck,
   UserRound,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { api, hrs } from "../services/api";
-import type { AuthUser } from "./Login";
 import DeveloperOffers, { Requirements, useOffers } from "./DeveloperOffers";
+import type { AuthUser } from "./Login";
 import ProjectChat from "./ProjectChat";
 import { ThemeToggle } from "./ThemeProvider";
 import "./developer-workspace.css";
@@ -150,14 +149,6 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
           </button>
         </nav>
 
-        <div className="developer-source">
-          <ShieldCheck size={18} />
-          <div>
-            <strong>Connected to Azure</strong>
-            <small>Company data and assigned work</small>
-          </div>
-        </div>
-
         <div className="developer-profile">
           <div className="developer-avatar">
             <UserRound size={19} />
@@ -167,7 +158,6 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
             <small>Developer account</small>
           </div>
         </div>
-        <ThemeToggle />
         <button type="button" className="developer-logout" onClick={signOut}>
           <LogOut size={17} />
           Log out
@@ -187,6 +177,7 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
                 : `${work?.project ?? "Thermal AI"} - ${work?.sprint ?? "Current sprint"}`}
             </p>
           </div>
+          <div className="workspace-header-actions"><ThemeToggle />
           <button
             type="button"
             className="developer-refresh"
@@ -198,7 +189,7 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
             }}
           >
             <RefreshCw size={18} />
-          </button>
+          </button></div>
         </header>
 
         {tab === "chat" ? (

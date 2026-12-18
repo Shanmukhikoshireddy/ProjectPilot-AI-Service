@@ -79,10 +79,7 @@ export default function Inbox({
             <h3>
               #{o.key} · {o.title}
             </h3>
-            <div>
-              {hrs(o.effort)} · Due {o.deadline} · {o.basis} ·{" "}
-              {o.matched?.join(", ")}
-            </div>
+            <div className="offer-meta"><span><small>Estimated effort</small><strong>{hrs(o.effort)}</strong></span><span><small>Due date</small><strong>{o.deadline}</strong></span>{o.basis && <span><small>Basis</small>{o.basis}</span>}{!!o.matched?.length && <span>{o.matched.join(", ")}</span>}</div>
             <small>
               Offered {new Date(o.at).toLocaleString()}{" "}
               {["Pending", "Clarification"].includes(o.status || "") &&
@@ -91,7 +88,7 @@ export default function Inbox({
                   new Date(o.expires).toLocaleString() +
                   " or the work deadline, whichever comes first."}
             </small>
-            <div>{o.note}</div>
+            {o.note && <div className="offer-note"><small>Manager note</small>{o.note}</div>}
             {o.messages?.map((m, i) => (
               <div key={i}>
                 {new Date(m.at).toLocaleString()} · {m.action} {m.text}

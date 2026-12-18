@@ -63,3 +63,51 @@ def session_user(token):
         return None
     user = read('users').get(session['email'])
     return public_user(user) if user else None
+
+
+def request_password_reset(email, scope):
+    import os, json, smtplib, ssl
+    from email.message import EmailMessage
+    from .store import db
+    from .config import MODE, SCOPE, selected_project
+    from urllib.parse import urlsplit
+    email = normalize(email)
+    if email == normalize(os.getenv('MANAGER_EMAIL', 'pawan.p@enggis.com')):
+        return
+    base = os.getenv('PROJECTPILOT_URL', '').rstrip('/')
+    url = urlsplit(base)
+    host, username, password = (os.getenv(k) for k in ('SMTP_HOST', 'SMTP_USERNAME', 'SMTP_PASSWORD'))
+    if not (os.getenv('EMAIL_ENABLED', '').lower() == 'true' and host and username and password and url.netloc and (url.scheme == 'https' or (url.scheme == 'http' and url.hostname in ('localhost', '127.0.0.1'))) and not url.fragment):
+        return
+    token = secrets.token_urlsafe(32)
+    now = datetime.now(timezone.utc)
+    query = {'scope': scope, 'key': email, 'data.role': 'developer', 'data.password.digest': {'$exists': True}, '$or': [{'data.reset.requested': {'$exists': False}}, {'data.reset.requested': {'$lt': (now-timedelta(minutes=2)).isoformat()}}]}
+    result = db.users.update_one(query, {'$set': {'data.reset': {'digest': hashlib.sha256(token.encode()).hexdigest(), 'requested': now.isoformat(), 'expires': (now+timedelta(minutes=20)).isoformat()}}})
+    if not result.modified_count:
+        return
+    try:
+        msg = EmailMessage()
+        msg['From'] = os.getenv('SMTP_FROM_EMAIL') or username
+        msg['To'] = email
+        msg['Subject'] = 'Reset your ProjectPilot password'
+        msg.set_content(f'Reset your password within 20 minutes: {base}/#reset={token}\nIf you did not request this, ignore this email.')
+        with smtplib.SMTP(host, int(os.getenv('SMTP_PORT', '587')), timeout=10) as smtp:
+            smtp.starttls(context=ssl.create_default_context())
+            smtp.login(username, password)
+            smtp.send_message(msg)
+    except Exception:
+        # Never expose account existence or token in a response or log.
+        pass
+
+
+def reset_password(token, password):
+    import json
+    from .store import db
+    from .config import MODE, SCOPE, selected_project
+    scope = SCOPE if MODE == 'demo' else json.dumps(selected_project())
+    salt, digest = password_hash(password)
+    user = db.users.find_one_and_update({'scope': scope, 'data.role': 'developer', 'data.reset.digest': hashlib.sha256(token.encode()).hexdigest(), 'data.reset.expires': {'$gt': datetime.now(timezone.utc).isoformat()}}, {'$set': {'data.password': {'salt': salt, 'digest': digest}}, '$unset': {'data.reset': ''}})
+    if not user:
+        return False
+    db.sessions.delete_many({'scope': scope, 'data.email': user['key']})
+    return True

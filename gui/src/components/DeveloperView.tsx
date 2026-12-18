@@ -1,17 +1,22 @@
 "use client";
 
 import {
+  Compass,
+  ChevronRight,
   Bell,
   BookOpen,
   BriefcaseBusiness,
   Clock3,
-  Compass,
+  ChevronDown,
+  Search,
+  CheckCircle2,
   LogOut,
   MessageSquare,
   RefreshCw,
   UserRound,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import WorkspaceLoading, { Spinner } from "./WorkspaceLoading";
+import { useEffect, useState, useRef } from "react";
 import { api, hrs } from "../services/api";
 import DeveloperOffers, { Requirements, useOffers } from "./DeveloperOffers";
 import type { AuthUser } from "./Login";
@@ -51,19 +56,47 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
   const [busy, setBusy] = useState(false);
   const [sprintId, setSprintId] = useState("all");
   const [status, setStatus] = useState("All");
+  const [query, setQuery] = useState("");
+  const [openOnly, setOpenOnly] = useState(false);
+  const done = (t: Task) =>
+    ["closed", "done", "completed"].includes(t.state.toLowerCase());
   const offers = useOffers();
 
+  const [loading, setLoading] = useState(true);
+  const sequence = useRef(0);
+  const currentSprint = useRef(sprintId);
   async function load() {
+    if (currentSprint.current !== sprintId) return;
+    const seq = ++sequence.current;
+    setLoading(true);
+    setError("");
     try {
-      setError("");
-      setWork(await api<Work>("developer/work?sid=" + encodeURIComponent(sprintId)));
+      const next = await api<Work>(
+        "developer/work?sid=" + encodeURIComponent(sprintId),
+      );
+      if (seq === sequence.current) setWork(next);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to load your work.");
+      if (seq === sequence.current)
+        setError(e instanceof Error ? e.message : "Unable to load your work.");
+    } finally {
+      if (seq === sequence.current) setLoading(false);
     }
   }
-
+  function selectSprint(id: string) {
+    if (id === sprintId) return;
+    currentSprint.current = id;
+    sequence.current++;
+    setWork(undefined);
+    setLoading(true);
+    setError("");
+    setSprintId(id);
+  }
   useEffect(() => {
-    void load();
+    const start = window.setTimeout(() => void load(), 0);
+    return () => {
+      window.clearTimeout(start);
+      sequence.current++;
+    };
   }, [sprintId]);
 
   async function updateHours(
@@ -101,35 +134,57 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
     }
   }
 
-  const stories = (work?.stories ?? []).filter(story => status === "All" || story.state === status);
-  const statuses = [...new Set((work?.stories ?? []).map(story => story.state))].sort();
+  const stories = (work?.stories ?? []).filter(
+    (story) =>
+      (status === "All" || story.state === status) &&
+      (!openOnly || story.children.some((t) => !done(t))) &&
+      [story, ...story.children].some((x) =>
+        ("#" + x.id + " " + x.title)
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()),
+      ),
+  );
+  const statuses = [
+    ...new Set((work?.stories ?? []).map((story) => story.state)),
+  ].sort();
   const tasks = stories.flatMap((story) => story.children);
   const assignedHours = tasks.reduce((sum, task) => sum + (task.hours || 0), 0);
-  const completedTasks = tasks.filter((task) =>
-    ["closed", "done", "completed"].includes(task.state.toLowerCase()),
-  ).length;
+  const completedTasks = tasks.filter(done).length;
+  const percent = tasks.length
+    ? Math.round((100 * completedTasks) / tasks.length)
+    : 0;
+  const clear = () => {
+    setQuery("");
+    setOpenOnly(false);
+    setStatus("All");
+  };
 
   return (
     <div className="developer-layout">
       <aside className="developer-sidebar">
-        <div className="developer-brand">
-          <span className="developer-brand-mark">◈</span>
-          <strong>ProjectPilot</strong>
-          <span className="developer-brand-ai">AI</span>
+        <div className="brand">
+          <span>
+            <Compass size={26} />
+          </span>
+          ProjectPilot <em>AI</em>
         </div>
-
-        <p className="developer-nav-label">WORKSPACE</p>
+        <small>WORKSPACE</small>
         <nav className="developer-nav" aria-label="Developer workspace">
           <button
             type="button"
+            aria-label="My work"
             className={tab === "work" ? "active" : ""}
-            onClick={() => { setTab("work"); void load(); }}
+            onClick={() => {
+              if (tab !== "work" && !loading) void load();
+              setTab("work");
+            }}
           >
             <BriefcaseBusiness size={19} />
             <span>My work</span>
           </button>
           <button
             type="button"
+            aria-label="Offers"
             className={tab === "offers" ? "active" : ""}
             onClick={() => setTab("offers")}
           >
@@ -141,6 +196,7 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
           </button>
           <button
             type="button"
+            aria-label="Ask Pilot"
             className={tab === "chat" ? "active" : ""}
             onClick={() => setTab("chat")}
           >
@@ -158,142 +214,290 @@ export default function DeveloperView({ user }: { user: AuthUser }) {
             <small>Developer account</small>
           </div>
         </div>
-        <button type="button" className="developer-logout" onClick={signOut}>
+        <button
+          type="button"
+          aria-label="Log out"
+          className="developer-logout"
+          onClick={signOut}
+        >
           <LogOut size={17} />
           Log out
         </button>
       </aside>
 
       <main className="developer-main" key={tab}>
-        <header className="developer-topbar">
-          <div>
-            <div className="developer-breadcrumb">
-              Workspace <span>/</span> {tab === "chat" ? "Ask Pilot" : tab === "offers" ? "Offers" : "My work"}
-            </div>
-            <h1>{tab === "chat" ? "Ask Pilot" : tab === "offers" ? "Offers" : "My work"}</h1>
+        <header>
+          <div className="flex">
+            Workspace <ChevronRight />
+            <strong>
+              {tab === "work"
+                ? "My work"
+                : tab === "chat"
+                  ? "Ask Pilot"
+                  : "Offers"}
+            </strong>
+          </div>
+          <div className="workspace-header-actions">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="developer-refresh"
+              aria-label="Refresh"
+              disabled={busy || (tab === "work" && loading)}
+              onClick={() => {
+                void load();
+                void offers.refresh();
+              }}
+            >
+              <RefreshCw size={18} />
+            </button>
+          </div>
+        </header>
+        <div className="content">
+          <div className="devIntro">
+            <h1>
+              {tab === "chat"
+                ? "Ask Pilot"
+                : tab === "offers"
+                  ? "Offers"
+                  : "Welcome, " + user.name.split(" ")[0]}
+            </h1>
             <p>
               {tab === "chat"
                 ? "Ask about your project, assigned work, and implementation approaches."
-                : `${work?.project ?? "Thermal AI"} - ${work?.sprint ?? "Current sprint"}`}
+                : tab === "offers"
+                  ? "All sprints · Review your offers"
+                  : [
+                      work?.project,
+                      sprintId === "all"
+                        ? "All sprints and backlog"
+                        : work?.sprint,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
             </p>
           </div>
-          <div className="workspace-header-actions"><ThemeToggle />
-          <button
-            type="button"
-            className="developer-refresh"
-            aria-label="Refresh"
-            disabled={busy}
-            onClick={() => {
-              void load();
-              void offers.refresh();
-            }}
-          >
-            <RefreshCw size={18} />
-          </button></div>
-        </header>
 
-        {tab === "chat" ? (
-          <ProjectChat />
-        ) : tab === "offers" ? (
-          <section className="developer-stories">
-            <DeveloperOffers inbox={offers} onAccepted={async () => {
-              setSprintId("all");
-              setStatus("All");
-              setTab("work");
-              if (sprintId === "all") await load();
-            }} />
-          </section>
-        ) : (
-          <>
-            {error && <div className="developer-error">{error}</div>}
-            <div className="developer-filters">
-              <label>Sprint<select aria-label="Work sprint" value={sprintId} onChange={event => { setSprintId(event.target.value); setStatus("All"); }}>
-                <option value="all">All sprints and backlog</option>
-                {work?.options?.map(sprint => <option key={sprint.id} value={sprint.id}>{sprint.name}</option>)}
-              </select></label>
-              <label>Story status<select aria-label="Story status" value={status} onChange={event => setStatus(event.target.value)}>
-                <option value="All">All statuses</option>
-                {statuses.map(value => <option key={value}>{value}</option>)}
-              </select></label>
-            </div>
-            <section className="developer-summary" aria-label="Work summary">
-              <div>
-                <BriefcaseBusiness size={19} />
-                <strong>{stories.length}</strong>
-                <span>User stories</span>
-              </div>
-              <div>
-                <Clock3 size={19} />
-                <strong>{hrs(assignedHours)}</strong>
-                <span>Assigned hours</span>
-              </div>
-              <div>
-                <Compass size={19} />
-                <strong>{completedTasks}/{tasks.length || 0}</strong>
-                <span>Tasks completed</span>
-              </div>
+          {tab === "chat" ? (
+            <ProjectChat />
+          ) : tab === "offers" ? (
+            <section className="developer-stories">
+              <DeveloperOffers
+                inbox={offers}
+                onAccepted={async () => {
+                  selectSprint("all");
+                  clear();
+                  setTab("work");
+                  if (sprintId === "all") await load();
+                }}
+              />
             </section>
-
-            {!stories.length ? (
-              <section className="developer-empty">
-                <BookOpen size={28} />
-                <h2>No assigned work yet</h2>
-                <p>Assigned user stories and offers will appear here.</p>
-              </section>
-            ) : (
-              <section className="developer-stories">
-                {stories.map((story) => (
-                  <article className="developer-story" key={story.id}>
-                    <div className="developer-story-heading">
-                      <div>
-                        <span className="developer-story-id">#{story.id}</span>
-                        <h2>{story.title}</h2>
+          ) : (
+            <>
+              {error && (
+                <div role="alert" className="developer-error">
+                  {error} <button onClick={() => void load()}>Retry</button>
+                </div>
+              )}
+              {!work ? (
+                loading ? (
+                  <WorkspaceLoading label="Loading your stories and tasks…" />
+                ) : null
+              ) : (
+                <>
+                  {(loading || busy) && (
+                    <div className="ppRefresh" role="status">
+                      <Spinner />
+                      {busy ? "Saving hours…" : "Refreshing work…"}
+                    </div>
+                  )}
+                  {offers.pending > 0 && (
+                    <button
+                      className="reviewOffers"
+                      onClick={() => setTab("offers")}
+                    >
+                      <Bell size={16} />
+                      Review pending offers ({offers.pending}) →
+                    </button>
+                  )}
+                  <div className="developer-filters">
+                    <label>
+                      Find work
+                      <div className="taskSearch">
+                        <Search size={16} />
+                        <input
+                          type="search"
+                          value={query}
+                          placeholder="Story, task or ID"
+                          onChange={(e) => setQuery(e.target.value)}
+                        />
                       </div>
-                      <span className="developer-state">{story.state}</span>
-                    </div>
-                    <details className="developer-requirements">
-                      <summary>Story requirements and acceptance criteria</summary>
-                      <Requirements
-                        info={{
-                          description: story.description,
-                          criteria: story.criteria,
-                          tasks: story.children,
+                    </label>
+                    <label>
+                      Sprint
+                      <select
+                        disabled={busy}
+                        aria-label="Work sprint"
+                        value={sprintId}
+                        onChange={(event) => {
+                          selectSprint(event.target.value);
+                          setStatus("All");
                         }}
-                      />
-                    </details>
-                    <div className="developer-task-heading">
-                      <span>Assigned tasks</span>
-                      <span>Hours</span>
+                      >
+                        <option value="all">All sprints and backlog</option>
+                        {work?.options?.map((sprint) => (
+                          <option key={sprint.id} value={sprint.id}>
+                            {sprint.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Story status
+                      <select
+                        aria-label="Story status"
+                        value={status}
+                        onChange={(event) => setStatus(event.target.value)}
+                      >
+                        <option value="All">All statuses</option>
+                        {statuses.map((value) => (
+                          <option key={value}>{value}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                  <section
+                    className="developer-summary"
+                    aria-label="Work summary"
+                  >
+                    <div>
+                      <BriefcaseBusiness size={19} />
+                      <strong>{stories.length}</strong>
+                      <span>User stories</span>
                     </div>
-                    {story.children.length ? (
-                      story.children.map((task) => (
-                        <div className="developer-task" key={task.id}>
-                          <div>
-                            <strong>{task.title}</strong>
-                            <small>{task.state}</small>
-                          </div>
-                          <input
-                            aria-label={`Hours for ${task.title}`}
-                            type="number"
-                            min="0"
-                            max="200"
-                            step="1"
-                            defaultValue={task.hours}
-                            onBlur={(event) =>
-                              void updateHours(event.currentTarget, task.id, task.hours)
-                            }
-                          />
-                        </div>
-                      ))
-                    ) : (
-                      <p className="developer-muted">No child tasks are assigned.</p>
+                    <div>
+                      <Clock3 size={19} />
+                      <strong>{hrs(assignedHours)}</strong>
+                      <span>Assigned hours</span>
+                    </div>
+                    <div>
+                      <CheckCircle2 size={19} />
+                      <strong>
+                        {completedTasks}/{tasks.length || 0}
+                      </strong>
+                      <span>Tasks completed</span>
+                      <b
+                        className="taskRing"
+                        style={{
+                          background:
+                            "conic-gradient(var(--accent) " +
+                            percent +
+                            "%,var(--line) 0)",
+                        }}
+                      >
+                        <i>{tasks.length ? percent + "%" : "—"}</i>
+                      </b>
+                    </div>
+                  </section>
+
+                  <div className="taskBar">
+                    <h2>My stories</h2>
+                    <button
+                      aria-pressed={openOnly}
+                      onClick={() => setOpenOnly(!openOnly)}
+                    >
+                      With open tasks
+                    </button>
+                    {(query || openOnly || status !== "All") && (
+                      <button onClick={clear}>Clear filters</button>
                     )}
-                  </article>
-                ))}
-              </section>
-            )}
-          </>
-        )}
+                  </div>
+                  {!stories.length ? (
+                    <section className="developer-empty">
+                      <BookOpen size={28} />
+                      <h2>No matching stories</h2>
+                      <p>Try a different sprint or clear your filters.</p>
+                    </section>
+                  ) : (
+                    <section className="developer-stories storyList">
+                      {stories.map((story) => (
+                        <details className="developer-story" key={story.id}>
+                          <summary className="developer-story-heading">
+                            <div>
+                              <span className="developer-story-id">
+                                #{story.id}
+                              </span>
+                              <h2>{story.title}</h2>
+                            </div>
+                            <span className="taskCount">
+                              {story.children.length
+                                ? `${story.children.filter(done).length}/${story.children.length} tasks done`
+                                : "No tasks"}
+                            </span>
+                            <span
+                              className="developer-state"
+                              data-status={story.state.toLowerCase()}
+                            >
+                              {story.state}
+                            </span>
+                            <ChevronDown size={18} />
+                          </summary>
+                          <details className="developer-requirements">
+                            <summary>
+                              Story requirements and acceptance criteria
+                            </summary>
+                            <Requirements
+                              info={{
+                                description: story.description,
+                                criteria: story.criteria,
+                                tasks: story.children,
+                              }}
+                            />
+                          </details>
+                          <div className="developer-task-heading">
+                            <span>Assigned tasks</span>
+                            <span>Hours</span>
+                          </div>
+                          {story.children.length ? (
+                            story.children
+                              .filter((t) => !openOnly || !done(t))
+                              .map((task) => (
+                                <div className="developer-task" key={task.id}>
+                                  <div>
+                                    <strong>{task.title}</strong>
+                                    <small>{task.state}</small>
+                                  </div>
+                                  <input
+                                    aria-label={`Hours for ${task.title}`}
+                                    type="number"
+                                    min="0"
+                                    max="200"
+                                    step="1"
+                                    defaultValue={task.hours}
+                                    onBlur={(event) =>
+                                      void updateHours(
+                                        event.currentTarget,
+                                        task.id,
+                                        task.hours,
+                                      )
+                                    }
+                                  />
+                                </div>
+                              ))
+                          ) : (
+                            <p className="developer-muted">
+                              No child tasks are assigned.
+                            </p>
+                          )}
+                        </details>
+                      ))}
+                    </section>
+                  )}
+                </>
+              )}
+            </>
+          )}
+        </div>
       </main>
     </div>
   );

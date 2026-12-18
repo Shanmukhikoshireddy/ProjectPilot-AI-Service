@@ -1,5 +1,6 @@
 "use client";
 import "./developer-workspace.css";
+import { Spinner } from "./WorkspaceLoading";
 import { Compass, Eye, EyeOff, Layers, Users, Sparkles } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 import { api } from "../services/api";
@@ -51,7 +52,7 @@ export default function Login({ onLogin }: { onLogin: (user: AuthUser) => void }
       {mode !== "forgot" && <label>Password<div className="auth-password"><input type={show?"text":"password"} autoComplete={mode === "signin"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} required minLength={mode === "signin"?1:12} maxLength={200}/><button type="button" onClick={()=>setShow(!show)} aria-label={show?"Hide password":"Show password"}>{show?<EyeOff size={18}/>:<Eye size={18}/>}</button></div></label>}
       {mode === "signin" && <button className="link auth-forgot" type="button" disabled={busy} onClick={()=>change("forgot")}>Forgot password?</button>}
       {error && <div role="alert" className="pad rose">{error}</div>}{notice && <div role="status" className="pad green">{notice}</div>}
-      <button className="solid" disabled={busy} type="submit">{busy?"Please wait…":({signin:"Sign in",signup:"Create account",forgot:"Send reset link",reset:"Reset password"})[mode]}</button>
+      <button className="solid" disabled={busy} type="submit">{busy?<><Spinner/>{mode==="signin"?"Signing in…":"Please wait…"}</>:({signin:"Sign in",signup:"Create account",forgot:"Send reset link",reset:"Reset password"})[mode]}</button>
       {(mode === "forgot" || mode === "reset") && <button className="link" type="button" disabled={busy} onClick={()=>change("signin")}>Back to sign in</button>}
     </form></div></div>;
 }

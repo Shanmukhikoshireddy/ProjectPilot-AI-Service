@@ -359,13 +359,14 @@ def developer_work(req: FastRequest, sid: str = "all"):
     user = logged_user(req)
     if user["role"] != "developer":
         raise HTTPException(403, "This view is for developer accounts.")
-    sprint_rows = sprints()
     if sid == "all":
         from .providers import assigned_items
+        from .workspace_reads import together
 
-        rows = assigned_items(user["email"])
+        sprint_rows, rows = together(sprints, lambda: assigned_items(user["email"]))
         sprint = {"name": "All sprints and backlog"}
     else:
+        sprint_rows = sprints()
         sprint = find(sprint_rows, sid)
         rows = items(sprint)
     email = user["email"].casefold()
@@ -438,7 +439,9 @@ def workspace(req: FastRequest, sid: str = "", backlog_view: bool = False):
             (r for r in options if r["start"] <= str(today()) <= r["end"]), options[0]
         )
     )
-    rows = list(map(risk, items(s)))
+    from .workspace_reads import together
+    raw_items, members = together(lambda: items(s), lambda: roster(s))
+    rows = list(map(risk, raw_items))
     backlog_rows = []
     if MODE == "azure":
         from .providers import backlog, eligible_story
@@ -450,7 +453,7 @@ def workspace(req: FastRequest, sid: str = "", backlog_view: bool = False):
                 dict(risk(row), offerable=eligible_story(row)) for row in backlog()
             ]
     cfg = configuration() if MODE == "azure" else {}
-    people = workload(roster(s), rows)
+    people = workload(members, rows)
     history = []
     if MODE == "azure":
         history = local_flow.public(local_flow.ledger(s["id"])["rows"])
@@ -575,7 +578,8 @@ def context(sid, key, q):
 @app.post("/analysis/{sid}/{key}")
 def analysis(sid: str, key: str, q: Request):
     s, x, rows, options = context(sid, key, q)
-    return analyze(s, x, q, rows=rows, options=options)
+    from .recommendation_reasons import explain
+    return explain(analyze(s, x, q, rows=rows, options=options), x)
 
 
 @app.post("/offer/{sid}/{key}")

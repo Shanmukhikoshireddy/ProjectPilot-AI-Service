@@ -1,6 +1,62 @@
 import React from "react";
 import { Send, Sparkles } from "lucide-react";
 import { Pick, Result, hrs, Board } from "../services/api";
+function Why({
+  d,
+  stream,
+}: {
+  d: Pick & {
+    sharedEvidence?: { ref: number; term: string };
+    explanation?: { ref: number; link: string };
+  };
+  stream: string;
+}) {
+  const refs = d.examples || [];
+  const ai = d.explanation;
+  const topics = d.matched?.join(", ");
+  return (
+    <div className="ppWhy">
+      <strong>
+        <Sparkles size={15} />
+        Why recommended?
+      </strong>
+      <p>
+        {!refs.length
+          ? "The configured role matches " +
+            stream +
+            ". No similar work was found. Confirm hands-on experience before offering."
+          : (d.basis === "Transferable skills"
+              ? "Related skills may transfer to " + stream
+              : "The " +
+                stream +
+                " match draws on " +
+                refs.length +
+                " record" +
+                (refs.length === 1 ? "" : "s")) +
+            (topics
+              ? " covering " + topics + "."
+              : ". Check the examples for a direct connection to this story.")}
+      </p>
+      {!ai && d.sharedEvidence && (
+        <p>
+          Evidence [{d.sharedEvidence.ref}] mentions {d.sharedEvidence.term},
+          which this story also calls for. Confirm the scope with the developer.
+        </p>
+      )}
+      {ai && (
+        <>
+          <p>{ai.link}</p>
+          <small>Cohere · Evidence [{ai.ref}] · Check against the source</small>
+        </>
+      )}
+      {!!d.gaps.length && (
+        <p>
+          <b>Verify</b> · {d.gaps.join(", ")}
+        </p>
+      )}
+    </div>
+  );
+}
 export function Avatar({ name }: { name: string }) {
   return (
     <span
@@ -33,76 +89,104 @@ export default function Matches({
   disabled: boolean;
 }) {
   if (r.groups) {
-    const same = (name:string) => !!owner && name.trim().toLowerCase() === owner.trim().toLowerCase();
+    const same = (name: string) =>
+      !!owner && name.trim().toLowerCase() === owner.trim().toLowerCase();
     const cards = (candidates: Pick[], stream: string) => (
       <div className="cards">
         {candidates.map((d) => {
-          const active = b.history?.find(o => o.key === itemId && o.stream === stream &&
-            ["Pending", "Accepted", "Clarification"].includes(o.status || ""));
-          const reason = active ? "Already offered or accepted. See Offers."
-            : blockedBy || d.reasons.map(reason => reason === "Confirm effort"
-              ? "Enter hours above and click Analyze and recommend again."
-              : reason.replace("Confirm project inclusion in Team workload", "Confirm inclusion in Team configuration")).join(" · ")
-              || (disabled ? "Check the story and planning deadline." : "");
+          const active = b.history?.find(
+            (o) =>
+              o.key === itemId &&
+              o.stream === stream &&
+              ["Pending", "Accepted", "Clarification"].includes(o.status || ""),
+          );
+          const reason = active
+            ? "Already offered or accepted. See Offers."
+            : blockedBy ||
+              d.reasons
+                .map((reason) =>
+                  reason === "Confirm effort"
+                    ? "Enter hours above and click Analyze and recommend again."
+                    : reason.replace(
+                        "Confirm project inclusion in Team workload",
+                        "Confirm inclusion in Team configuration",
+                      ),
+                )
+                .join(" · ") ||
+              (disabled ? "Check the story and planning deadline." : "");
           return (
-          <article key={d.id} className="panel pad">
-            <strong>{d.name}</strong>
-            <small>
-              {d.profile?.role || d.role} · {d.profile?.tracks.join(", ")}
-            </small>
-            <p className="tag green">{d.basis}</p>
-            <p>
-              {d.matched?.join(" · ") ||
-                "Confirm the functional requirements together."}
-            </p>
-            <strong>
-              {d.net == null ? "Availability unknown" : hrs(d.net) + " free"}
-            </strong>
-            {d.balance != null && <span> · {hrs(d.balance)} after work</span>}
-            <div style={{margin:"16px 0", display:"grid", gap:8}}>
-              <button type="button" className="primary" disabled={!!reason}
-                aria-label={`Send offer to ${d.name} for ${stream}`}
-                onClick={() => offer({ ...d, stream })}>
-                <Send /> Send offer
-              </button>
-              <small>{reason || "Review hours and add a note before sending."}</small>
-              {!active && !blockedBy && d.reasons.includes("Confirm effort") &&
-                <a className="link" href="#offer-hours" onClick={() => document.getElementById("offer-hours")?.focus()}>Enter hours</a>}
-            </div>
-            <small>
-              {d.storyCount ?? 0} recorded stories · {d.held ?? 0}h reserved ·{" "}
-              {d.localHours ?? 0}h accepted
-            </small>
-            {d.net != null && d.balance != null && d.balance >= 0 && (
+            <article key={d.id} className="panel pad">
+              <strong>{d.name}</strong>
               <small>
-                Fits the entered hours ·{" "}
-                {(d.storyCount ?? 0) < (b.settings?.target ?? 3)
-                  ? "Below flexible story target"
-                  : "At or above flexible target"}
+                {d.profile?.role || d.role} · {d.profile?.tracks.join(", ")}
               </small>
-            )}
-            {d.mapped === false && (
-              <small>ProjectPilot only · Azure link unverified</small>
-            )}
-            <p>
-              {d.evidence.text.slice(0, 160)}
-              {d.evidence.text.length > 160 ? "…" : ""}
-            </p>
-            {!!d.gaps.length && <small>Discuss {d.gaps.join(", ")}</small>}
-            <details>
-              <summary>Review evidence</summary>
-              {(d.examples?.length ? d.examples : [d.evidence]).map((e, i) => (
-                <div key={i}>
-                  <small>
-                    {e.source} · {e.date}
-                  </small>
-                  <p style={{ overflowWrap: "anywhere" }}>{e.text}</p>
-                </div>
-              ))}
-              {!!d.gaps.length && <p>Check coverage of {d.gaps.join(", ")}</p>}
-            </details>
-          </article>
-        );})}
+              <p className="tag green">{d.basis}</p>
+              <Why d={d} stream={stream} />
+              <strong>
+                {d.net == null ? "Availability unknown" : hrs(d.net) + " free"}
+              </strong>
+              {d.balance != null && <span> · {hrs(d.balance)} after work</span>}
+              <div style={{ margin: "16px 0", display: "grid", gap: 8 }}>
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={!!reason}
+                  aria-label={`Send offer to ${d.name} for ${stream}`}
+                  onClick={() => offer({ ...d, stream })}
+                >
+                  <Send /> Send offer
+                </button>
+                <small>
+                  {reason || "Review hours and add a note before sending."}
+                </small>
+                {!active &&
+                  !blockedBy &&
+                  d.reasons.includes("Confirm effort") && (
+                    <a
+                      className="link"
+                      href="#offer-hours"
+                      onClick={() =>
+                        document.getElementById("offer-hours")?.focus()
+                      }
+                    >
+                      Enter hours
+                    </a>
+                  )}
+              </div>
+              <small>
+                {d.storyCount ?? 0} recorded stories · {d.held ?? 0}h reserved ·{" "}
+                {d.localHours ?? 0}h accepted
+              </small>
+              {d.net != null && d.balance != null && d.balance >= 0 && (
+                <small>
+                  Fits the entered hours ·{" "}
+                  {(d.storyCount ?? 0) < (b.settings?.target ?? 3)
+                    ? "Below flexible story target"
+                    : "At or above flexible target"}
+                </small>
+              )}
+              {d.mapped === false && (
+                <small>ProjectPilot only · Azure link unverified</small>
+              )}
+              <details>
+                <summary>Review evidence</summary>
+                {(d.examples?.length ? d.examples : [d.evidence]).map(
+                  (e, i) => (
+                    <div key={i}>
+                      <small>
+                        [{i + 1}] {e.source} {e.date && "· " + e.date}
+                      </small>
+                      <p style={{ overflowWrap: "anywhere" }}>{e.text}</p>
+                    </div>
+                  ),
+                )}
+                {!!d.gaps.length && (
+                  <p>Check coverage of {d.gaps.join(", ")}</p>
+                )}
+              </details>
+            </article>
+          );
+        })}
       </div>
     );
     const all = [...r.picks, ...r.others];
@@ -114,21 +198,46 @@ export default function Matches({
           <h3>{r.summary}</h3>
           <p>
             {r.assigned
-              ? "Current Azure owner · " + (owner || "Name unavailable") + ". Suggestions are for support or review only."
+              ? "Current Azure owner · " +
+                (owner || "Name unavailable") +
+                ". Suggestions are for support or review only."
               : "Review candidates with the team before assignment."}
           </p>
-          {r.assigned && owner && Object.entries(r.groups).map(([stream, rows]) => {
-            const shown = rows.filter(d => same(d.name));
-            const other = (r.alternatives?.[stream] ?? []).filter(d => same(d.name));
-            const excluded = (r.exclusions?.[stream] ?? []).filter(d => same(d.name));
-            const d = shown[0] || other[0];
-            return <p key={stream}><strong>{stream} · </strong>
-              {shown.length + other.length + excluded.length !== 1 ? "Owner could not be uniquely matched by name. Check team configuration." :
-                d ? [shown.length ? "Shown below" : "Other eligible members · three suggestions shown", d.basis,
-                  d.matched?.join(", "), d.net == null ? "Availability unknown" : hrs(d.net)+" free",
-                  (d.storyCount ?? 0)+" recorded stories", ...d.reasons].filter(Boolean).join(" · ") : excluded[0].reason}
-            </p>;
-          })}
+          {r.assigned &&
+            owner &&
+            Object.entries(r.groups).map(([stream, rows]) => {
+              const shown = rows.filter((d) => same(d.name));
+              const other = (r.alternatives?.[stream] ?? []).filter((d) =>
+                same(d.name),
+              );
+              const excluded = (r.exclusions?.[stream] ?? []).filter((d) =>
+                same(d.name),
+              );
+              const d = shown[0] || other[0];
+              return (
+                <p key={stream}>
+                  <strong>{stream} · </strong>
+                  {shown.length + other.length + excluded.length !== 1
+                    ? "Owner could not be uniquely matched by name. Check team configuration."
+                    : d
+                      ? [
+                          shown.length
+                            ? "Shown below"
+                            : "Other eligible members · three suggestions shown",
+                          d.basis,
+                          d.matched?.join(", "),
+                          d.net == null
+                            ? "Availability unknown"
+                            : hrs(d.net) + " free",
+                          (d.storyCount ?? 0) + " recorded stories",
+                          ...d.reasons,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")
+                      : excluded[0].reason}
+                </p>
+              );
+            })}
           <strong>
             {technical.length} potential contributors · {ready.length} pass
             planning checks

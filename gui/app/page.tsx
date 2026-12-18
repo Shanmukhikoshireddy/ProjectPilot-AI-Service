@@ -1,4 +1,5 @@
 "use client";
+import WorkspaceLoading, { Spinner } from "../src/components/WorkspaceLoading";
 import React, { useEffect, useState } from "react";
 import { Modal, Drawer } from "antd";
 import {
@@ -137,7 +138,8 @@ function Workspace() {
     else I("");
   }
   useEffect(() => {
-    void run(() => refresh());
+    const start = window.setTimeout(() => void run(() => refresh()), 0);
+    return () => window.clearTimeout(start);
   }, []);
   function go(i: number, f = "All") {
     const leavingOverview = page === 0 && i !== 0;
@@ -169,7 +171,7 @@ function Workspace() {
   );
   if (!b)
     return (
-      <main className="pad">{error || "Connecting to ProjectPilot…"}</main>
+      error || <WorkspaceLoading full label="Loading manager workspace…" />
     );
   const visibleItems = projectView ? (b as Board & {backlog?: Item[]}).backlog ?? [] : b.items;
   const x = visibleItems.find((z) => z.id === id),
@@ -308,7 +310,7 @@ function Workspace() {
     <div inert={busy} aria-busy={busy}>
       {busy && (
         <div className="loading" role="status">
-          {analyzing ? "Checking experience and capacity…" : "Working…"}
+          <Spinner />{analyzing ? "Checking experience and capacity…" : "Working…"}
         </div>
       )}
       <aside className="manager-sidebar">
@@ -1040,9 +1042,14 @@ function Workspace() {
 export default function App() {
   const [user, setUser] = useState<AuthUser | null | undefined>(undefined);
   useEffect(() => {
-    void api<AuthUser>("auth/me").then(setUser).catch(() => setUser(null));
+    let live = true;
+    const start = window.setTimeout(() => {
+      void api<AuthUser>("auth/me").then(value => { if(live) setUser(value); })
+        .catch(() => { if(live) setUser(null); });
+    },0);
+    return () => { live=false; window.clearTimeout(start); };
   }, []);
-  if (user === undefined) return <main className="pad">Checking sign-in…</main>;
+  if (user === undefined) return <WorkspaceLoading full label="Checking sign-in…" />;
   if (!user) return <Login onLogin={setUser} />;
   return user.role === "developer" ? <DeveloperView user={user} /> : <Workspace />;
 }

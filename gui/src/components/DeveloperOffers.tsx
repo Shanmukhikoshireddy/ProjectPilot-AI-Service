@@ -1,5 +1,6 @@
 "use client";
 
+import WorkspaceLoading from "./WorkspaceLoading";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CalendarDays, Check, Clock3, Layers } from "lucide-react";
 import { api, hrs } from "../services/api";
@@ -52,12 +53,13 @@ export function useOffers() {
     }
   }, []);
   useEffect(() => {
-    void refresh();
+    const start=window.setTimeout(()=>void refresh(),0);
     const poll = window.setInterval(() => {
       if (!document.hidden) void refresh();
     }, 30000);
     window.addEventListener("focus", refresh);
     return () => {
+      window.clearTimeout(start);
       window.clearInterval(poll);
       window.removeEventListener("focus", refresh);
     };
@@ -136,10 +138,11 @@ function OfferCard({ o, refresh, onAccepted }: { o: Entry; refresh: () => Promis
 
 export default function DeveloperOffers({ inbox, onAccepted }: { inbox: ReturnType<typeof useOffers>; onAccepted?: () => Promise<void> }) {
   const [filter, setFilter] = useState("All");
+  if(!inbox.loaded) return <WorkspaceLoading label="Loading offers…" />;
   const shown = inbox.rows.filter((o) => filter === "All" || o.status === filter);
   return <>
     <div className="bar"><p role="status">{inbox.pending} awaiting your response</p><select aria-label="Filter offers" value={filter} onChange={(e) => setFilter(e.target.value)}>{["All", "Pending", "Clarification", "Accepted", "Declined", "Completed", "Cancelled", "Expired"].map((item) => <option key={item}>{item === "All" ? "All offers" : item}</option>)}</select></div>
     {inbox.error && <p role="alert">{inbox.error}</p>}
-    {!inbox.loaded ? <p>Loading offers...</p> : !shown.length && !inbox.error ? <p className="sheet">No offers in this view.</p> : shown.map((offer) => <OfferCard key={offer.ref + offer.status} o={offer} refresh={inbox.refresh} onAccepted={onAccepted} />)}
+    {!shown.length && !inbox.error ? <p className="sheet">No offers in this view.</p> : shown.map((offer) => <OfferCard key={offer.ref + offer.status} o={offer} refresh={inbox.refresh} onAccepted={onAccepted} />)}
   </>;
 }

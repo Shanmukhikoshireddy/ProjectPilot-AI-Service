@@ -80,6 +80,8 @@ function Workspace() {
     [search, S] = useState(""),
     [id, I] = useState(""),
     [detail, D] = useState(false),
+    [detailFrom, setDetailFrom] = useState<number | null>(null),
+    [returnToOverview, setReturnToOverview] = useState(false),
     [eff, H] = useState(""),
     [end, J] = useState(""),
     [r, R] = useState<Result>(),
@@ -138,16 +140,21 @@ function Workspace() {
     void run(() => refresh());
   }, []);
   function go(i: number, f = "All") {
+    const leavingOverview = page === 0 && i !== 0;
     P(i);
     F(f);
     S("");
     D(false);
+    setDetailFrom(null);
+    setReturnToOverview(leavingOverview);
     Z("");
     window.scrollTo(0, 0);
   }
   function open(x: Item) {
+    const origin = page;
     go(1, page === 1 ? filter : "All");
     if (id !== x.id) select(x);
+    setDetailFrom(origin);
     D(true);
   }
   async function managerLogout() {
@@ -491,9 +498,15 @@ function Workspace() {
                 </section>
               ) : (
                 <>
-                  <button className="link" onClick={() => D(false)}>
+                  <button
+                    className="back-button"
+                    onClick={() => {
+                      if (detailFrom === 0) go(0);
+                      else D(false);
+                    }}
+                  >
                     <ArrowLeft />
-                    All work items
+                    {detailFrom === 0 ? "Back to overview" : "All work items"}
                   </button>
                   <section className="panel pad stack">
                     <small>
@@ -606,6 +619,12 @@ function Workspace() {
                   )}
                 </>
               ))}
+            {page === 1 && !detail && returnToOverview && (
+              <button className="back-button" onClick={() => go(0)}>
+                <ArrowLeft />
+                Back to overview
+              </button>
+            )}
                 {page === 6 && b.mode === "azure" && b.settings && (
                   <TeamConfiguration
                     key={b.project + "/" + b.configRevision}

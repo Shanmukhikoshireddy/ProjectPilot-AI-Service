@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Modal, Drawer } from "antd";
 import {
+  Files,
   Settings,
   LayoutGrid,
   Layers,
@@ -40,6 +41,7 @@ import Matches, { Avatar } from "../src/components/Matches";
 import Login, { AuthUser } from "../src/components/Login";
 import DeveloperView from "../src/components/DeveloperView";
 import { ThemeToggle } from "../src/components/ThemeProvider";
+import { Clock3, CircleAlert, UserCheck, Gauge } from "lucide-react";
 import ProjectChat from "../src/components/ProjectChat";
 const titles = [
   "Overview",
@@ -57,6 +59,17 @@ const questions = [
   "Why were others excluded?",
   "Which offers are pending?",
 ];
+function groupHistory(rows: Week[]) {
+  const periods = new Map<string,Week>();
+  for (const row of rows) {
+    const key = JSON.stringify([row.start,row.end]);
+    const existing = periods.get(key);
+    if (existing) existing.entries.push(...row.entries);
+    else periods.set(key, {...row, entries:[...row.entries]});
+  }
+  return Array.from(periods.values()).sort((a,b)=>b.start.localeCompare(a.start));
+}
+
 function Workspace() {
   const [b, board] = useState<Board>(),
     [page, P] = useState(0),
@@ -164,6 +177,20 @@ function Workspace() {
   const pending = b.offers.find((o) => o.key === id);
   const matching = (s: string) =>
     s.toLowerCase().includes(search.toLowerCase());
+  const visibleTeam = page!==2 ? [] : included
+    .filter(
+      (d) =>
+        matching([d.name, d.team, ...d.skills, ...(d.profile?.tracks ?? [])].join(" ")) &&
+        (filter === "All" ||
+          filter ===
+            (d.net == null
+              ? "Unknown"
+              : d.net < 0
+                ? "Overloaded"
+                : d.net < 8
+                  ? "Limited"
+                  : "8h+")),
+    );
   const offerRows = b.offers.filter((o) => !inbox || o.recipient === inbox);
   const fields = (
     <div className="actions">
@@ -286,8 +313,8 @@ function Workspace() {
         </div>
         <small>WORKSPACE</small>
         <nav>
-          {(b.mode === "azure" && b.settings ? [0, 1, 2, 5, 3, 4] : [0, 1, 2, 3, 4]).map(i => {
-            const Icon = [LayoutGrid, Layers, Users, Send, MessageSquare, Settings][i];
+          {(b.mode === "azure" && b.settings ? [0, 1, 2, 6, 3, 4, 5] : [0, 1, 2, 3, 4]).map(i => {
+            const Icon = [LayoutGrid, Layers, Users, Send, MessageSquare, Files, Settings][i];
             return (
             <button
               aria-label={titles[i]}
@@ -595,92 +622,46 @@ function Workspace() {
                 )}
             {page === 2 && (
               <>
-                <small>
-                  Planning through sprint end · 8h per weekday ·{" "}
-                  {b.mode === "azure"
-                    ? "Pending offers reserve hours until answered or expired."
-                    : "Simulation only. No reservations."}
-                </small>
-                <div className="panel list team-workload-list">
-                  {included
-                    .filter(
-                      (d) =>
-                        matching([d.name, d.team, ...d.skills].join(" ")) &&
-                        (filter === "All" ||
-                          filter ===
-                            (d.net == null
-                              ? "Unknown"
-                              : d.net < 0
-                                ? "Overloaded"
-                                : d.net < 8
-                                  ? "Limited"
-                                  : "8h+")),
-                    )
+                <section className="pp-roster">
+                  <div className="pp-totals">
+                    {[
+                      {icon:Users, name:"People shown", value:visibleTeam.length},
+                      {icon:Clock3,name:"Available hours",value:hrs(Number(visibleTeam.reduce((n,d)=>n+Math.max(0,d.net??0),0).toFixed(2)))},
+                      {icon:UserCheck,name:"8h or more free",value:visibleTeam.filter(d=>(d.net??0)>=8).length},
+                      {icon:CircleAlert,name:"Overloaded",value:visibleTeam.filter(d=>d.net!=null && d.net<0).length}
+                    ].map(({icon:Icon,name,value})=><div key={name}><Icon size={19}/><span>{name}</span><strong>{value}</strong></div>)}
+                  </div>
+                  <div className="pp-caption"><b><Gauge size={17}/> Sprint capacity</b><small>{visibleTeam.filter(d=>d.net==null).length} unknown · {b.mode==="azure"?"Pending offers reserve hours":"Simulation only"}</small></div>
+                  {!visibleTeam.length && <div className="panel pad">No team members match these filters.</div>}
+                  {visibleTeam
                     .map((d) => (
                       <button
                         key={d.id}
-                        className="row team-member-row"
+                        className="pp-person"
                         onClick={() =>
                           run(async () => {
-                            W(await api("weeks/" + d.id));
+                            W(groupHistory(await api<Week[]>("weeks/" + d.id)));
                             U(d);
                             M("plan");
                           })
                         }
                       >
-                        <Avatar name={d.name} />
-                        <span className="grow team-member-identity">
-                          <strong>{d.name}</strong>
-                          <small>
-                            {d.team} · {d.profile?.role || d.role} ·{" "}
-                            {d.profile?.tracks.join(", ")}
-                            {d.adoWork && (
-                              <span>
-                                {" "}
-                                · {d.adoWork.tasks} open tasks ·{" "}
-                                {d.adoWork.hours}h recorded ·{" "}
-                                {d.adoWork.missing} missing estimates
-                              </span>
-                            )}
-                            {d.capacityConflict && (
-                              <span> · Recheck commitment hours</span>
-                            )}
-                          </small>
+                        <span className="pp-id"><Avatar name={d.name}/><span><strong>{d.name}</strong>
+                          <small>{d.profile?.role || d.role} · {d.profile?.tracks.join(", ") || d.team}</small></span></span>
+                        <span className="pp-load">
+                          <span><b>{hrs(d.plan.work)} assigned</b> of {hrs(d.gross)} gross</span>
+                          <span className="pp-meter" aria-hidden="true">{d.net!=null && <i style={{width:Math.max(0,Math.min(100,100*(1-d.net/Math.max(1,d.gross-d.leave))))+'%'}}/>}</span>
+                          <small>{d.assignedItems??0} items · {hrs(d.leave)} off · {d.storyCount??0} stories</small>
                         </span>
-                        <span className="team-member-metrics">
-                          <span className="workload-metric"><b>{hrs(d.gross)}</b><small>capacity</small></span>
-                          <span className="workload-metric"><b>{hrs(d.plan.work)}</b><small>assigned</small></span>
-                          <span className="workload-metric"><b>{d.assignedItems ?? 0}</b><small>items</small></span>
-                          <span className="workload-metric"><b>{(d.held ?? 0) + (d.localHours ?? 0)}h</b><small>offers</small></span>
-                        </span>
-                        <small className="team-member-detail">
-                          {hrs(d.gross)} gross · {hrs(d.leave)} off ·{" "}
-                          {hrs(d.plan.work)} assigned · {d.assignedItems ?? 0} assigned items ·{" "}
-                          {b.offers.filter((o) => o.recipient === d.id).length}{" "}
-                          pending{" "}
-                          {b.mode === "azure" && (
-                            <span>
-                              {" "}
-                              · {d.held}h reserved · {d.localHours}h accepted ·{" "}
-                              {d.storyCount} recorded stories
-                            </span>
-                          )}
-                        </small>
-                        <span
-                          className={
-                            "tag " +
-                            (d.net != null && d.net < 0 ? "rose" : "green")
-                          }
-                        >
-                          {hrs(d.net)}{" "}
-                          {d.net != null && d.net < 0
-                            ? "overload"
-                            : "available"}
-                        </span>
-                        <ChevronRight />
+                        <span className="pp-offers"><b>{b.offers.filter(o=>o.recipient===d.id).length} pending</b>
+                          <small>{d.held??0}h reserved · {d.localHours??0}h accepted</small></span>
+                        <span className="pp-free" data-state={d.net==null?'unknown':d.net<0?'over':d.net<8?'low':'free'}>
+                          {d.net==null?'Unknown':d.net<0?hrs(-d.net)+' over':hrs(d.net)+(d.adoWork?.missing?' free (est.)':' free')}
+                        </span><ChevronRight size={17}/>
+                        {d.capacityConflict && <small className="pp-warning">Review commitment hours</small>}
                       </button>
                     ))}
-                </div>
+                </section>
               </>
             )}
             {page === 3 && b.mode === "azure" && (
@@ -741,10 +722,9 @@ function Workspace() {
             )}
             {page === 4 && (
               <>
-              <section className="panel pad stack">
-                <h3>
-                  <Sparkles /> Guided Q&A
-                </h3>
+              <ProjectChat canObserve />
+              <details className="panel pad stack">
+                <summary>Guided Q&amp;A · Sprint and work items</summary>
                 <small>
                   Rule-based answers for this sprint and the selected work item.
                 </small>
@@ -798,8 +778,7 @@ function Workspace() {
                     <ArrowUpRight />
                   </button>
                 )}
-              </section>
-              <ProjectChat canObserve />
+              </details>
               </>
             )}
             {page === 5 && <ProjectChat canUpload documentsOnly />}
@@ -965,7 +944,7 @@ function Workspace() {
             })}
           >
             <strong>{person.skills.join(", ")}</strong>Learning ·{" "}
-            {person.learning_goals.join(", ")}
+            {person.learning_goals?.join(", ") || "None recorded"}
             <div>
               {hrs(person.gross)} gross − {hrs(person.leave)} off −{" "}
               {hrs(person.plan.work)} committed{" "}
@@ -1007,13 +986,17 @@ function Workspace() {
               <strong>{person.role}</strong>
               <p>Capacity is calculated from 8h working days. Sundays, the second Saturday, and configured public holidays are excluded.</p>
               <h3>{hrs(person.net)} available</h3>
-              <p>{hrs(person.gross)} sprint capacity − {hrs(person.leave)} leave − {hrs(person.plan.work)} assigned = {hrs(person.net)} remaining</p>
+              <p>{hrs(person.gross)} sprint capacity − {hrs(person.leave)} leave − {hrs(person.plan.work)} assigned − {hrs((person.held??0)+(person.localHours??0))} in offers = {hrs(person.net)} remaining</p>
             </div>
             <div className="panel pad workload-info-card">
               <h3>Assigned work</h3>
+              {!!person.adoWork?.missing && <p>
+                ProjectPilot used default hours for {person.adoWork.missing} {person.adoWork.missing===1?"item":"items"} without a valid estimate.
+                Confirm remaining hours before planning more work.
+              </p>}
               <p>{person.assignedItems ?? 0} items · {hrs(person.assignedHours ?? person.plan.work)} committed</p>
               {b.items.filter((item) => item.kind.toLowerCase() !== "task" && item.assignee_email && (person as Dev & { email?: string }).email && item.assignee_email.toLowerCase() === (person as Dev & { email: string }).email.toLowerCase()).map((item) => (
-                <p key={item.id}>#{item.id} · {item.title} · {item.remaining == null ? "8h default estimate" : `${item.remaining}h`}</p>
+                <p key={item.id}>#{item.id} · {item.title} · {item.remaining == null ? "No Azure estimate" : `${item.remaining}h`}</p>
               ))}
             </div>
             <div className="panel pad workload-info-card workload-offers-card">
@@ -1022,9 +1005,9 @@ function Workspace() {
             </div>
             <h3 className="workload-history-title">Approved work history</h3>
             {weeks.length ? weeks.map((w) => (
-              <details key={w.start}>
-                <summary>{w.start} – {w.end}</summary>
-                {w.entries.map((e) => <p key={e.date}>{e.date} · {e.text}</p>)}
+              <details key={JSON.stringify([person.id,w.start,w.end])}>
+                <summary>{w.start}{w.end !== w.start && " – " + w.end} · {w.entries.length} {w.entries.length===1?"entry":"entries"}</summary>
+                {w.entries.map((e,i) => <p key={e.date+"-"+i}>{e.date} · {e.text}</p>)}
               </details>
             )) : <small>No approved history found.</small>}
           </div>

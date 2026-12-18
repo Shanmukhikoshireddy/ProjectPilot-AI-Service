@@ -27,7 +27,20 @@ export default function Login({ onLogin }: { onLogin: (user: AuthUser) => void }
     } catch(err) { setError(err instanceof Error ? err.message : "Unable to complete request"); } finally {setBusy(false);}
   }
   return <div className="ppdev sign auth-redesign">
-    <div className="auth-visual"><div className="auth-brand"><Compass/> ProjectPilot <span>AI</span></div><div className="auth-hero"><small>INTELLIGENT DELIVERY WORKSPACE</small><h1>Plan smarter.<br/>Deliver better.</h1><p>Bring your work items, team capacity and project knowledge together.</p><div className="auth-art" aria-hidden="true"><div><Layers/><strong>Work items</strong><i/><i/></div><div><Users/><strong>Team capacity</strong><i/><i/></div><div><Sparkles/><strong>Ask Pilot</strong><i/><i/></div></div></div><p>AI-powered decisions. Human-led delivery.</p></div>
+    <div className="auth-visual">
+      <div className="auth-brand"><Compass/> ProjectPilot <span>AI</span></div>
+      <div className="auth-hero">
+        <small>DELIVERY WORKSPACE</small>
+        <h1>Plan smarter.<br/>Deliver together.</h1>
+        <p>See what needs attention, check team capacity and agree on the next assignment.</p>
+        <div className="auth-art">
+          <div><Layers/><strong>Work items</strong><span>Review stories and risks</span></div>
+          <div><Users/><strong>Team capacity</strong><span>Check available hours</span></div>
+          <div><Sparkles/><strong>Ask Pilot</strong><span>Explore project details</span></div>
+        </div>
+      </div>
+      <div className="auth-foot">ProjectPilot AI &nbsp; / &nbsp; Delivery planning</div>
+    </div>
     <div className="auth-form-side"><div className="auth-theme"><ThemeToggle/></div><form className="sheet" onSubmit={submit}>
       <div className="auth-brand auth-mobile-brand"><Compass/> ProjectPilot <span>AI</span></div>
       <h1>{({signin:"Welcome back",signup:"Create your account",forgot:"Forgot password?",reset:"Set a new password"})[mode]}</h1>

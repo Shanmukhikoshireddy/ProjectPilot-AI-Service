@@ -1,0 +1,95 @@
+.pp-assist,.pp-roster{container-type:inline-size;min-width:0;width:100%;animation:pp-in .25s ease-out}
+html .pp-assist.panel{margin:0 auto;padding:20px;max-width:none}
+.pp-assist .project-chat-header{align-items:center;flex-wrap:wrap;gap:10px}
+.pp-assist .project-chat-header p{font-size:13px}
+.pp-assist .new-chat-button{font-size:12px;padding:8px 11px;border-color:var(--line);background:var(--surface)}
+.pp-assist .new-chat-button:last-child{background:var(--accent);color:white}
+.pp-assist .chat-evidence{margin:12px 0;color:var(--accent-text);align-items:center;overflow-wrap:anywhere}
+.pp-assist .chat-layout{display:grid;grid-template-columns:clamp(205px,27%,275px) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;align-items:stretch}
+.pp-assist .chat-history{background:var(--surface-soft);padding:14px 10px;display:flex;flex-direction:column;gap:9px;max-height:none;overflow:hidden;border-right:1px solid var(--line)}
+.pp-assist .chat-history-title{display:block;padding:0 6px;letter-spacing:.1em}
+.pp-find{display:flex;align-items:center;position:relative}
+.pp-find svg{position:absolute;left:10px;color:var(--sub)}
+.pp-find input[type=search]{width:100%;padding:8px 8px 8px 31px;font-size:13px}
+.pp-threads{overflow:auto;flex:1 1 0;height:0;scrollbar-width:thin}
+.pp-assist .chat-history-row{height:38px;min-height:0;gap:0;position:relative;margin-bottom:3px}
+.pp-assist .chat-history-row button:first-child{display:flex;height:100%;align-items:center;gap:7px;padding:0 32px 0 8px;min-width:0;border:0;background:transparent;color:var(--sub)}
+.pp-assist .chat-history-row button:first-child.selected,.pp-assist .chat-history-row:hover button:first-child{background:var(--accent-soft);color:var(--accent-text)}
+.pp-assist .chat-title{display:block;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:inherit;font-weight:550}
+.pp-assist .chat-history-row button.chat-delete{position:absolute;right:2px;top:4px;width:28px;min-width:0;height:30px;padding:0;border:none;background:none;opacity:.55}
+.pp-assist .chat-delete svg{width:14px}
+.pp-assist .chat-history-row:hover .chat-delete,.pp-assist .chat-delete:focus-visible{opacity:1}
+.pp-assist .chat-delete:hover{color:var(--danger-text);background:var(--danger-bg)!important}
+.pp-dialog{min-width:0;display:flex;flex-direction:column}
+.pp-assist .chat-messages{height:clamp(320px,43vh,550px);max-height:none;margin:0;padding:16px;align-content:start;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;scrollbar-width:thin}
+.pp-assist .chat-message{animation:pp-in .22s ease-out;min-width:0}
+.pp-assist .chat-input{margin:10px;padding:5px;display:flex;align-items:center;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.pp-assist .chat-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pp-assist .chat-input input{border:0;outline:none;box-shadow:none;min-width:0;padding:9px}
+.pp-assist .chat-input button{padding:9px 14px;background:var(--accent)}
+.pp-welcome{width:min(100%,430px);margin:10px auto;text-align:center;color:var(--accent-text)}
+.pp-welcome>svg{box-sizing:content-box;background:var(--accent-soft);padding:10px;border-radius:14px}
+.pp-welcome h2{font-size:clamp(18px,3cqw,23px);margin:6px 0}
+.pp-welcome p{color:var(--sub);font-size:13px;margin:0 0 15px}
+.pp-welcome button{display:grid;grid-template-columns:18px 1fr 15px;align-items:center;gap:10px;width:100%;text-align:left;color:var(--ink);margin:7px 0;font-size:13px}
+.pp-welcome svg,.pp-caption svg{color:var(--accent-text)}
+.pp-roster{display:grid;gap:10px}
+.pp-totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pp-totals>div,.pp-roster button.pp-person{border:1px solid var(--line);background:var(--surface);border-radius:14px;box-shadow:var(--shadow)}
+.pp-totals>div{padding:15px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+.pp-totals svg{grid-row:span 2;background:var(--accent-soft);color:var(--accent-text);box-sizing:content-box;padding:10px;border-radius:12px}
+.pp-totals>div:last-child svg{color:var(--danger-text);background:var(--danger-bg)}
+.pp-totals span,.pp-roster small{font-size:12px;color:var(--sub)}
+.pp-totals strong{font-size:24px;line-height:1.3}
+.pp-caption,.pp-caption b,.pp-id{display:flex;align-items:center;gap:9px}
+.pp-caption{justify-content:space-between;margin:10px 0 3px;flex-wrap:wrap}
+.pp-roster button.pp-person{display:grid;grid-template-columns:1.35fr 1.2fr 1fr 96px 16px;gap:8px 18px;align-items:center;text-align:left;padding:17px;font-weight:400;font-size:13px;color:var(--ink);width:100%;overflow-wrap:anywhere}
+.pp-person small{display:block;margin-top:3px}
+.pp-id strong{font-size:14px}
+.pp-id .avatar{flex:none}
+.pp-meter{display:block;background:var(--line);border-radius:6px;overflow:hidden;height:6px;margin:7px 0}
+.pp-meter i{display:block;height:100%;background:var(--accent);border-radius:6px;transform-origin:left;animation:pp-fill .52s ease-out}
+.pp-free,.pp-roster small.pp-warning{font-size:12px;border-radius:8px;text-align:center;font-weight:600;padding:6px;background:var(--accent-soft);color:var(--accent-text)}
+.pp-free[data-state=low],.pp-roster small.pp-warning{background:var(--warning-bg);color:var(--warning-text)}
+.pp-roster small.pp-warning{grid-column:1/-1;justify-self:start;padding:2px 7px}
+.pp-free[data-state=over]{background:var(--danger-bg);color:var(--danger-text)}
+.pp-free[data-state=unknown]{background:var(--surface-soft);color:var(--sub)}
+.pp-person:has([data-state=over]) i{background:var(--danger-text)}
+@media(hover:hover){
+.pp-roster button.pp-person:hover,.pp-assist .pp-welcome button:hover,.pp-assist .new-chat-button:hover{border-color:var(--accent);box-shadow:0 6px 18px var(--accent-soft);transform:translateY(-2px)}
+}
+@container(max-width:830px){
+.pp-totals>div{padding:11px;column-gap:6px}
+.pp-totals svg{padding:6px}
+.pp-roster button.pp-person{grid-template-columns:1.2fr 1fr 86px 12px;gap:8px}
+.pp-offers{grid-column:1/-1;grid-row:2;display:flex;gap:10px;align-items:baseline}
+}
+@container(max-width:660px){
+.pp-totals{grid-template-columns:1fr 1fr;gap:7px}
+.pp-totals>div{display:block}
+.pp-totals svg{display:none}
+.pp-totals strong{display:block;font-size:21px}
+.pp-roster button.pp-person{grid-template-columns:1fr auto;padding:13px}
+.pp-id{grid-column:1/-1}
+.pp-load{grid-column:1/-1}
+.pp-offers{grid-row:auto;grid-column:auto;display:block}
+.pp-person>svg{display:none}
+.pp-assist .chat-layout{grid-template-columns:minmax(0,1fr)}
+.pp-assist .chat-history{border-right:0;border-bottom:1px solid var(--line);padding:9px}
+.pp-assist .chat-history-title{display:none}
+.pp-assist .pp-threads{height:auto;flex:auto;display:flex;gap:6px;max-height:52px}
+.pp-assist .chat-history-row{flex:0 0 195px}
+.pp-assist .chat-messages{padding:10px}
+.pp-assist .chat-header-actions{justify-content:start}
+.pp-assist .chat-input{margin:5px;gap:2px}
+.pp-assist .chat-input button{padding:8px}
+}
+@keyframes pp-in{from{opacity:0;transform:translateY(5px)}}
+@keyframes pp-fill{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.pp-assist *,.pp-roster *,.pp-assist,.pp-roster{animation:none!important;transition:none!important;transform:none!important}}
+html:root[data-color="Blue"]{--accent:#2059c9}
+html .pp-assist .chat-header-actions button.new-chat-button:last-child,html .pp-assist .chat-header-actions button.new-chat-button:last-child svg{color:#fff}
+html .pp-assist .chat-header-actions button.new-chat-button:last-child{background:var(--accent)}
+html .pp-assist .chat-message.user>span{color:white}
+.pp-assist .pp-threads button:focus-visible{outline-offset:-3px}
+.pp-assist .chat-message .assistant-content{overflow-wrap:anywhere;min-width:0}

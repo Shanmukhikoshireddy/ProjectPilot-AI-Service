@@ -1,7 +1,10 @@
 "use client";
+import "./workspace.css";
 import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import {
+  Search, MessageSquare, ArrowUpRight, FileText, ShieldAlert, ListChecks,
   FileUp,
+
   LoaderCircle,
   MessageSquarePlus,
   Send,
@@ -91,6 +94,15 @@ export default function ProjectChat({
     [chatId, setChatId] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const [query,filterChats]=useState("");
+  const threadList = useRef<HTMLDivElement>(null);
+  const composer=useRef<HTMLInputElement>(null);
+  const messageList=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const list=messageList.current;
+    if(list) list.scrollTop=list.scrollHeight;
+  },[messages]);
+  const results=chats.filter(c=>c.title.toLowerCase().includes(query.trim().toLowerCase()));
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     void (async () => {
@@ -101,7 +113,9 @@ export default function ProjectChat({
         ]);
         setDocs(documents);
         const list = available.length
-          ? available
+          ? [...available].sort((a,b) =>
+              (Date.parse(b.updated) || 0) - (Date.parse(a.updated) || 0)
+            )
           : [await api<Chat>("rag/chats", {})];
         setChats(list);
         setChatId(list[0].id);
@@ -135,6 +149,8 @@ export default function ProjectChat({
       const chat = await api<Chat>("rag/chats", {});
       setChats((current) => [chat, ...current]);
       setChatId(chat.id);
+      filterChats("");
+      threadList.current?.scrollTo(0,0);
       setMessages([]);
       setQuestion("");
       setError("");
@@ -188,19 +204,18 @@ export default function ProjectChat({
       }>("rag/chat", { question: text, chat_id: chatId || undefined });
       setChatId(result.chat_id);
       setMessages(result.history);
-      setChats((current) =>
-        current.map((chat) =>
-          chat.id === result.chat_id
-            ? {
-                ...chat,
-                count: result.history.length,
-                title:
-                  chat.title === "New chat" ? text.slice(0, 52) : chat.title,
-                updated: new Date().toISOString(),
-              }
-            : chat,
-        ),
-      );
+      setChats((current) => {
+        const old = current.find(chat => chat.id === result.chat_id);
+        const latest = {
+          id: result.chat_id,
+          title: old?.title && old.title !== "New chat" ? old.title : text.slice(0,52),
+          updated: new Date().toISOString(),
+          count: result.history.length,
+        };
+        return [latest, ...current.filter(chat => chat.id !== latest.id)];
+      });
+      filterChats("");
+      threadList.current?.scrollTo(0,0);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to answer this question.",
@@ -305,15 +320,14 @@ export default function ProjectChat({
       </section>
     );
   return (
-    <section className="project-chat panel">
+    <section className="project-chat panel pp-assist">
       <div className="project-chat-header">
         <div>
           <h3>
             <Sparkles /> Project knowledge assistant
           </h3>
           <p>
-            Ask naturally about the project, uploaded documents, Azure work
-            items, dates, implementation approaches, risks, or recommendations.
+            Explore requirements, sprint risks and work items.
           </p>
         </div>
         <div className="chat-header-actions">
@@ -323,7 +337,7 @@ export default function ProjectChat({
               onClick={() => void refreshObservations()}
               disabled={busy}
             >
-              Refresh approved app checks
+              Refresh app checks
             </button>
           )}
           <button
@@ -336,24 +350,27 @@ export default function ProjectChat({
         </div>
       </div>
       <div className="chat-evidence">
-        <strong>{docs.length} project documents indexed</strong>
+        <strong>{docs.length} {docs.length===1?"document":"documents"} indexed</strong>
         {docs.slice(0, 4).map((doc) => (
           <span key={doc.name}>{doc.name}</span>
         ))}
       </div>
       <div className="chat-layout">
         <div className="chat-history" aria-label="Private chat history">
-          <div className="chat-history-title">Your chats</div>
-          {chats.map((chat) => (
+          <div className="chat-history-title">Recent chats</div>
+          <div className="pp-find"><Search size={15}/><input type="search" aria-label="Search chats" placeholder="Search chats" value={query} onChange={e=>filterChats(e.target.value)}/></div>
+          <div className="pp-threads" ref={threadList}>
+          {!results.length && <small>{query?"No matching chats":"No chats yet"}</small>}
+          {results.map((chat) => (
             <div className="chat-history-row" key={chat.id}>
               <button
                 className={chat.id === chatId ? "selected" : ""}
                 onClick={() => void selectChat(chat.id)}
                 title={chat.title}
               >
-                <span className="chat-title">{chat.title}</span>
+                <MessageSquare size={15}/><span className="chat-title">{chat.title}</span>
                 <small>
-                  {chat.count ? `${chat.count} messages` : "New chat"}
+                  {chat.count || ""}
                 </small>
               </button>
               <button
@@ -368,11 +385,18 @@ export default function ProjectChat({
             </div>
           ))}
         </div>
-        <div className="chat-messages">
+        </div>
+        <div className="pp-dialog">
+        <div ref={messageList} className="chat-messages" key={chatId}>
           {!messages.length && (
-            <div className="chat-empty">
-              Ask a general question or anything about the project. Your
-              conversation will remain available when you change tabs.
+            <div className="pp-welcome">
+              <Sparkles size={26}/><h2>What can I help you with?</h2>
+              <p>Choose a question to edit or write your own.</p>
+              {[
+                {icon:ShieldAlert,text:"Which items put this sprint at risk?"},
+                {icon:FileText,text:"Summarize the main project requirements."},
+                {icon:ListChecks,text:"Which tasks are assigned to me this sprint?"}
+              ].map(({icon:Icon,text})=><button key={text} type="button" onClick={()=>{setQuestion(text);composer.current?.focus()}}><Icon size={17}/>{text}<ArrowUpRight size={15}/></button>)}
             </div>
           )}
           {messages.map((message, index) => (
@@ -397,11 +421,10 @@ export default function ProjectChat({
             </div>
           )}
         </div>
-      </div>
       {error && <div className="rose pad">{error}</div>}
       <form className="chat-input" onSubmit={ask}>
         <input
-          value={question}
+          ref={composer} value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Ask anything about your project…"
           aria-label="Project question"
@@ -410,6 +433,8 @@ export default function ProjectChat({
           <Send /> Ask
         </button>
       </form>
+        </div>
+      </div>
     </section>
   );
 }

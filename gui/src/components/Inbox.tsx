@@ -29,34 +29,19 @@ export default function Inbox({
   const rows = history.filter((o) => !person || o.recipient === person);
   return (
     <>
-      <article className="panel pad stack">
-        <h3>Offers and commitments</h3>
-        <label>
-          Developer
-          <select value={person} onChange={(e) => setPerson(e.target.value)}>
-            <option value="">Manager · All offers</option>
-            {[...people].map(([id, name]) => (
-              <option key={id} value={id}>
-                My workspace · {name}
-              </option>
-            ))}
+      {history.length > 0 && (
+        <div className="actions" style={{flexWrap:"wrap"}}>
+          <select aria-label="Filter offers by developer" value={person}
+            style={{width:"min(100%, 320px)"}} onChange={e=>setPerson(e.target.value)}>
+            <option value="">All developers</option>
+            {[...people].map(([id,name])=><option key={id} value={id}>{name}</option>)}
           </select>
-        </label>
-        <small>
-          Track offers, developer replies and accepted work. Updates refresh automatically.
-        </small>
-        <strong role="status">
-          {
-            rows.filter((o) =>
-              person ? o.status === "Pending" : o.status === "Clarification",
-            ).length
-          }{" "}
-          awaiting your response
-        </strong>
-        <button disabled={busy} onClick={() => run(refresh)}>
-          Refresh inbox
-        </button>
-      </article>
+          <small role="status">{rows.length} {rows.length===1?"offer":"offers"}
+            {rows.some(o=>o.status==="Clarification") &&
+              " · " + rows.filter(o=>o.status==="Clarification").length + " awaiting your reply"}
+          </small>
+        </div>
+      )}
       {!rows.length && (
         <article className="panel pad">No offers in this sprint.</article>
       )}

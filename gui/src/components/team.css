@@ -1,0 +1,57 @@
+.tc{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:13px;animation:tc-enter .26s ease-out}
+.tc .tc-box,.tc .tc-stats button{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px 21px;box-shadow:var(--shadow);color:var(--ink)}
+.tc .tc-stats,.tc .tc-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tc .tc-stats button,.tc h3,.tc .tc-id,.tc-tools,.tc-save,.tc button{display:flex;align-items:center;gap:10px}
+.tc .tc-stats button{font-size:13px;text-align:left}
+.tc .tc-stats svg,.tc-id>b{padding:10px;background:var(--accent-soft);color:var(--accent-text);border-radius:12px;box-sizing:content-box;flex:none}
+.tc .tc-stats b{font-size:24px;margin-left:auto}
+.tc .tc-stats button[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(120deg,var(--accent-soft),var(--surface))}
+.tc h3{font-size:17px;margin:0}
+.tc h3 svg,.tc-tools svg{color:var(--accent-text)}
+.tc .tc-box p{margin:5px 0 15px;color:var(--sub);font-size:13px}
+.tc label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.tc input,.tc select{width:100%;font-size:14px;padding:9px 12px;height:41px;font-weight:400}
+.tc .tc-tools{margin-top:10px;flex-wrap:wrap}
+.tc-tools h3{margin-right:auto}
+.tc-tools h3 small{border-radius:20px;padding:2px 9px;color:var(--accent-text);background:var(--accent-soft)}
+.tc-tools>div{position:relative;flex:0 1 270px}
+.tc-tools svg{position:absolute;left:12px;top:12px}
+.tc .tc-tools input{padding-left:36px}
+.tc .tc-tools select{width:155px}
+.tc-line{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 175px 123px;gap:20px}
+.tc-id>b{width:22px;text-align:center;border-radius:50%;font-size:14px}
+.tc-id strong{font-size:15px;overflow-wrap:anywhere}
+.tc .tc-person small{display:block;margin-top:4px;color:var(--sub);font-size:12px}
+.tc button[role=switch]{background:transparent;border:none;font-size:13px;padding:7px 0;justify-content:flex-end}
+.tc button i{background:var(--sub);padding:3px;border-radius:20px;width:36px;transition:background .2s}
+.tc button i:before{content:"";display:block;width:15px;height:15px;border-radius:50%;background:white;transition:transform .2s}
+.tc button[aria-checked=true] i{background:var(--accent)}
+.tc button[aria-checked=true] i:before{transform:translateX(15px)}
+.tc .tc-skills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0 52px}
+.tc .tc-skills button{border-radius:20px;padding:5px 11px;font-size:12px;gap:4px;color:var(--sub)}
+.tc .tc-skills button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
+.tc .tc-save{position:sticky;bottom:12px;z-index:2;padding:12px 16px;box-shadow:0 4px 26px #15295618;flex-wrap:wrap}
+.tc-save small{margin-right:auto}
+.tc .tc-person,.tc button{transition:transform .18s,border-color .18s,box-shadow .18s,background-color .18s}
+.tc .tc-person:focus-within{border-color:var(--accent)}
+@media(hover:hover){
+.tc .tc-person:hover,.tc .tc-stats button:hover{transform:translateY(-2px);box-shadow:0 5px 18px var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.tc .tc-skills button:hover,.tc .tc-save button:enabled:hover{border-color:var(--accent);transform:translateY(-1px)}
+}
+@container(max-width:740px){
+.tc .tc-stats button{display:grid;gap:2px;padding:12px;font-size:12px}
+.tc .tc-stats svg{display:none}
+.tc .tc-stats b{margin:0}
+.tc .tc-settings,.tc .tc-stats{gap:8px}
+.tc .tc-settings{grid-template-columns:1fr 1fr}
+.tc-settings label:first-child,.tc-id{grid-column:1/-1}
+.tc-line{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.tc .tc-skills{margin-left:0}
+.tc .tc-box{padding:14px}
+.tc-tools h3,.tc .tc-tools>div,.tc .tc-tools select,.tc-save small{flex:1 0 100%}
+.tc .tc-save button{font-size:13px;padding:9px}
+}
+@media(max-width:760px){.tc .tc-save{bottom:66px}}
+@keyframes tc-enter{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.tc,.tc *,.tc i:before{animation:none!important;transition:none!important}.tc .tc-person:hover,.tc button:hover{transform:none!important}}
+@media(max-width:760px){.tc .tc-save:has(button.primary:disabled){position:static}}

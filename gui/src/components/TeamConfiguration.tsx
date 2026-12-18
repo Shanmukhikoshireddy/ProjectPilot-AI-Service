@@ -1,3 +1,5 @@
+import "./team.css";
+import {Users,UserCheck,UserMinus,Search,SlidersHorizontal,Check,Save} from "lucide-react";
 import React, { useState } from "react";
 import { Board, Profile, api } from "../services/api";
 
@@ -43,218 +45,91 @@ export default function TeamConfiguration({
     (settings.target ?? 3) !== (b.settings?.target ?? 3) ||
     settings.backend !== b.settings?.backend ||
     settings.frontend !== b.settings?.frontend;
+  const [search,setSearch] = useState("");
+  const visible = b.people.filter(d=>{
+    const profile=draft[d.id] || d.profile;
+    return (filter==="All" || filter===(profile?.enabled?"Included":"Excluded") || filter===profile?.role)
+      && [d.name,profile?.role,...(profile?.tracks??[])].join(" ").toLowerCase().includes(search.trim().toLowerCase());
+  });
+  const target=settings.target??3;
+  const invalid=!Number.isInteger(target)||target<1||target>100;
   return (
-    <section className="panel pad stack">
-      <h3>
-        {included} included · {b.people.length - included}{" "}
-        excluded
-      </h3>
-      <p>
-        Project defaults apply when the work item leaves the technology open.
-        Python and Java enable backend matching. Developer sanity checks remain
-        part of development.
-      </p>
-      <div className="actions">
-        <label>
-          Stories per person · flexible target
-          <input
-            type="number"
-            min={1}
-            max={100}
-            value={settings.target ?? 3}
-            onChange={(e) =>
-              setSettings({ ...settings, target: Number(e.target.value) })
-            }
-          />
-        </label>
-        <label>
-          Show members
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-            {["All", "Included", "Excluded", ...roles].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        </label>
-        {(["backend", "frontend"] as const).map((k) => (
-          <label key={k}>
-            {k === "backend" ? "Backend" : "Frontend"} technology
-            <select
-              value={settings[k]}
-              onChange={(e) =>
-                setSettings({ ...settings, [k]: e.target.value })
-              }
-            >
-              <option value="">Unconfirmed</option>
-              {(k === "backend"
-                ? ["Python", "Java"]
-                : ["React", "Angular"]
-              ).map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
+    <section className="tc" aria-label="Team configuration">
+      <div className="tc-stats">
+        {[
+          {label:"All members",value:b.people.length,type:"All",Icon:Users},
+          {label:"Included",value:included,type:"Included",Icon:UserCheck},
+          {label:"Excluded",value:b.people.length-included,type:"Excluded",Icon:UserMinus}
+        ].map(({label,value,type,Icon})=><button key={type} aria-pressed={filter===type} onClick={()=>{setFilter(type);setSearch("")}}>
+          <Icon size={20}/><span>{label}</span><b>{value}</b>
+        </button>)}
+      </div>
+      <div className="tc-box">
+        <h3><SlidersHorizontal size={18}/> Planning defaults</h3>
+        <p>Use these technologies when a story leaves the choice open.</p>
+        <div className="tc-settings">
+          <label>Stories per person · flexible
+            <input type="number" min={1} max={100} step={1} value={target||""} aria-invalid={invalid}
+              onChange={e=>setSettings({...settings,target:Number(e.target.value)})}/>
           </label>
-        ))}
+          {(["backend","frontend"] as const).map(key=><label key={key}>
+            {key==="backend"?"Backend":"Frontend"}
+            <select value={settings[key]} onChange={e=>setSettings({...settings,[key]:e.target.value})}>
+              <option value="">Unconfirmed</option>
+              {(key==="backend"?["Python","Java"]:["React","Angular"]).map(t=><option key={t}>{t}</option>)}
+            </select>
+          </label>)}
+        </div>
+        {invalid && <small role="alert">Choose a whole number from 1 to 100.</small>}
       </div>
-      <p>
-        Suggestions use repeated experience descriptions from the last analysis.
-        Check the evidence before selecting a specialization. Save before
-        leaving this page.
-      </p>
-      <div style={{ maxHeight: "52vh", overflowY: "auto" }}>
-        {b.people.map((d) => {
-          const p = draft[d.id] || d.profile;
-          if (
-            filter !== "All" &&
-            filter !== (p?.enabled ? "Included" : "Excluded") &&
-            filter !== p?.role
-          )
-            return null;
-          if (!p || d.mapped === undefined)
-            return <p key={d.id}>{d.name} · Verify employee identity first</p>;
-          const edit = (fields: Partial<Profile>) =>
-            setDraft({ ...draft, [d.id]: { ...p, ...fields } });
-          return (
-            <fieldset
-              key={d.id}
-              style={{
-                border: "1px solid #dce5e6",
-                borderRadius: 12,
-                padding: 14,
-                marginBottom: 12,
-              }}
-            >
-              <legend>
-                <strong>{d.name}</strong> ·{" "}
-                {d.mapped
-                  ? "Azure verified"
-                  : "Directory identity · Azure link unverified"}
-              </legend>
-              <div className="actions">
-                <label>
-                  Project role
-                  <select
-                    value={p.role}
-                    onChange={(e) => edit({ role: e.target.value, tracks: [] })}
-                  >
-                    {roles.map((role) => (
-                      <option key={role}>{role}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    style={{ width: 18, height: 18 }}
-                    checked={p.enabled}
-                    onChange={(e) => edit({ enabled: e.target.checked })}
-                  />{" "}
-                  Include in project
-                </label>
-              </div>
-              {p.role === "Developer" && (
-                <>
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: 14,
-                      flexWrap: "wrap",
-                      marginTop: 10,
-                    }}
-                  >
-                    {options.map((t) => (
-                      <label
-                        key={t}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 5,
-                        }}
-                      >
-                        <input
-                          type="checkbox"
-                          style={{ width: 16, height: 16 }}
-                          checked={p.tracks.includes(t)}
-                          onChange={(e) => {
-                            const tracks = e.target.checked
-                              ? [...p.tracks, t]
-                              : p.tracks.filter(
-                                  (x) =>
-                                    x !== t &&
-                                    !(
-                                      t === "Frontend" &&
-                                      ["React", "Angular"].includes(x)
-                                    ),
-                                );
-                            if (
-                              e.target.checked &&
-                              ["React", "Angular"].includes(t) &&
-                              !tracks.includes("Frontend")
-                            )
-                              tracks.push("Frontend");
-                            edit({ tracks });
-                          }}
-                        />
-                        {t}
-                      </label>
-                    ))}
-                  </div>
-                  {!!suggestions?.[d.id]?.length && (
-                    <small>
-                      Review suggestions · {suggestions[d.id].join(", ")}
-                    </small>
-                  )}
-                </>
-              )}
-            </fieldset>
-          );
-        })}
+      <div className="tc-tools"><h3>Members <small>{visible.length}</small></h3>
+        <div><Search size={16}/><input type="search" aria-label="Search members" value={search} placeholder="Search name, role or skill" onChange={e=>setSearch(e.target.value)}/></div>
+        <select aria-label="Show members" value={filter} onChange={e=>setFilter(e.target.value)}>
+          {["All","Included","Excluded",...roles].map(r=><option key={r} value={r}>{r==="All"?"All members":r}</option>)}
+        </select>
       </div>
-      <div className="actions">
-        <button
-          className="primary"
-          disabled={
-            (!changed &&
-              !b.people.some(
-                (d) =>
-                  d.profile?.enabled && !d.configured && d.mapped !== undefined,
-              )) ||
-            saving ||
-            (settings.target ?? 3) < 1 ||
-            (settings.target ?? 3) > 100
-          }
-          onClick={() =>
-            run(async () => {
-              setSaving(true);
+      {!visible.length && <div className="tc-box">No matching members. <button className="link" onClick={()=>{setSearch("");setFilter("All")}}>Reset filters</button></div>}
+      {visible.map(d=>{
+        const p=draft[d.id]||d.profile;
+        if(!p||d.mapped===undefined) return <div key={d.id} className="tc-box">{d.name} · Verify employee identity first</div>;
+        const edit=(fields:Partial<Profile>)=>setDraft({...draft,[d.id]:{...p,...fields}});
+        return <article className="tc-box tc-person" key={d.id} aria-label={d.name}>
+          <div className="tc-line">
+            <div className="tc-id"><b aria-hidden="true">{d.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</b>
+              <div><strong>{d.name}</strong><small>{d.mapped?"Azure verified":"Directory member · Azure link unverified"}</small></div>
+            </div>
+            <select aria-label={"Project role for "+d.name} value={p.role} onChange={e=>edit({role:e.target.value,tracks:[]})}>
+              {roles.map(r=><option key={r}>{r}</option>)}
+            </select>
+            <button role="switch" aria-label={"Include "+d.name+" in project"} aria-checked={p.enabled} onClick={()=>edit({enabled:!p.enabled})}>
+              {p.enabled?"Included":"Excluded"}<i/>
+            </button>
+          </div>
+          {p.role==="Developer" && <div className="tc-skills">
+            {options.map(t=>{
+              const active=p.tracks.includes(t);
+              return <button key={t} aria-pressed={active} onClick={()=>{
+                const tracks=active?p.tracks.filter(x=>x!==t && !(t==="Frontend" && ["React","Angular"].includes(x))):[...p.tracks,t];
+                if(!active && ["React","Angular"].includes(t) && !tracks.includes("Frontend")) tracks.push("Frontend");
+                edit({tracks});
+              }}>{active && <Check size={14}/>}{t}</button>
+            })}
+          </div>}
+          {p.role==="Developer" && !!suggestions?.[d.id]?.length && <small>Review suggestions from recent analysis · {suggestions[d.id].join(", ")}</small>}
+        </article>
+      })}
+      <div className="tc-box tc-save">
+        <small role="status">{saving?"Saving…":changed?"Unsaved changes":"Changes apply only to ProjectPilot."}</small>
+        <button disabled={!changed||saving} onClick={()=>{setDraft({});setSettings(b.settings!)}}>Discard edits</button>
+        <button className="primary" disabled={saving||invalid||(!changed&&!b.people.some(d=>d.profile?.enabled&&!d.configured&&d.mapped!==undefined))}
+          onClick={()=>run(async()=>{
+            setSaving(true);
             try {
-              await api("team-config", {
-                profiles,
-                settings,
-                revision: b.configRevision,
-              });
+              await api("team-config",{profiles,settings,revision:b.configRevision});
               await refresh();
-              } finally { setSaving(false); }
-            })
-          }
-        >
-          Confirm and save team
-        </button>
-        <button
-          disabled={!changed || saving}
-          onClick={() => {
-            setDraft({});
-            setSettings(b.settings!);
-          }}
-        >
-          Discard edits
-        </button>
+            } finally {setSaving(false)}
+          })}><Save size={16}/>Save team</button>
       </div>
-      <small>
-        {saving
-          ? "Saving team…"
-          : changed
-            ? "Unsaved changes"
-            : "Azure DevOps and company employee records remain unchanged."}
-      </small>
     </section>
   );
 }
